@@ -54,7 +54,6 @@ else:
                f'{pad}    <h2 class="govuk-accordion__section-heading">\n'
                f'{pad}      <span class="govuk-accordion__section-button" id="prototypes-heading-{cat}">{heading}</span>\n'
                f'{pad}    </h2>\n'
-               f'{pad}    <div class="govuk-accordion__section-summary govuk-body jcs-count" id="prototypes-summary-{cat}"></div>\n'
                f'{pad}  </div>\n'
                f'{pad}  <div id="prototypes-content-{cat}" class="govuk-accordion__section-content">\n'
                + entry(old_href, old_title, c) + entry(f"{name}/", title, c) +

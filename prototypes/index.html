@@ -23,7 +23,6 @@
     .jcs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 15px 0; border-top: 1px solid var(--govuk-border-colour); }
     .jcs-row__heading, .jcs-row__button, .jcs-row__empty { margin: 0; }
     .jcs-row__empty { color: var(--govuk-secondary-text-colour); }
-    .jcs-count:empty { display: none; }
     .govuk-accordion__section-content > .govuk-inset-text:first-child { margin-top: 0; }
   </style>
 </head>
@@ -85,18 +84,36 @@
           <!-- Prototypes by category. A category with 2 or more prototypes is an accordion section;
                one with 0 or 1 is a plain row (jcs-row) with its button on the top level.
                scripts/new.sh <name> <category> adds a prototype and switches a row to a section when needed. -->
-          <div class="govuk-accordion" data-module="govuk-accordion" id="prototypes">
-            <div class="jcs-row" id="homepage">
-              <h2 class="govuk-heading-m jcs-row__heading">Homepage exploration</h2>
-              <p class="govuk-body jcs-row__empty">No prototypes yet</p>
-              <!-- category:homepage:end -->
+          <div class="govuk-accordion" data-module="govuk-accordion" id="prototypes"
+               data-i18n.show-section="Show all prototypes" data-i18n.show-section-aria-label="Show all prototypes"
+               data-i18n.hide-section="Hide all prototypes" data-i18n.hide-section-aria-label="Hide all prototypes">
+            <div class="govuk-accordion__section" id="homepage">
+              <div class="govuk-accordion__section-header">
+                <h2 class="govuk-accordion__section-heading">
+                  <span class="govuk-accordion__section-button" id="prototypes-heading-homepage">Homepage exploration</span>
+                </h2>
+              </div>
+              <div id="prototypes-content-homepage" class="govuk-accordion__section-content">
+                <h3 class="govuk-heading-m">Chat-driven</h3>
+                <a href="homepage-chat-driven/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                  Go<span class="govuk-visually-hidden"> to Chat-driven</span>
+                </a>
+                <h3 class="govuk-heading-m">Homepage as tool/content finder</h3>
+                <a href="homepage-tool-finder/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                  Go<span class="govuk-visually-hidden"> to Homepage as tool/content finder</span>
+                </a>
+                <h3 class="govuk-heading-m">Proposition led</h3>
+                <a href="homepage-proposition-led/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                  Go<span class="govuk-visually-hidden"> to Proposition led</span>
+                </a>
+                <!-- category:homepage:end -->
+              </div>
             </div>
             <div class="govuk-accordion__section" id="menu-navigation">
               <div class="govuk-accordion__section-header">
                 <h2 class="govuk-accordion__section-heading">
                   <span class="govuk-accordion__section-button" id="prototypes-heading-menu-navigation">Mega menu v1 &amp; navigation exploration</span>
                 </h2>
-                <div class="govuk-accordion__section-summary govuk-body jcs-count" id="prototypes-summary-menu-navigation"></div>
               </div>
               <div id="prototypes-content-menu-navigation" class="govuk-accordion__section-content">
                 <div class="govuk-inset-text">Menu items &amp; IA to be finalised. This aims to show some UI ideas only.</div>
@@ -212,12 +229,6 @@
   </footer>
 
   <script type="module">
-    // Each accordion section's summary says how many prototypes it holds, counted from its buttons
-    document.querySelectorAll('.govuk-accordion__section').forEach(section => {
-      const count = section.querySelectorAll('.govuk-accordion__section-content a.govuk-button').length
-      section.querySelector('.jcs-count').textContent = `${count} prototypes`
-    })
-
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
 
