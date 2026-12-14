@@ -8,6 +8,10 @@
   --pt-pale: #d2e2f1;       /* captions, illustration circles */
   --pt-line: rgba(255, 255, 255, .35);
   --pt-yellow: #ffdd00;
+  --pt-card: #faf7f0;       /* off-white quest cards */
+  --pt-card-hover: #f0eadc;
+  --pt-ink: #0b0c0c;        /* text on the cards */
+  --pt-ink-soft: #484949;
 }
 
 html.govuk-template, .pt { background-color: var(--pt-blue); }
@@ -96,17 +100,18 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-card {
   position: relative; display: flex; flex-direction: column; height: 100%;
   padding: 20px; box-sizing: border-box;
-  background: var(--pt-blue-dark); border-radius: 12px;
+  background: var(--pt-card); color: var(--pt-ink); border-radius: 12px;
   font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
   transition: background-color .2s ease, transform .2s ease;
 }
-.pt-card:hover { background: var(--pt-navy); transform: translateY(-3px); }
+.pt-card:hover { background: var(--pt-card-hover); transform: translateY(-3px); }
 .pt-card__img { display: block; width: 160px; height: 120px; margin: 0 auto 15px; }
 .pt-card__title { margin: 0 0 10px; font-size: 1.1875rem; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; }
 .pt-card__title a { text-decoration: none; }
+.pt .pt-card__title a:link, .pt .pt-card__title a:visited, .pt .pt-card__title a:hover { color: var(--pt-ink); }
 /* The whole card is the link */
 .pt-card__title a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
-.pt-card__text { margin: 0; color: var(--pt-pale); font-size: 1rem; line-height: 1.4; }
+.pt-card__text { margin: 0; color: var(--pt-ink-soft); font-size: 1rem; line-height: 1.4; }
 /* GOV.UK focus, card-sized */
 .pt-card:focus-within { background: var(--pt-yellow); outline: 3px solid transparent; box-shadow: 0 4px #0b0c0c; }
 .pt-card:focus-within .pt-card__title a, .pt-card:focus-within .pt-card__text { color: #0b0c0c; background: none; box-shadow: none; }
