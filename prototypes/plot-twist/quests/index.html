@@ -50,7 +50,19 @@
           <h2 class="pt-card__title"><a class="govuk-link" href="../quest/?q=${q.id}">${q.title}</a></h2>
           <p class="pt-card__text">${q.text}</p>
         </div>
-      </li>`).join('')
+      </li>`).join('') + `
+      <li class="pt-rise" style="--i:${quests.length}">
+        <div class="pt-card pt-card--surprise">
+          <div class="pt-card__dice" aria-hidden="true">?</div>
+          <h2 class="pt-card__title"><a class="govuk-link" href="../quest/" id="surprise">Surprise me</a></h2>
+          <p class="pt-card__text">Can’t choose? We’ll pick one for you.</p>
+        </div>
+      </li>`
+    // Surprise me: go to a random quest
+    document.getElementById('surprise').addEventListener('click', e => {
+      e.preventDefault()
+      location.href = `../quest/?q=${quests[Math.floor(Math.random() * quests.length)].id}`
+    })
   </script>
 </body>
 </html>

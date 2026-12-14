@@ -136,6 +136,15 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-card:focus-within .pt-card__title a, .pt-card:focus-within .pt-card__text { color: #0b0c0c; background: none; box-shadow: none; }
 
 
+/* The 8th box: not a quest, a shuffle. Dashed outline on the blue, so it reads differently from the quests. */
+.pt-card--surprise { background: transparent; border: 2px dashed var(--pt-line); justify-content: center; }
+.pt-card--surprise:hover { background: rgba(255, 255, 255, .08); }
+.pt .pt-card--surprise .pt-card__title a:link, .pt .pt-card--surprise .pt-card__title a:visited, .pt .pt-card--surprise .pt-card__title a:hover { color: #fff; }
+.pt-card--surprise .pt-card__text { color: var(--pt-pale); }
+.pt-card__dice { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 15px; border-radius: 50%;
+  border: 2px solid var(--pt-line); font-size: 2.5rem; font-weight: 700; line-height: 1; color: #fff; }
+@media (max-width: 40.0525em) { .pt-card__dice { width: 56px; height: 56px; font-size: 2rem; margin-bottom: 10px; } }
+
 /* Cards rise in one after another */
 .pt-rise { opacity: 0; transform: translateY(16px); animation: pt-rise .6s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i) * 70ms + 100ms); }
 @keyframes pt-rise { to { opacity: 1; transform: none; } }
