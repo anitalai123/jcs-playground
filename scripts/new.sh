@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Create a new prototype from the template and add it to a category on the home page:
-#   scripts/new.sh <name> <category>   (category is menu-navigation, job-tracker, reset, ...)
+#   scripts/new.sh <name> <category>   (category is homepage, menu-navigation, job-tracker, reset, ...)
 # A category with one prototype shows its button on the top level; adding a second turns it
 # into an accordion section.
 set -euo pipefail

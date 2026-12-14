@@ -10,7 +10,7 @@ Quick prototypes for work, all served from one site: **https://jcs-playground.ve
 scripts/new.sh pricing-calculator reset
 ```
 
-This copies `prototypes/_template` to `prototypes/pricing-calculator/` and adds it to the Reset category on the home page. The home page lists categories in an accordion: a category with one prototype shows its Go button on the top level, and adding a second turns it into a section that opens. The categories are `menu-navigation`, `job-tracker` and `reset`. The template is a single HTML page built with [GOV.UK Frontend](https://design-system.service.gov.uk/) 6.5.1. Its stylesheet, script and GDS Transport font files are in `prototypes/assets/`. Open its `index.html` in a browser to work locally.
+This copies `prototypes/_template` to `prototypes/pricing-calculator/` and adds it to the Reset category on the home page. The home page lists categories in an accordion: a category with one prototype shows its Go button on the top level, and adding a second turns it into a section that opens. The categories are `homepage`, `menu-navigation`, `job-tracker` and `reset`. The template is a single HTML page built with [GOV.UK Frontend](https://design-system.service.gov.uk/) 6.5.1. Its stylesheet, script and GDS Transport font files are in `prototypes/assets/`. Open its `index.html` in a browser to work locally.
 
 To use a component, copy its HTML from the design system's example pages. The "HTML" tab under each example has it.
 
