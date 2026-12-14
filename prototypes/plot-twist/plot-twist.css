@@ -97,8 +97,8 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-thumb.is-pressing::after { animation: none; opacity: 0; }
 @keyframes pt-ripple { from { transform: scale(1); opacity: .8; } to { transform: scale(1.45); opacity: 0; } }
 .pt-thumb__hint { margin: 0; color: var(--pt-pale); }
-/* The pledge above the thumbprint: first person, like taking an oath */
-.pt-pledge { margin: 0 0 10px; font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
+/* The pledge under the thumbprint, above the hint: first person, like taking an oath */
+.pt-pledge { margin: 0 0 -5px; font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
   font-weight: 700; font-size: 1.5rem; line-height: 1.25; color: var(--pt-yellow); }
 @media (max-width: 40.0525em) { .pt-pledge { font-size: 1.25rem; } }
 
