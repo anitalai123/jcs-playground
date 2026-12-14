@@ -1,0 +1,120 @@
+/* Plot twist: an inverse of the GOV.UK look. GOV.UK blue background, white text,
+   Work hub style illustrations on pale blue circles. Shared by every Plot twist page. */
+
+:root {
+  --pt-blue: #1d70b8;       /* GOV.UK blue: the page */
+  --pt-blue-dark: #16548a;  /* cards, footer */
+  --pt-navy: #0f385c;       /* card hover */
+  --pt-pale: #d2e2f1;       /* captions, illustration circles */
+  --pt-line: rgba(255, 255, 255, .35);
+  --pt-yellow: #ffdd00;
+}
+
+html.govuk-template, .pt { background-color: var(--pt-blue); }
+.pt { color: #fff; }
+
+/* Chrome around the page, turned inside out */
+.pt .govuk-service-navigation { background-color: var(--pt-blue); border-bottom-color: var(--pt-line); }
+.pt .govuk-service-navigation__service-name .govuk-service-navigation__link:not(:focus) { color: #fff; }
+.pt .govuk-phase-banner { border-bottom-color: var(--pt-line); }
+.pt .govuk-phase-banner__text { color: #fff; }
+.pt .govuk-footer { background-color: var(--pt-blue-dark); border-top-color: var(--pt-blue-dark); color: #fff; }
+.pt .govuk-footer .govuk-body-s { color: #fff; }
+
+/* Type and links */
+.pt [class*="govuk-heading-"], .pt .govuk-body, .pt .govuk-body-l { color: #fff; }
+.pt [class*="govuk-caption-"] { color: var(--pt-pale); }
+.pt .govuk-link:link, .pt .govuk-link:visited, .pt .govuk-link:hover, .pt .govuk-link:active { color: #fff; }
+.pt .govuk-link:focus { color: var(--govuk-focus-text-colour); }
+
+/* ---------- Splash ---------- */
+
+.pt-splash {
+  display: flex; align-items: center; justify-content: center;
+  min-height: max(440px, calc(100svh - 230px));
+  text-align: center;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.pt-splash__inner { max-width: 40rem; }
+.pt-splash h1 { margin-bottom: 20px; }
+.pt-splash h2 { margin-bottom: 50px; }
+
+/* Words fade in one by one (only when the script has split them and motion is OK) */
+.pt-word { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(.3em);
+  animation: pt-word .9s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: var(--d); }
+@keyframes pt-word { to { opacity: 1; filter: blur(0); transform: none; } }
+
+.pt-thumb-wrap { display: flex; flex-direction: column; align-items: center; gap: 15px;
+  transition: opacity .8s ease, transform .8s ease; }
+.pt-thumb-wrap.is-waiting { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+/* The thumbprint */
+.pt-thumb {
+  position: relative; display: grid; place-items: center;
+  width: 128px; height: 128px; border-radius: 50%;
+  color: #fff; background: rgba(255, 255, 255, .08);
+  text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; touch-action: manipulation;
+  transition: transform .2s ease, color .2s ease, background-color .2s ease;
+}
+.pt-thumb:link, .pt-thumb:visited { color: #fff; }
+.pt-thumb:hover { background: rgba(255, 255, 255, .14); }
+.pt-thumb:focus { outline: 3px solid var(--pt-yellow); outline-offset: 6px; }
+.pt-thumb.is-pressing { transform: scale(.95); color: var(--pt-yellow); }
+.pt-thumb__print { width: 70px; height: 70px; }
+.pt-thumb__print path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; }
+.pt-thumb__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.pt-thumb__ring circle { fill: none; }
+.pt-thumb__track { stroke: var(--pt-line); stroke-width: 2; }
+.pt-thumb__progress { stroke: var(--pt-yellow); stroke-width: 5; stroke-linecap: round; }
+/* A slow ripple that invites a press */
+.pt-thumb::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .6); animation: pt-ripple 2.4s ease-out infinite; pointer-events: none; }
+.pt-thumb.is-pressing::after { animation: none; opacity: 0; }
+@keyframes pt-ripple { from { transform: scale(1); opacity: .8; } to { transform: scale(1.45); opacity: 0; } }
+.pt-thumb__hint { margin: 0; color: var(--pt-pale); }
+
+.pt-leaving .pt-splash { opacity: 0; transform: scale(1.03); }
+
+/* ---------- Side quests ---------- */
+
+.pt-quests { list-style: none; margin: 0 0 30px; padding: 0;
+  display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.pt-card {
+  position: relative; display: flex; flex-direction: column; height: 100%;
+  padding: 20px; box-sizing: border-box;
+  background: var(--pt-blue-dark); border-radius: 12px;
+  font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.pt-card:hover { background: var(--pt-navy); transform: translateY(-3px); }
+.pt-card__img { display: block; width: 160px; height: 120px; margin: 0 auto 15px; }
+.pt-card__title { margin: 0 0 10px; font-size: 1.1875rem; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; }
+.pt-card__title a { text-decoration: none; }
+/* The whole card is the link */
+.pt-card__title a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.pt-card__text { margin: 0; color: var(--pt-pale); font-size: 1rem; line-height: 1.4; }
+/* GOV.UK focus, card-sized */
+.pt-card:focus-within { background: var(--pt-yellow); outline: 3px solid transparent; box-shadow: 0 4px #0b0c0c; }
+.pt-card:focus-within .pt-card__title a, .pt-card:focus-within .pt-card__text { color: #0b0c0c; background: none; box-shadow: none; }
+
+/* The 8th box: not a quest, a shuffle */
+.pt-card--surprise { background: transparent; border: 2px dashed var(--pt-line); justify-content: center; text-align: center; }
+.pt-card--surprise:hover { background: rgba(255, 255, 255, .06); }
+.pt-card--surprise .pt-card__dice { font-size: 3rem; line-height: 1; margin-bottom: 10px; }
+
+/* Cards rise in one after another */
+.pt-rise { opacity: 0; transform: translateY(16px); animation: pt-rise .6s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i) * 70ms + 100ms); }
+@keyframes pt-rise { to { opacity: 1; transform: none; } }
+
+/* ---------- One quest ---------- */
+
+.pt-quest__img { display: block; width: 240px; height: 180px; margin-bottom: 20px; }
+.pt-next { border-left: 5px solid var(--pt-yellow); padding: 15px 20px; margin: 30px 0; background: var(--pt-blue-dark); }
+.pt-next ol { margin: 0; padding-left: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-word, .pt-rise { animation: none; opacity: 1; filter: none; transform: none; }
+  .pt-thumb::after { animation: none; }
+  .pt-splash, .pt-thumb-wrap { transition: none; }
+}
