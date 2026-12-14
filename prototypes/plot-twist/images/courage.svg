@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
 <!-- The courage quest: a paper plane taking off. Same flat style as the curiosity bulb. -->
-<circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
+<circle cx="80" cy="60" r="56" fill="#FBE3D4"/>
 <path d="M40 92C50 90 54 80 64 76" stroke="#0F385C" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7"/>
 <path d="M118 34L52 56L80 64L118 34Z" fill="#1D70B8"/>
 <path d="M118 34L80 64L90 86L118 34Z" fill="#5694CA"/>

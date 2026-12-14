@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
 <!-- The people quest: two speech bubbles in conversation. Same flat style as the curiosity bulb. -->
-<circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
+<circle cx="80" cy="60" r="56" fill="#FBE3D4"/>
 <!-- Back bubble: blue, someone talking -->
 <path d="M44 40c0-7.7 6.3-14 14-14h28c7.7 0 14 6.3 14 14v12c0 7.7-6.3 14-14 14H62l-12 10 2-11.2C47.3 62.6 44 57.7 44 52V40Z" fill="#1D70B8"/>
 <circle cx="61" cy="46" r="4" fill="#FFFFFF"/>

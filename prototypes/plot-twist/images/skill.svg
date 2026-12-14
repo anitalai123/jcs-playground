@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
 <!-- The skill quest: a paintbrush trying something new. Same flat style as the curiosity bulb. -->
-<circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
+<circle cx="80" cy="60" r="56" fill="#FBE3D4"/>
 <path d="M38 84C56 64 74 94 94 78" stroke="#FFDD00" stroke-width="12" stroke-linecap="round"/>
 <g transform="translate(98 76) rotate(25)">
   <rect x="-5" y="-58" width="10" height="32" rx="5" fill="#1D70B8"/>
