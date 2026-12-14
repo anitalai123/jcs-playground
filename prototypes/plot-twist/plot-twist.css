@@ -32,12 +32,15 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-splash {
   display: flex; align-items: center; justify-content: center;
   min-height: max(440px, calc(100svh - 230px));
+  padding: 30px 0;
   text-align: center;
   transition: opacity .45s ease, transform .45s ease;
 }
 .pt-splash__inner { max-width: 40rem; }
 .pt-splash h1 { margin-bottom: 20px; }
-.pt-splash h2 { margin-bottom: 50px; }
+.pt-splash h2 { font-weight: 400; margin-bottom: 50px; }
+/* Full-screen splash: nothing above or below it */
+.pt--full .pt-splash { min-height: 100svh; box-sizing: border-box; }
 
 /* Words fade in one by one (only when the script has split them and motion is OK) */
 .pt-word { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(.3em);
