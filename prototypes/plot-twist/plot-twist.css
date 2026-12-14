@@ -104,7 +104,16 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-quests { list-style: none; margin: 0 0 30px; padding: 0;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; } /* a short last row sits in the middle */
 .pt-quests > li { display: flex; width: 100%; }
-@media (min-width: 30em) { .pt-quests > li { width: calc(50% - 10px); } }
+/* 2 columns from 340px (a 390px phone gets 2), with smaller cards on narrow screens */
+@media (min-width: 340px) { .pt-quests > li { width: calc(50% - 10px); } }
+@media (min-width: 340px) and (max-width: 40.0525em) {
+  .pt-quests { gap: 12px; }
+  .pt-quests > li { width: calc(50% - 6px); }
+  .pt-quests .pt-card { padding: 15px 10px; }
+  .pt-quests .pt-card__img { width: 112px; height: 84px; margin-bottom: 10px; }
+  .pt-quests .pt-card__title { font-size: 1rem; letter-spacing: .02em; margin-bottom: 5px; }
+  .pt-quests .pt-card__text { font-size: .875rem; }
+}
 @media (min-width: 60em) { .pt-quests > li { width: calc(25% - 15px); } }
 .pt-quests .pt-card { width: 100%; }
 .pt-card {
