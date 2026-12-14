@@ -111,10 +111,6 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-card:focus-within { background: var(--pt-yellow); outline: 3px solid transparent; box-shadow: 0 4px #0b0c0c; }
 .pt-card:focus-within .pt-card__title a, .pt-card:focus-within .pt-card__text { color: #0b0c0c; background: none; box-shadow: none; }
 
-/* The 8th box: not a quest, a shuffle */
-.pt-card--surprise { background: transparent; border: 2px dashed var(--pt-line); justify-content: center; text-align: center; }
-.pt-card--surprise:hover { background: rgba(255, 255, 255, .06); }
-.pt-card--surprise .pt-card__dice { font-size: 3rem; line-height: 1; margin-bottom: 10px; }
 
 /* Cards rise in one after another */
 .pt-rise { opacity: 0; transform: translateY(16px); animation: pt-rise .6s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i) * 70ms + 100ms); }

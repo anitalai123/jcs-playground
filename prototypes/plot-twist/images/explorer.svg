@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
-    <!-- Signpost: exploring options -->
-    <circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
-    <rect x="76" y="22" width="8" height="94" rx="2" fill="#0F385C"/>
-    <path d="M86 28H122L132 38L122 48H86V28Z" fill="#1D70B8"/>
-    <path d="M74 54H40L30 64L40 74H74V54Z" fill="#11875A"/>
-    <path d="M86 80H116L125 89L116 98H86V80Z" fill="#FFDD00"/>
-    <rect x="94" y="36" width="22" height="4" rx="2" fill="#D2E2F1"/>
-    <rect x="44" y="62" width="22" height="4" rx="2" fill="#D2E2F1"/>
-    <rect x="94" y="87" width="16" height="4" rx="2" fill="#0F385C"/>
-    <ellipse cx="80" cy="114" rx="22" ry="4" fill="#8EB8DC"/>
+<!-- The explorer quest: a compass. Same flat style as the curiosity bulb. -->
+<circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
+<rect x="74" y="22" width="12" height="10" rx="4" fill="#0F385C"/>
+<circle cx="80" cy="62" r="32" fill="#1D70B8"/>
+<circle cx="80" cy="62" r="25" fill="#FFFFFF"/>
+<rect x="78.5" y="40" width="3" height="6" rx="1.5" fill="#0F385C"/>
+<rect x="78.5" y="78" width="3" height="6" rx="1.5" fill="#0F385C"/>
+<rect x="58" y="60.5" width="6" height="3" rx="1.5" fill="#0F385C"/>
+<rect x="96" y="60.5" width="6" height="3" rx="1.5" fill="#0F385C"/>
+<g transform="rotate(40 80 62)">
+  <path d="M80 42L86 62H74L80 42Z" fill="#F7996A"/>
+  <path d="M80 82L86 62H74L80 82Z" fill="#0F385C"/>
+</g>
+<circle cx="80" cy="62" r="4" fill="#FFDD00"/>
+<path d="M124 20Q124 30 134 30Q124 30 124 40Q124 30 114 30Q124 30 124 20Z" fill="#F7996A"/><path d="M38 77Q38 84 45 84Q38 84 38 91Q38 84 31 84Q38 84 38 77Z" fill="#11875A"/><path d="M40 27Q40 32 45 32Q40 32 40 37Q40 32 35 32Q40 32 40 27Z" fill="#FFAF4A"/><path d="M126 85Q126 90 131 90Q126 90 126 95Q126 90 121 90Q126 90 126 85Z" fill="#1D70B8"/>
 </svg>

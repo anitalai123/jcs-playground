@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="120" viewBox="0 0 160 120" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
+<!-- The courage quest: a paper plane taking off. Same flat style as the curiosity bulb. -->
 <circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
-<svg x="32" y="12" width="96" height="96" viewBox="0 0 120 120">
-    <path d="M28 70C30 48 54 38 70 50L64 36H92L95 82C97 95 90 104 77 104H28V70Z" fill="#99704A"/>
-    <path d="M40 64C46 52 60 50 68 57" stroke="#7A5638" stroke-width="4" stroke-linecap="round"/>
-    <path d="M77 104C86 104 92 98 91 90" stroke="#7A5638" stroke-width="4" stroke-linecap="round"/>
-    <rect x="56" y="6" width="42" height="38" rx="14" fill="#99704A"/>
-    <path d="M58 19H74M58 31H74" stroke="#7A5638" stroke-width="4" stroke-linecap="round"/>
-    <path d="M78 9V40" stroke="#7A5638" stroke-width="4" stroke-linecap="round"/>
-    <path d="M6 70C6 66 9 62 13 62H33C38 72 38 94 33 106H13C9 106 6 103 6 99V70Z" fill="#2172B9"/>
-    <path d="M29 62C34 72 34 94 29 106" stroke="#0F385C" stroke-width="4" stroke-linecap="round"/>
-    <path d="M38 38L32 29M50 31V20M26 50L16 45" stroke="#FFDD00" stroke-width="5" stroke-linecap="round"/>
-</svg>
+<path d="M40 92C50 90 54 80 64 76" stroke="#0F385C" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7"/>
+<path d="M118 34L52 56L80 64L118 34Z" fill="#1D70B8"/>
+<path d="M118 34L80 64L90 86L118 34Z" fill="#5694CA"/>
+<path d="M118 34L80 64L84 71L118 34Z" fill="#0F385C"/>
+<path d="M46 20Q46 30 56 30Q46 30 46 40Q46 30 36 30Q46 30 46 20Z" fill="#F7996A"/><path d="M122 77Q122 84 129 84Q122 84 122 91Q122 84 115 84Q122 84 122 77Z" fill="#11875A"/><path d="M128 51Q128 56 133 56Q128 56 128 61Q128 56 123 56Q128 56 128 51Z" fill="#FFAF4A"/><path d="M100 93Q100 98 105 98Q100 98 100 103Q100 98 95 98Q100 98 100 93Z" fill="#FFDD00"/>
 </svg>
