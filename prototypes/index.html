@@ -18,6 +18,13 @@
     @media (min-width: 40.0625em) {
       .jcs-options > .govuk-grid-column-one-third:not(:first-child) .jcs-option { border-left: 1px solid var(--govuk-border-colour); padding-left: 20px; }
     }
+    /* A category with 0 or 1 prototypes: a row inside the accordion, lined up with the
+       accordion's own section headings, with its button (or "No prototypes yet") on the right. */
+    .jcs-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 15px 0; border-top: 1px solid var(--govuk-border-colour); }
+    .jcs-row__heading, .jcs-row__button, .jcs-row__empty { margin: 0; }
+    .jcs-row__empty { color: var(--govuk-secondary-text-colour); }
+    .jcs-count:empty { display: none; }
+    .govuk-accordion__section-content > .govuk-inset-text:first-child { margin-top: 0; }
   </style>
 </head>
 <body class="govuk-template__body">
@@ -75,95 +82,115 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
           <h1 class="govuk-heading-xl">JCS playground</h1>
-          <!-- prototypes:start -->
-          <h2 class="govuk-heading-l">Menu &amp; navigation design</h2>
-          <div class="govuk-inset-text">Menu items &amp; IA to be finalised. This aims to show some UI ideas only.</div>
-          <div class="govuk-grid-row govuk-!-margin-bottom-6">
-            <div class="govuk-grid-column-one-third">
-              <div class="jcs-option">
-                <h3 class="govuk-heading-m">November sprint</h3>
-                <ul class="govuk-list govuk-list--bullet">
-                  <li>Mega menu v1</li>
-                  <li>Youth page</li>
-                </ul>
-                <a href="nov-sprint/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-                  Go
-                </a>
+          <!-- Prototypes by category. A category with 2 or more prototypes is an accordion section;
+               one with 0 or 1 is a plain row (jcs-row) with its button on the top level.
+               scripts/new.sh <name> <category> adds a prototype and switches a row to a section when needed. -->
+          <div class="govuk-accordion" data-module="govuk-accordion" id="prototypes">
+            <div class="govuk-accordion__section" id="menu-navigation">
+              <div class="govuk-accordion__section-header">
+                <h2 class="govuk-accordion__section-heading">
+                  <span class="govuk-accordion__section-button" id="prototypes-heading-menu-navigation">Menu &amp; navigation design</span>
+                </h2>
+                <div class="govuk-accordion__section-summary govuk-body jcs-count" id="prototypes-summary-menu-navigation"></div>
               </div>
+              <div id="prototypes-content-menu-navigation" class="govuk-accordion__section-content">
+                <div class="govuk-inset-text">Menu items &amp; IA to be finalised. This aims to show some UI ideas only.</div>
+              <div class="govuk-grid-row govuk-!-margin-bottom-6">
+                <div class="govuk-grid-column-one-third">
+                  <div class="jcs-option">
+                    <h3 class="govuk-heading-m">November sprint</h3>
+                    <ul class="govuk-list govuk-list--bullet">
+                      <li>Mega menu v1</li>
+                      <li>Youth page</li>
+                    </ul>
+                    <a href="nov-sprint/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                      Go
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <h3 class="govuk-heading-m">Signed out menu</h3>
+              <div class="govuk-grid-row jcs-options govuk-!-margin-bottom-6">
+                <div class="govuk-grid-column-one-third">
+                  <div class="jcs-option">
+                    <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 1</h4>
+                    <ul class="govuk-list govuk-list--bullet">
+                      <li>GOV.UK style mega menu (grouped by intent)</li>
+                      <li>Persistent user type entry points</li>
+                      <li>Footer to organise by type</li>
+                    </ul>
+                    <a href="nav-mega-menu/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                      Go
+                    </a>
+                  </div>
+                </div>
+                <div class="govuk-grid-column-one-third">
+                  <div class="jcs-option">
+                    <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 2</h4>
+                    <ul class="govuk-list govuk-list--bullet">
+                      <li>Hero tools on nav plus option to see more</li>
+                      <li>Persistent menu: only one entry point for young people</li>
+                      <li>Footer to organise by type</li>
+                    </ul>
+                    <a href="nav-hero-tools/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                      Go
+                    </a>
+                  </div>
+                </div>
+                <div class="govuk-grid-column-one-third">
+                  <div class="jcs-option">
+                    <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 3</h4>
+                    <ul class="govuk-list govuk-list--bullet">
+                      <li>Individual dropdown (grouped by stages of work search)</li>
+                      <li>Footer to organise by type</li>
+                    </ul>
+                    <a href="nav-stages/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                      Go
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <h3 class="govuk-heading-m">Signed in menu</h3>
+              <div class="govuk-grid-row jcs-options">
+                <div class="govuk-grid-column-one-third">
+                  <div class="jcs-option">
+                    <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 1</h4>
+                    <ul class="govuk-list govuk-list--bullet">
+                      <li>Left panel menu</li>
+                    </ul>
+                    <a href="nav-signed-in/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                      Go
+                    </a>
+                  </div>
+                </div>
+                <div class="govuk-grid-column-one-third">
+                  <div class="jcs-option">
+                    <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 2</h4>
+                    <ul class="govuk-list govuk-list--bullet">
+                      <li>My account as option on Service navigation</li>
+                    </ul>
+                    <a href="post-nov-sprint/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                      Go
+                    </a>
+                  </div>
+                </div>
+              </div>
+                <!-- category:menu-navigation:end -->
+              </div>
+            </div>
+            <div class="jcs-row" id="job-tracker">
+              <h2 class="govuk-heading-m jcs-row__heading">Intelligent job tracker</h2>
+              <a href="intelligent-job-tracker/" role="button" draggable="false" class="govuk-button jcs-row__button" data-module="govuk-button" data-title="Intelligent job tracker">
+                Go<span class="govuk-visually-hidden"> to Intelligent job tracker</span>
+              </a>
+              <!-- category:job-tracker:end -->
+            </div>
+            <div class="jcs-row" id="reset">
+              <h2 class="govuk-heading-m jcs-row__heading">Reset</h2>
+              <p class="govuk-body jcs-row__empty">No prototypes yet</p>
+              <!-- category:reset:end -->
             </div>
           </div>
-          <h3 class="govuk-heading-m">Signed out menu</h3>
-          <div class="govuk-grid-row jcs-options govuk-!-margin-bottom-6">
-            <div class="govuk-grid-column-one-third">
-              <div class="jcs-option">
-                <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 1</h4>
-                <ul class="govuk-list govuk-list--bullet">
-                  <li>GOV.UK style mega menu (grouped by intent)</li>
-                  <li>Persistent user type entry points</li>
-                  <li>Footer to organise by type</li>
-                </ul>
-                <a href="nav-mega-menu/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-                  Go
-                </a>
-              </div>
-            </div>
-            <div class="govuk-grid-column-one-third">
-              <div class="jcs-option">
-                <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 2</h4>
-                <ul class="govuk-list govuk-list--bullet">
-                  <li>Hero tools on nav plus option to see more</li>
-                  <li>Persistent menu: only one entry point for young people</li>
-                  <li>Footer to organise by type</li>
-                </ul>
-                <a href="nav-hero-tools/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-                  Go
-                </a>
-              </div>
-            </div>
-            <div class="govuk-grid-column-one-third">
-              <div class="jcs-option">
-                <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 3</h4>
-                <ul class="govuk-list govuk-list--bullet">
-                  <li>Individual dropdown (grouped by stages of work search)</li>
-                  <li>Footer to organise by type</li>
-                </ul>
-                <a href="nav-stages/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-                  Go
-                </a>
-              </div>
-            </div>
-          </div>
-          <h3 class="govuk-heading-m">Signed in menu</h3>
-          <div class="govuk-grid-row jcs-options govuk-!-margin-bottom-9">
-            <div class="govuk-grid-column-one-third">
-              <div class="jcs-option">
-                <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 1</h4>
-                <ul class="govuk-list govuk-list--bullet">
-                  <li>Left panel menu</li>
-                </ul>
-                <a href="nav-signed-in/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-                  Go
-                </a>
-              </div>
-            </div>
-            <div class="govuk-grid-column-one-third">
-              <div class="jcs-option">
-                <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Option 2</h4>
-                <ul class="govuk-list govuk-list--bullet">
-                  <li>My account as option on Service navigation</li>
-                </ul>
-                <a href="post-nov-sprint/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-                  Go
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <h2 class="govuk-heading-l">Intelligent job tracker</h2>
-          <a href="intelligent-job-tracker/" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-            Go to prototype
-          </a>
-          <!-- prototypes:end -->
         </div>
       </div>
     </main>
@@ -180,6 +207,12 @@
   </footer>
 
   <script type="module">
+    // Each accordion section's summary says how many prototypes it holds, counted from its buttons
+    document.querySelectorAll('.govuk-accordion__section').forEach(section => {
+      const count = section.querySelectorAll('.govuk-accordion__section-content a.govuk-button').length
+      section.querySelector('.jcs-count').textContent = `${count} prototypes`
+    })
+
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
 
