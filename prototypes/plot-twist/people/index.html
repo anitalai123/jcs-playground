@@ -71,7 +71,7 @@
       const q = questions[n]
       document.title = `Question ${n + 1} of 3 – The people quest – Plot twist – Prototype`
       view.innerHTML = `
-        <a href="${n ? '#q' + n : '../quest/?q=people'}" class="govuk-back-link govuk-back-link--inverse">Back</a>
+        <a href="${n ? '#q' + n : '../quests/'}" class="govuk-back-link govuk-back-link--inverse">Back</a>
         <div class="pt-question">
           <span class="govuk-caption-l">The people quest</span>
           <div class="pt-progress" aria-label="Question ${n + 1} of 3">${[0, 1, 2].map(i => `<span class="${i <= n ? 'is-done' : ''}"></span>`).join('')}</div>

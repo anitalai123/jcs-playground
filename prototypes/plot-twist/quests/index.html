@@ -42,12 +42,15 @@
     initAll()
 
     import { quests } from '../quests.js'
+    // Quests with a flow go straight into it; the rest show "coming soon"
+    const ready = { people: '../people/' }
+    const link = id => ready[id] || `../quest/?q=${id}`
     const list = document.getElementById('quests')
     list.innerHTML = quests.map((q, i) => `
       <li class="pt-rise" style="--i:${i}">
         <div class="pt-card">
           <img class="pt-card__img" src="../images/${q.id}.svg" alt="" width="160" height="120">
-          <h2 class="pt-card__title"><a class="govuk-link" href="../quest/?q=${q.id}">${q.title}</a></h2>
+          <h2 class="pt-card__title"><a class="govuk-link" href="${link(q.id)}">${q.title}</a></h2>
           <p class="pt-card__text">${q.text}</p>
         </div>
       </li>`).join('') + `
@@ -61,7 +64,7 @@
     // Surprise me: go to a random quest
     document.getElementById('surprise').addEventListener('click', e => {
       e.preventDefault()
-      location.href = `../quest/?q=${quests[Math.floor(Math.random() * quests.length)].id}`
+      location.href = link(quests[Math.floor(Math.random() * quests.length)].id)
     })
   </script>
 </body>
