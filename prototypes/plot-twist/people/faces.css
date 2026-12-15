@@ -1,0 +1,33 @@
+/* The answers to "What kind of people do you want to meet?" as faces (see faces.js) */
+
+.pt-who { margin-top: 10px; }
+.pt-who button { font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased; cursor: pointer; border: 0; padding: 0; }
+.pt-who button:focus-visible { outline: 4px solid var(--pt-yellow); outline-offset: 4px; }
+
+/* The tick that shows on a chosen answer */
+.pt-who-check { display: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none;
+  background: #fff; color: var(--pt-blue); box-shadow: 0 2px 0 rgba(0, 0, 0, .15); }
+.pt-who [aria-pressed="true"] .pt-who-check { display: grid; animation: pt-pop .4s cubic-bezier(.2, 1.6, .4, 1) both; }
+
+.pt-who--faces { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 10px 0 20px; }
+.pt-facebtn { position: relative; display: flex; flex-direction: column; align-items: center; width: 132px; background: none; color: #fff;
+  transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+.pt-facebtn:nth-child(3n+2) { margin-top: 34px; }
+.pt-facebtn:nth-child(4n+1) { margin-top: 12px; }
+.pt-facebtn .pt-face { width: 116px; height: 116px; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .15)); transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+.pt-facebtn:nth-child(odd) .pt-face { transform: rotate(-6deg); }
+.pt-facebtn:nth-child(even) .pt-face { transform: rotate(5deg); }
+.pt-facebtn:hover .pt-face { transform: rotate(0) scale(1.08); }
+.pt-facebtn__label { margin-top: 6px; font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.pt-facebtn .pt-who-check { position: absolute; top: 0; right: 10px; background: var(--pt-yellow); color: var(--pt-ink); }
+.pt-facebtn[aria-pressed="true"] .pt-face { transform: scale(1.12); }
+.pt-facebtn[aria-pressed="true"] .pt-face circle:first-child { stroke: #fff; stroke-width: 4; }
+@media (max-width: 40.0525em) {
+  .pt-facebtn { width: 31%; }
+  .pt-facebtn .pt-face { width: 92px; height: 92px; }
+  .pt-facebtn:nth-child(3n+2) { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-who *, .pt-who { transition: none !important; }
+}

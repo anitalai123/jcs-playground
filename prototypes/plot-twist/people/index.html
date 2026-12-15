@@ -10,6 +10,9 @@
   <!-- GOV.UK Frontend 6.5.1 (https://design-system.service.gov.uk/), served from /assets so the GDS Transport font loads -->
   <link rel="stylesheet" href="/assets/govuk-frontend.min.css">
   <link rel="stylesheet" href="/plot-twist/plot-twist.css">
+  <link rel="stylesheet" href="/plot-twist/people/faces.css">
+  <link rel="stylesheet" href="/plot-twist/people/blobs.css">
+  <link rel="stylesheet" href="/plot-twist/people/slider.css">
 </head>
 <body class="govuk-template__body pt pt--full">
   <!-- SideQuest header: its own, not the GOV.UK one -->
@@ -36,6 +39,9 @@
 
     import { questions, rank, starters } from './adventures.js'
     import { thumbHTML, setupThumb } from '/plot-twist/thumb.js'
+    import { facesHTML } from './faces.js'
+    import { blobsHTML } from './blobs.js'
+    import { sliderHTML, setupSlider } from './slider.js'
 
     // ---------- State: kept for the visit, so refresh and back keep your answers ----------
     const KEY = 'pt-people'
@@ -90,24 +96,30 @@
     }
 
     // ---------- Questions: pills, one answer each ----------
+    // Who you want to meet shows its answers as faces, how you'll meet them as blobs, how adventurous as a slider
     function showQuestion (n) {
       const q = questions[n]
+      const custom = { who: facesHTML, how: blobsHTML, level: sliderHTML }[q.id]
       document.title = `Question ${n + 1} of 3 – The people quest – SideQuest – Prototype`
       view.innerHTML = `
         <a href="${n ? '#q' + n : '../quests/'}" class="govuk-back-link govuk-back-link--inverse">Back</a>
         <div class="pt-question">
-          <span class="govuk-caption-l">The people quest</span>
-          <div class="pt-progress" aria-label="Question ${n + 1} of 3">${[0, 1, 2].map(i => `<span class="${i <= n ? 'is-done' : ''}"></span>`).join('')}</div>
           <h1 class="govuk-heading-l" id="q-title" tabindex="-1">${q.title}</h1>
-          <div class="pt-pills" role="group" aria-labelledby="q-title">
+          ${custom ? custom(q.options, state.answers[q.id]) : `<div class="pt-pills" role="group" aria-labelledby="q-title">
             ${q.options.map((o, i) => `<button type="button" class="pt-pill pt-rise" style="--i:${i}" data-value="${o.value}" aria-pressed="${state.answers[q.id] === o.value}">${o.label}</button>`).join('')}
-          </div>
+          </div>`}
         </div>`
-      view.querySelectorAll('.pt-pill').forEach(pill => pill.addEventListener('click', () => {
+      // The slider sets the answer as it moves, and Continue moves on
+      if (q.id === 'level') return setupSlider(view, q.options, {
+        onChange: value => { state.answers[q.id] = value; save() },
+        onDone: () => go(n < 2 ? '#q' + (n + 2) : '#finding')
+      })
+      const answers = view.querySelectorAll('[data-value]')
+      answers.forEach(pill => pill.addEventListener('click', () => {
         state.answers[q.id] = pill.dataset.value; save()
-        view.querySelectorAll('.pt-pill').forEach(p => p.setAttribute('aria-pressed', p === pill))
+        answers.forEach(p => p.setAttribute('aria-pressed', p === pill))
         // A beat to see your choice, then on to the next question
-        setTimeout(() => go(n < 2 ? '#q' + (n + 2) : '#finding'), reduceMotion ? 0 : 350)
+        setTimeout(() => go(n < 2 ? '#q' + (n + 2) : '#finding'), reduceMotion ? 0 : (custom ? 550 : 350))
       }))
     }
 

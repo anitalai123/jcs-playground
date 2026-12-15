@@ -1,0 +1,56 @@
+/* "How adventurous are you feeling?" as a vertical slider (see slider.js) */
+
+.pt-level { --row: 134px; --face: 77px; --col: 67px; --gap: 24px; --thumb: 62px; --bar: 14px;
+  position: relative; width: min(100%, 28rem);
+  --side: calc((100% - var(--col) - var(--gap) * 2) / 2); /* text and faces get equal sides, so the slider sits in the middle */ margin: 20px auto 30px; text-align: left; }
+/* One centred unit: text on the left, the slider in the middle, the faces on the right */
+.pt-level__rows { list-style: none; margin: 0; padding: 0; }
+.pt-level__row { position: relative; display: flex; align-items: center; height: var(--row); cursor: pointer; }
+.pt-level__text { width: var(--side); display: flex; flex-direction: column; gap: 4px; text-align: right; } /* text lines up against the slider */
+.pt-level__label { font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
+  font-weight: 700; font-size: 1.1875rem; line-height: 1.2; color: var(--pt-pale); transition: color .2s ease; }
+.pt-level__hint { font-family: "GDS Transport", arial, sans-serif; font-size: 1rem; line-height: 1.3; color: var(--pt-pale); opacity: .8; }
+.pt-level__row.is-on .pt-level__label { color: #fff; }
+.pt-level__face { position: absolute; top: 50%; margin-top: calc(var(--face) / -2); left: calc(var(--side) + var(--gap) * 2 + var(--col)); width: var(--face); height: var(--face); scale: .78;
+  transition: scale .35s cubic-bezier(.2, 1.6, .4, 1); }
+.pt-level__face svg { width: 100%; height: 100%; display: block; }
+.pt-level__row.is-on .pt-level__face { scale: 1.12; }
+
+/* The drawn track: runs from the middle of the top row to the middle of the bottom row */
+.pt-level__track { position: absolute; top: calc(var(--row) / 2); bottom: calc(var(--row) / 2); width: var(--bar); border-radius: 7px;
+  left: calc(50% - var(--bar) / 2); background: rgba(255, 255, 255, .25); pointer-events: none; }
+.pt-level__fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 7px; background: var(--pt-yellow);
+  height: calc(var(--v) / (var(--n) - 1) * 100%); transition: height .3s cubic-bezier(.2, .7, .2, 1); }
+.pt-level__thumb { position: absolute; left: 50%; width: var(--thumb); height: var(--thumb); margin-left: calc(var(--thumb) / -2);
+  bottom: calc(var(--v) / (var(--n) - 1) * 100% - var(--thumb) / 2); border-radius: 50%;
+  background: var(--pt-yellow); box-shadow: 0 0 0 8px rgba(255, 221, 0, .3), 0 4px 0 rgba(0, 0, 0, .2);
+  transition: bottom .3s cubic-bezier(.2, .7, .2, 1); }
+/* Grip: two little chevrons, up and down */
+.pt-level__thumb::before, .pt-level__thumb::after { content: ""; position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+  border: solid var(--pt-ink); border-width: 3px 0 0 3px; }
+.pt-level__thumb::before { top: 18px; rotate: 45deg; }
+.pt-level__thumb::after { bottom: 18px; rotate: 225deg; }
+
+/* The real range input, invisible, over the track so dragging and keys work */
+.pt-level__input { position: absolute; margin: 0; padding: 0; opacity: 0; cursor: grab;
+  -webkit-appearance: none; appearance: none; writing-mode: vertical-lr; direction: rtl; /* vertical, lowest value at the bottom */
+  left: calc(50% - var(--col) / 2); width: var(--col);
+  top: calc(var(--row) / 2 - var(--thumb) / 2); height: calc((var(--n) - 1) * var(--row) + var(--thumb)); }
+.pt-level__input:active { cursor: grabbing; }
+.pt-level__input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--col); height: var(--thumb); }
+.pt-level__input::-moz-range-thumb { width: var(--col); height: var(--thumb); border: 0; }
+.pt-level:has(.pt-level__input:focus-visible) .pt-level__thumb { box-shadow: 0 0 0 4px var(--pt-ink), 0 0 0 8px #fff; }
+
+/* Continue: a filled pill, the main action */
+.pt-level__go { display: block; width: 100%; box-sizing: border-box; background: #fff; color: var(--pt-blue); font-weight: 700; }
+.pt-level__go:hover { background: var(--pt-pale); }
+
+@media (max-width: 40.0525em) {
+  .pt-level { --row: 120px; --face: 62px; --col: 58px; --gap: 16px; --thumb: 55px; --bar: 13px; }
+  .pt-level__label { font-size: 1.0625rem; }
+  .pt-level__hint { font-size: .9375rem; }
+  .pt-level__thumb::before { top: 16px; } .pt-level__thumb::after { bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-level *, .pt-level { transition: none !important; }
+}

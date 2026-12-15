@@ -1,0 +1,23 @@
+/* The answers to "How do you want to meet them?" as blob tiles (see blobs.js). Shares .pt-who and the tick with faces.css. */
+
+.pt-who--blobs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding-bottom: 18px; } /* room for the offset column */
+.pt-blob { position: relative; display: flex; align-items: center; gap: 14px; min-height: 104px; padding: 16px 20px !important;
+  background: var(--bg); color: var(--fg); text-align: left; transition: rotate .2s ease, scale .2s ease; }
+.pt-blob:nth-child(even) { margin: 18px 0 -18px; }
+/* An odd one out at the end spans both columns */
+.pt-blob:last-child:nth-child(odd) { grid-column: 1 / -1; width: 60%; justify-self: center; }
+/* rotate and scale, not transform: the entrance animation holds transform */
+.pt-blob:hover { rotate: -2deg; scale: 1.02; }
+.pt-blob:nth-child(even):hover { rotate: 2deg; }
+.pt-blob__icon { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .35); }
+.pt-blob__label { flex: 1; font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
+.pt-blob[aria-pressed="true"] { box-shadow: 0 0 0 4px #fff; }
+@media (max-width: 40.0525em) {
+  .pt-who--blobs { gap: 12px 10px; }
+  .pt-blob { flex-direction: column; justify-content: center; text-align: center; gap: 8px; min-height: 140px; padding: 14px 10px !important; }
+  .pt-blob:last-child:nth-child(odd) { width: 70%; }
+  .pt-blob__icon { width: 52px; height: 52px; }
+  .pt-blob__icon svg { width: 32px; height: 32px; }
+  .pt-blob__label { flex: none; font-size: 1rem; }
+  .pt-blob .pt-who-check { position: absolute; top: 8px; right: 12px; }
+}
