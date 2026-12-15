@@ -51,7 +51,7 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-splash__inner { max-width: 40rem; padding: 0 20px; }
 
 /* Map illustration above the intro: fades in first */
-.pt-splash__map { display: block; width: 110px; height: auto; margin: 0 auto 25px; fill: #fff; }
+.pt-splash__map { display: block; width: 160px; height: 120px; margin: 0 auto 20px; }
 .pt-splash.is-animating .pt-splash__map { opacity: 0; animation: pt-map-in .9s ease forwards; animation-delay: 100ms; }
 @keyframes pt-map-in { from { opacity: 0; transform: scale(.9) rotate(-6deg); } to { opacity: 1; transform: none; } }
 
@@ -62,7 +62,7 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-intro__line--bold { font-weight: 700; }
 @media (max-width: 40.0525em) {
   .pt-splash__inner { padding: 0 15px; }
-  .pt-splash__map { width: 76px; margin-bottom: 14px; }
+  .pt-splash__map { width: 112px; height: 84px; margin-bottom: 10px; }
   .pt-intro { margin-bottom: 5px; }
   .pt-intro__line { font-size: 1.3125rem; margin-bottom: 14px; }
 }
