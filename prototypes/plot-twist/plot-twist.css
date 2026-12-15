@@ -47,9 +47,33 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
   text-align: center;
   transition: opacity .45s ease, transform .45s ease;
 }
+.pt-splash { overflow-x: clip; } /* lines sliding in from the sides mustn't add a sideways scroll */
 .pt-splash__inner { max-width: 40rem; }
-.pt-splash h1 { margin-bottom: 20px; }
-.pt-splash h2 { font-weight: 400; margin-bottom: 50px; }
+
+/* The three intro lines */
+.pt-intro { margin-bottom: 20px; }
+.pt-intro__line { margin: 0 0 20px; font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
+  font-weight: 400; font-size: 1.75rem; line-height: 1.25; color: #fff; }
+.pt-intro__line--bold { font-weight: 700; }
+@media (max-width: 40.0525em) {
+  .pt-intro { margin-bottom: 5px; }
+  .pt-intro__line { font-size: 1.3125rem; margin-bottom: 14px; }
+}
+/* While the intro plays: each line slides in from its side and stays */
+.pt-splash.is-animating .pt-intro__line { opacity: 0; animation: pt-slide-left .9s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation-delay: var(--d); }
+.pt-splash.is-animating .pt-intro__line--right { animation-name: pt-slide-right; }
+@keyframes pt-slide-left { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes pt-slide-right { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+
+/* Skip intro, top right of the header */
+.pt-header .govuk-width-container { position: relative; }
+.pt-skip { position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  font-family: "GDS Transport", arial, sans-serif; font-size: 1rem; line-height: 1.25; }
+.pt-skip:link, .pt-skip:visited, .pt-skip:hover { color: #fff; }
+.pt-skip:hover { text-decoration-thickness: 3px; }
+.pt-skip:focus { outline: 3px solid transparent; color: #0b0c0c; background: var(--pt-yellow);
+  box-shadow: 0 -2px var(--pt-yellow), 0 4px #0b0c0c; text-decoration: none; }
 /* Full-screen splash: nothing above or below it */
 .pt--full .pt-splash { min-height: calc(100svh - 61px); box-sizing: border-box; }
 
@@ -102,7 +126,14 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 /* The pledge under the thumbprint, above the hint: first person, like taking an oath */
 .pt-pledge { margin: 0 0 -5px; font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
   font-weight: 700; font-size: 1.5rem; line-height: 1.25; color: var(--pt-yellow); }
-@media (max-width: 40.0525em) { .pt-pledge { font-size: 1.25rem; } }
+@media (max-width: 40.0525em) {
+  .pt-pledge { font-size: 1.25rem; }
+  /* Smaller thumbprint on phones, so the whole splash fits on one screen */
+  .pt-thumb { width: 104px; height: 104px; margin: 14px 0; }
+  .pt-thumb__print { width: 58px; height: 58px; }
+  .pt-thumb-wrap { gap: 10px; }
+  .pt--full .pt-splash { padding: 20px 0; }
+}
 
 .pt-leaving .pt-splash { opacity: 0; transform: scale(1.03); }
 
@@ -286,14 +317,6 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-shuffle.is-busy svg { animation: pt-spin 0.9s linear infinite; }
 @keyframes pt-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .pt-shuffle.is-busy svg { animation: none; } .pt-shuffle.is-busy { opacity: 0.6; } }
-
-/* Question 4: place and requirements, on blue */
-.pt-extras { max-width: 30em; margin: 20px auto 0; text-align: left; }
-.pt-extras .govuk-label, .pt-extras .govuk-hint { color: #fff; }
-.pt-extras .govuk-hint { color: var(--pt-pale); }
-.pt-extras .govuk-input, .pt-extras .govuk-textarea { border-color: #fff; }
-.pt-extras .govuk-input:focus, .pt-extras .govuk-textarea:focus { outline-color: var(--pt-yellow); }
-.pt-extras .govuk-button { width: 100%; }
 
 /* Real events */
 .pt-tag--real { background: #00703c; border-color: #00703c; color: #fff; }
