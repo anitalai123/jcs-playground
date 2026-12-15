@@ -1,0 +1,34 @@
+/* "What's your ideal adventure setting?" as a dial (see dial.js) */
+
+.pt-dial { width: min(100%, 24rem); margin: 0 auto 30px; text-align: center; }
+.pt-dial__now { margin: 0 0 15px; min-height: 1.5em; font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
+  font-size: 1.1875rem; line-height: 1.4; color: var(--pt-pale); }
+.pt-dial__label { font-weight: 700; color: #fff; }
+
+/* The chosen answer, big: the pictures sit on top of each other and the chosen one pops in */
+.pt-dial__hero { position: relative; width: 140px; height: 140px; margin: 0 auto; }
+.pt-dial__pic { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--bg);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .15); opacity: 0; scale: .6; transition: opacity .2s ease, scale .35s cubic-bezier(.2, 1.6, .4, 1); }
+.pt-dial__pic.is-on { opacity: 1; scale: 1; }
+.pt-dial__hint { display: block; margin: 12px auto 8px; color: var(--pt-pale); }
+
+/* The dial: the chosen segment gets a white outline and a full-strength icon, the needle swings to its middle */
+.pt-dial__arc { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pt-dial__seg path { stroke: var(--pt-blue); stroke-width: 4; stroke-linejoin: round; transition: stroke .2s ease; }
+.pt-dial__seg g { opacity: .45; transition: opacity .2s ease; }
+.pt-dial__seg.is-on path { stroke: #fff; stroke-width: 5; }
+.pt-dial__seg.is-on g { opacity: 1; }
+.pt-dial__needle { transform-origin: 150px 150px; rotate: calc((var(--v) - 1) * 60deg); transition: rotate .4s cubic-bezier(.2, 1.4, .4, 1); }
+.pt-dial:has(.pt-dial__input:focus-visible) .pt-dial__arc { outline: 3px solid var(--pt-yellow); outline-offset: 6px; border-radius: 8px; }
+
+/* Continue: a filled pill, the main action */
+.pt-dial__go { display: block; width: 100%; max-width: 24rem; margin: 0 auto; box-sizing: border-box; background: #fff; color: var(--pt-blue); font-weight: 700; }
+.pt-dial__go:hover { background: var(--pt-pale); }
+
+@media (max-width: 40.0525em) {
+  .pt-dial__hero { width: 112px; height: 112px; }
+  .pt-dial__pic svg { width: 68px; height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-dial *, .pt-dial { transition: none !important; }
+}

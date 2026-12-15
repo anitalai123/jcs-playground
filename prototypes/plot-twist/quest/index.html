@@ -41,13 +41,14 @@
     const id = new URLSearchParams(location.search).get('q')
     const quest = quests.find(q => q.id === id) || quests[0]
     // Quests with a flow built so far
-    const ready = { people: '../people/' }
+    const ready = { people: '../people/', curiosity: '../curiosity/' }
     document.title = `${quest.title} – SideQuest – Prototype`
     document.getElementById('quest').innerHTML = `
       <img class="pt-quest__img pt-rise" style="--i:0" src="../images/${quest.id}.svg" alt="" width="240" height="180">
       <span class="govuk-caption-xl">Side quest</span>
       <h1 class="govuk-heading-xl">${quest.title}</h1>
       <p class="govuk-body-l">${quest.text}</p>
+      ${ready[quest.id] ? `
       <div class="pt-next">
         <h2 class="govuk-heading-s">How it works</h2>
         <ol class="govuk-body">
@@ -56,6 +57,7 @@
           <li>Slide to accept, and we’ll show you how to do it</li>
         </ol>
       </div>
+      ` : ''}
       ${ready[quest.id]
         ? `<a href="${ready[quest.id]}" role="button" draggable="false" class="govuk-button govuk-button--inverse" data-module="govuk-button">Start</a>`
         : `<p class="govuk-body">This quest is coming soon. Try the people quest.</p>`}`

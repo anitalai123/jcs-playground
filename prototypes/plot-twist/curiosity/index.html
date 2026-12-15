@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d70b8">
+  <!-- Prototypes shouldn't show up in search results -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>The curiosity quest – SideQuest – Prototype</title>
+  <!-- GOV.UK Frontend 6.5.1 (https://design-system.service.gov.uk/), served from /assets so the GDS Transport font loads -->
+  <link rel="stylesheet" href="/assets/govuk-frontend.min.css">
+  <link rel="stylesheet" href="/plot-twist/plot-twist.css">
+  <link rel="stylesheet" href="/plot-twist/people/faces.css">
+  <link rel="stylesheet" href="/plot-twist/people/blobs.css">
+  <link rel="stylesheet" href="/plot-twist/curiosity/styles.css">
+  <link rel="stylesheet" href="/plot-twist/curiosity/dial.css">
+</head>
+<body class="govuk-template__body pt pt--full">
+  <!-- SideQuest header: its own, not the GOV.UK one -->
+  <header class="pt-header">
+    <div class="govuk-width-container">
+      <a href="../" class="pt-header__title">SideQuest</a>
+    </div>
+  </header>
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+
+
+  <div class="govuk-width-container">
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div id="view" class="pt-view"></div>
+    </main>
+  </div>
+
+
+  <script type="module">
+    import { initAll } from '/assets/govuk-frontend.min.js'
+    initAll()
+
+    import { questions, rank, starters } from './adventures.js'
+    import { startFlow } from '/plot-twist/flow.js'
+    import { variants } from './styles.js'
+    import { dialHTML, setupDial } from './dial.js'
+
+    startFlow({
+      quest: 'curiosity', name: 'The curiosity quest', tag: 'Curiosity quest', key: 'pt-curiosity',
+      questions, starters,
+      fromList: answers => rank(answers).map(a => ({ ...a, starters })),
+      // Picked: the world as Blobs, the setting as a dial, the kind of quest as Faces
+      styles: { world: variants.blobs.html, setting: dialHTML, kind: variants.faces.html },
+      setup: { setting: setupDial },
+      // 5 design options, for any question without a style picked: Tiles, Shapes, Blobs, Faces, Chat
+      variants
+    })
+  </script>
+</body>
+</html>

@@ -177,6 +177,13 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt .pt-card__title a:link, .pt .pt-card__title a:visited, .pt .pt-card__title a:hover { color: var(--pt-ink); }
 /* The whole card is the link */
 .pt-card__title a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+/* Bottom of each quest card: a Try now pill or Coming soon!, the same height so every tile matches */
+.pt-card__foot { margin-top: auto; padding-top: 12px; min-height: 34px; display: flex; align-items: center; justify-content: center; }
+.pt-card__soon { margin: 0; color: var(--pt-ink-soft); font-size: .8125rem; font-weight: 700; }
+.pt-card__try { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--pt-blue); color: #fff;
+  font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.pt-card:hover .pt-card__try { background: var(--pt-blue-dark); }
+.pt-card:focus-within .pt-card__try { background: #0b0c0c; color: var(--pt-yellow); }
 .pt-card__text { margin: 0; color: var(--pt-ink-soft); font-size: 1rem; line-height: 1.4; }
 /* GOV.UK focus, card-sized */
 .pt-card:focus-within { background: var(--pt-yellow); outline: 3px solid transparent; box-shadow: 0 4px #0b0c0c; }
@@ -236,6 +243,29 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-dots span:nth-child(2) { animation-delay: .2s; }
 .pt-dots span:nth-child(3) { animation-delay: .4s; }
 @keyframes pt-dot { 40% { opacity: 1; } }
+
+/* Surprise me: a deck of adventures shuffles past, slows down and lands on one */
+.pt-shuffling { padding: 20px 0 40px; overflow-x: clip; }
+.pt-deck { position: relative; width: 280px; height: 320px; margin: 30px auto 25px; }
+/* Two cards peeking out behind, so it reads as a deck */
+.pt-deck::before, .pt-deck::after { content: ""; position: absolute; inset: 0; border-radius: 24px; background: var(--pt-card); opacity: .35; }
+.pt-deck::before { rotate: -7deg; translate: -10px 6px; }
+.pt-deck::after { rotate: 5deg; translate: 10px 4px; opacity: .55; }
+.pt-mini { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 24px; border-radius: 24px; background: var(--bg); color: var(--pt-ink); box-shadow: 0 6px 0 rgba(0, 0, 0, .15);
+  animation: pt-deal-in var(--speed) cubic-bezier(.2, .7, .2, 1) both; }
+.pt-mini.is-out { animation: pt-deal-out var(--speed) ease-in both; z-index: 0; }
+@keyframes pt-deal-in { from { translate: 70% 0; rotate: 12deg; opacity: 0; } }
+@keyframes pt-deal-out { to { translate: -70% 10px; rotate: -14deg; opacity: 0; } }
+.pt-mini img { display: block; width: 120px; height: auto; }
+.pt-mini__type { padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--pt-ink); font-family: "GDS Transport", arial, sans-serif;
+  font-weight: 700; font-size: .875rem; text-transform: uppercase; letter-spacing: .04em; }
+.pt-mini__title { margin: 0; font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased;
+  font-weight: 700; font-size: 1.375rem; line-height: 1.2; text-align: center; }
+/* The one it lands on: a little bounce and a yellow ring */
+.pt-mini.is-winner { animation: pt-deal-in var(--speed) cubic-bezier(.2, .7, .2, 1) both, pt-land .6s cubic-bezier(.2, 1.6, .4, 1) var(--speed) both;
+  box-shadow: 0 0 0 5px var(--pt-yellow), 0 8px 0 rgba(0, 0, 0, .2); }
+@keyframes pt-land { 40% { scale: 1.08; } to { scale: 1; } }
 
 /* The Adventure card: a full page of off-white */
 .pt-card-caption { display: block; margin: 10px 0 15px; }

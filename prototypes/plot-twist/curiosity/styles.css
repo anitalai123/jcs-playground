@@ -1,0 +1,109 @@
+/* Curiosity quest: the 5 design options for answers (see styles.js).
+   Blobs and Faces use ../people/blobs.css and ../people/faces.css; faces.css also holds .pt-who and the tick. */
+
+/* ---------- Design option switcher: a prototype control, not part of the design ---------- */
+.pt-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: -10px auto 25px; padding: 6px;
+  border: 1px dashed var(--pt-line); border-radius: 999px; width: max-content; max-width: 100%; box-sizing: border-box; }
+.pt-switch__label, .pt-switch button { font-family: "GDS Transport", arial, sans-serif; font-size: 1rem; line-height: 1; }
+.pt-switch__label { padding: 0 8px; color: var(--pt-pale); }
+.pt-switch button { padding: 8px 12px; border: 0; border-radius: 999px; background: transparent; color: #fff; cursor: pointer; }
+.pt-switch button:hover { background: rgba(255, 255, 255, .14); }
+.pt-switch button[aria-pressed="true"] { background: #fff; color: var(--pt-blue); font-weight: 700; }
+.pt-switch button:focus-visible { outline: 3px solid transparent; background: var(--pt-yellow); color: var(--pt-ink); box-shadow: 0 4px #0b0c0c; }
+@media (max-width: 40.0525em) {
+  .pt-switch { gap: 0; padding: 4px; }
+  .pt-switch__label { display: none; }
+  .pt-switch button { padding: 8px 7px; font-size: .875rem; }
+}
+
+/* ---------- A: Tiles, a bento grid. Every 2nd of 5 is tall, every 5th is wide (unless it's last) ---------- */
+.pt-who--tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; grid-auto-flow: dense; gap: 14px; }
+.pt-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px 18px !important;
+  border-radius: 28px; background: var(--bg); color: var(--pt-ink); transition: translate .2s ease; }
+.pt-tile:nth-child(5n+2) { grid-row: span 2; }
+.pt-tile:nth-child(5n+5):not(:last-child) { grid-column: span 2; flex-direction: row; text-align: left; }
+.pt-tile:nth-child(5n+5):not(:last-child) .pt-tile__label { flex: 1; }
+.pt-tile:nth-child(5n+5):not(:last-child) .pt-tile__toggle { width: auto; margin: 0; }
+.pt-tile:hover { translate: 0 -3px; }
+.pt-tile__icon svg { display: block; width: 56px; height: 56px; }
+.pt-tile:nth-child(5n+2) .pt-tile__icon svg { width: 104px; height: 104px; }
+.pt-tile__label { font-weight: 700; font-size: 1.1875rem; line-height: 1.2; text-align: center; }
+.pt-tile:nth-child(5n+5):not(:last-child) .pt-tile__label { text-align: left; }
+/* On/Off row with a little switch, like a smart home tile */
+.pt-tile__toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: auto; font-size: 1rem; gap: 10px; }
+.pt-tile:nth-child(5n+2) .pt-tile__toggle { margin-top: 10px; }
+.pt-switchy { position: relative; width: 46px; height: 26px; border-radius: 13px; background: rgba(11, 12, 12, .18); transition: background .2s ease; flex: none; }
+.pt-switchy::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  transition: left .25s cubic-bezier(.2, 1.6, .4, 1); }
+.pt-tile[aria-pressed="true"] { box-shadow: 0 0 0 4px #fff; }
+.pt-tile__on, .pt-tile[aria-pressed="true"] .pt-tile__off { display: none; }
+.pt-tile[aria-pressed="true"] .pt-tile__on { display: inline; font-weight: 700; }
+.pt-tile[aria-pressed="true"] .pt-switchy { background: var(--pt-ink); }
+.pt-tile[aria-pressed="true"] .pt-switchy::after { left: 23px; }
+@media (max-width: 40.0525em) {
+  .pt-who--tiles { grid-auto-rows: 150px; gap: 10px; }
+  .pt-tile { padding: 12px !important; border-radius: 22px; gap: 6px; }
+  .pt-tile__icon svg { width: 44px; height: 44px; }
+  .pt-tile:nth-child(5n+2) .pt-tile__icon svg { width: 80px; height: 80px; }
+  .pt-tile__label { font-size: 1rem; }
+}
+
+/* ---------- C: Blobs (styles in ../people/blobs.css): bigger illustrations on this quest ---------- */
+.pt-who--blobs .pt-blob { min-height: 124px; }
+.pt-who--blobs .pt-blob__icon { width: 88px; height: 88px; }
+.pt-who--blobs .pt-blob__icon svg { width: 60px; height: 60px; }
+@media (max-width: 40.0525em) {
+  .pt-who--blobs .pt-blob { min-height: 168px; }
+  .pt-who--blobs .pt-blob__icon { width: 76px; height: 76px; }
+  .pt-who--blobs .pt-blob__icon svg { width: 52px; height: 52px; }
+}
+
+/* ---------- B: Shapes, scattered ---------- */
+.pt-who--shapes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; padding: 10px 0 20px; }
+.pt-shape { position: relative; display: grid; place-items: center; width: 180px; aspect-ratio: 1; background: none; color: var(--pt-ink); }
+.pt-shape:nth-child(3n+2) { margin-top: 30px; }
+.pt-shape__bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: var(--tilt);
+  transition: rotate .3s cubic-bezier(.2, 1.6, .4, 1), scale .3s cubic-bezier(.2, 1.6, .4, 1); }
+.pt-shape:hover .pt-shape__bg { rotate: 0deg; scale: 1.05; }
+.pt-shape__label { position: relative; max-width: 62%; font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-align: center; }
+.pt-shape .pt-who-check { position: absolute; top: 6px; right: 6px; background: var(--pt-ink); color: #fff; }
+.pt-shape[aria-pressed="true"] .pt-shape__bg { scale: 1.08; }
+.pt-shape[aria-pressed="true"] .pt-shape__bg path { stroke: #fff; stroke-width: 4; }
+@media (max-width: 40.0525em) {
+  .pt-shape { width: 47%; }
+  .pt-shape:nth-child(3n+2) { margin-top: 0; }
+  .pt-shape:nth-child(even) { margin-top: 26px; margin-bottom: -26px; }
+  .pt-who--shapes { padding-bottom: 36px; }
+  .pt-shape__label { font-size: 1rem; }
+}
+
+/* ---------- E: Chat, a stack of speech bubbles ---------- */
+.pt-who--chat { display: flex; flex-direction: column; padding-bottom: 10px; }
+.pt-bubble { position: relative; display: flex; align-items: center; gap: 16px; padding: 22px 22px 30px !important; margin-top: -10px;
+  border-radius: 34px; background: var(--bg); color: var(--pt-ink); text-align: left; transition: translate .2s ease; }
+.pt-bubble:first-child { margin-top: 0; }
+/* The tail: points down from the left, or the right */
+.pt-bubble::after { content: ""; position: absolute; bottom: -28px; left: 52px; width: 34px; height: 34px; background: var(--bg);
+  clip-path: polygon(0 0, 100% 0, 15% 100%); }
+.pt-bubble--right::after { left: auto; right: 52px; clip-path: polygon(0 0, 100% 0, 85% 100%); }
+.pt-bubble:last-child::after { display: none; }
+.pt-bubble:hover { translate: 6px 0; }
+.pt-bubble--right:hover { translate: -6px 0; }
+.pt-bubble__avatar { display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: 50%; background: #fff; }
+.pt-bubble__text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.pt-bubble__name { font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
+.pt-bubble__quote { font-size: 1rem; line-height: 1.35; opacity: .8; }
+.pt-bubble .pt-who-check { background: var(--pt-ink); color: #fff; }
+.pt-bubble[aria-pressed="true"] { box-shadow: inset 0 0 0 4px #fff; }
+.pt-bubble:focus-visible { z-index: 99 !important; }
+@media (max-width: 40.0525em) {
+  .pt-bubble { gap: 12px; padding: 16px 16px 24px !important; border-radius: 26px; }
+  .pt-bubble__avatar { width: 48px; height: 48px; }
+  .pt-bubble__avatar svg { width: 30px; height: 30px; }
+  .pt-bubble__name { font-size: 1.0625rem; }
+  .pt-bubble__quote { font-size: .9375rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-who *, .pt-who { transition: none !important; }
+}
