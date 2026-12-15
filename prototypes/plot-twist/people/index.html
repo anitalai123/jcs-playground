@@ -45,6 +45,7 @@
     const levelLabel = { comfortable: 'Comfortable', stretch: 'A little stretch' }
     const current = () => state.list[state.i]
     // AI text goes into the page, so escape it
+    const kind = a => a.source === 'Opportunity Exchange' ? 'opportunity' : 'event'
     const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
     const whoLabel = { creatives: 'Creatives', artsy: 'Arty types', tech: 'Tech people', outdoorsy: 'Outdoorsy types', makers: 'Makers and fixers', changemakers: 'Changemakers', founders: 'Entrepreneurs', bookworms: 'Bookworms', foodies: 'Foodies' }
 
@@ -119,7 +120,7 @@
           <span class="govuk-caption-l">The people quest</span>
           <div class="pt-progress" aria-label="Question 4 of 4">${[0, 1, 2, 3].map(() => '<span class="is-done"></span>').join('')}</div>
           <h1 class="govuk-heading-l" tabindex="-1">Anything else we should know?</h1>
-          <p class="govuk-body">Tell us where you are and we’ll look for real events on Eventbrite and Meetup. Both are optional.</p>
+          <p class="govuk-body">Tell us where you are and we’ll look for real events and opportunities on Eventbrite, Meetup and Opportunity Exchange. Both are optional.</p>
           <form class="pt-extras" id="extras" novalidate>
             <div class="govuk-form-group">
               <label class="govuk-label govuk-label--s" for="place">Town, city or postcode</label>
@@ -154,7 +155,7 @@
       const asked = { ...state.answers }
       const { place, how } = state.answers
       const msgs = place || how === 'online'
-        ? [`Searching Eventbrite and Meetup${place ? ` near ${place}` : ''}.`, 'Checking dates and prices.', 'Picking the ones that suit you.', 'Making sure the links are real.', 'Nearly there.']
+        ? [`Searching Eventbrite, Meetup and Opportunity Exchange${place ? ` near ${place}` : ''}.`, 'Checking dates and prices.', 'Picking the ones that suit you.', 'Making sure the links are real.', 'Nearly there.']
         : ['Thinking about who you could meet.', 'Looking for something a bit different.', 'Nearly there.']
       const tick = () => { const el = document.getElementById('finding-msg'); if (el) el.textContent = msgs.shift() || 'Nearly there.' }
       setTimeout(tick, 1200)
@@ -176,7 +177,7 @@
       return `
         <article class="pt-adventure" aria-labelledby="adv-title">
           <ul class="pt-tags" aria-label="About this adventure">
-            <li class="pt-tag pt-tag--quest">People quest</li><li class="pt-tag">${esc(a.type)}</li><li class="pt-tag">${levelLabel[a.level] || ''}</li>${a.url ? `<li class="pt-tag pt-tag--real">Real event on ${esc(a.source)}</li>` : state.ai ? '<li class="pt-tag">Suggested by AI</li>' : ''}
+            <li class="pt-tag pt-tag--quest">People quest</li><li class="pt-tag">${esc(a.type)}</li><li class="pt-tag">${levelLabel[a.level] || ''}</li>${a.url ? `<li class="pt-tag pt-tag--real">Real ${kind(a)} on ${esc(a.source)}</li>` : state.ai ? '<li class="pt-tag">Suggested by AI</li>' : ''}
           </ul>
           <img class="pt-adventure__img" src="../images/people.svg" alt="" width="200" height="150">
           <h1 class="govuk-heading-xl" id="adv-title" tabindex="-1">${esc(a.title)}</h1>
@@ -191,7 +192,7 @@
             <div><dt>Where</dt><dd>${esc(a.where)}</dd></div>
             <div><dt>Who you’ll meet</dt><dd>${esc(a.meet)}</dd></div>
           </dl>
-          ${a.url ? `<p class="pt-source"><a class="govuk-link govuk-link--inverse" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">See this event on ${esc(a.source)} (opens in new tab)</a></p>` : ''}
+          ${a.url ? `<p class="pt-source"><a class="govuk-link govuk-link--inverse" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">See this ${kind(a)} on ${esc(a.source)} (opens in new tab)</a></p>` : ''}
         </article>`
     }
 
@@ -321,7 +322,7 @@
           <ul class="pt-facts pt-facts--inline">
             <li><strong>${a.url ? 'When' : 'Time'}</strong> ${esc(a.time)}</li><li><strong>Cost</strong> ${esc(a.cost)}</li><li><strong>Where</strong> ${esc(a.where)}</li>
           </ul>
-          ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" role="button" draggable="false" class="govuk-button govuk-button--inverse pt-book" data-module="govuk-button">Book on ${esc(a.source)}<span class="govuk-visually-hidden"> (opens in new tab)</span></a>` : ''}
+          ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" role="button" draggable="false" class="govuk-button govuk-button--inverse pt-book" data-module="govuk-button">${kind(a) === 'event' ? 'Book' : 'Sign up'} on ${esc(a.source)}<span class="govuk-visually-hidden"> (opens in new tab)</span></a>` : ''}
           <section class="pt-paper pt-rise" style="--i:1">
             <h2 class="govuk-heading-m">How to do it</h2>
             <ol class="pt-steps">${a.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>

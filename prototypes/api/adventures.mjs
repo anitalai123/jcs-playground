@@ -11,8 +11,10 @@
 import Anthropic from '@anthropic-ai/sdk'
 
 // Sites Claude may search for real events, and what one event's own page looks like on each
-const SOURCES = { 'eventbrite.co.uk': 'Eventbrite', 'eventbrite.com': 'Eventbrite', 'meetup.com': 'Meetup' }
-const EVENT_PAGE = { Eventbrite: /^\/e\/[^/]+/, Meetup: /\/events\/\d+/ }
+const SOURCES = { 'eventbrite.co.uk': 'Eventbrite', 'eventbrite.com': 'Eventbrite', 'meetup.com': 'Meetup', 'opportunityexchange.org': 'Opportunity Exchange' }
+const EVENT_PAGE = { Eventbrite: /^\/e\/[^/]+/, Meetup: /\/events\/\d+/, 'Opportunity Exchange': /^\/opportunities\/[a-z0-9-]+\/?$/ }
+// These sites say "not found" for a made-up link, so a link can be checked by asking them
+const CHECKABLE = ['Eventbrite', 'Opportunity Exchange']
 
 // Only the pill answers are accepted, so the endpoint can't be used for anything else
 const WHO = {
@@ -46,9 +48,9 @@ Suggest general kinds of activity found in most UK towns or online. Never name a
 
 const EVENTS = `${STYLE}
 
-Find real, upcoming events by searching ${[...new Set(Object.values(SOURCES))].join(' and ')}. Only suggest events you found in your search results, and use each event's own page link exactly as it appeared as a search result. It must be the page for that one event: Eventbrite event pages have /e/ in the link, and Meetup event pages have /events/ followed by a number. Search and listing pages don't count, so if you spot a good event on a listing page, search for its name to get its own page. Prefer events with a clear date in the next 6 weeks, near the person's place (or online if they chose online). Don't suggest an event if you aren't sure it's upcoming. It's fine to suggest fewer than 3 if you can't find good ones.
+Find real, upcoming events and opportunities by searching ${[...new Set(Object.values(SOURCES))].join(', ').replace(/, ([^,]+)$/, ' and $1')}. Opportunity Exchange lists free opportunities such as visits, courses, volunteering and mentoring: include one when it suits the person, especially if it involves meeting people. Only suggest events you found in your search results, and use each event's own page link exactly as it appeared as a search result. It must be the page for that one event: Eventbrite event pages have /e/ in the link, Meetup event pages have /events/ followed by a number, and Opportunity Exchange pages have /opportunities/ followed by the opportunity's name. Search and listing pages don't count, so if you spot a good event on a listing page, search for its name to get its own page. Prefer events with a clear date in the next 6 weeks, near the person's place (or online if they chose online). Don't suggest an event if you aren't sure it's upcoming. It's fine to suggest fewer than 3 if you can't find good ones.
 
-Use the event's real name, date, venue and price from the listing. If a detail isn't in the listing, say so plainly (for example "Check the listing"), never guess.
+Use the event's real name, date, venue and price from the listing. For an Opportunity Exchange opportunity without a date, use its commitment and deadline for the time, for example "2 to 3 hours, no deadline". If a detail isn't in the listing, say so plainly (for example "Check the listing"), never guess.
 
 When you've chosen, call show_adventures once with your picks.`
 
@@ -81,6 +83,28 @@ const EVENT_FIELDS = {
   organiser: { type: 'string', description: 'Who runs it, from the listing, or "Check the listing"' }
 }
 
+// Opportunity Exchange isn't well covered by web search, so read its list of opportunities directly.
+// Kept for an hour per server instance. Claude may only pick links from this list.
+const OPPORTUNITIES_URL = 'https://www.opportunityexchange.org/opportunities'
+let opportunities = { at: 0, list: [] }
+async function loadOpportunities () {
+  if (Date.now() - opportunities.at < 3600e3) return opportunities.list
+  try {
+    const res = await fetch(OPPORTUNITIES_URL, { signal: AbortSignal.timeout(6000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; PlotTwistPrototype/1.0)' } })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const page = await res.text()
+    const parts = page.split(/href="\/opportunities\/([a-z0-9-]+)"/)
+    const list = []
+    for (let i = 1; i < parts.length; i += 2) {
+      const text = parts[i + 1].replace(/<a\s[^>]*$/, '').replace(/^>/, '').replace(/<[^>]+>/g, ' | ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"')
+        .replace(/\s+/g, ' ').replace(/( \|)+/g, ' |').replace(/^[ |]+|[ |]+$/g, '').slice(0, 260)
+      if (!list.some(o => o.slug === parts[i])) list.push({ slug: parts[i], url: `${OPPORTUNITIES_URL}/${parts[i]}`, text })
+    }
+    opportunities = { at: Date.now(), list }
+  } catch (error) { console.error('Could not read Opportunity Exchange:', error.message) }
+  return opportunities.list
+}
+
 const client = new Anthropic()
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } })
 const clean = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n) : '')
@@ -96,7 +120,11 @@ function describe ({ who, how, level, place, extra, exclude }) {
 // Real events: Claude searches the listing sites, then hands back its picks through a tool
 async function findEvents (answers) {
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
-  const messages = [{ role: 'user', content: `Today is ${today}. ${describe(answers)}\n\nFind up to 3 different real events for them.` }]
+  const listed = await loadOpportunities()
+  const catalogue = listed.length
+    ? `\n\nOpportunity Exchange's current opportunities (pick from these only, using the exact link; many are for young people exploring careers, so only pick one that really suits them):\n${listed.map(o => `- ${o.url} : ${o.text}`).join('\n')}`
+    : ''
+  const messages = [{ role: 'user', content: `Today is ${today}. ${describe(answers)}\n\nFind up to 3 different real events or opportunities for them.${catalogue}` }]
   const params = {
     model: 'claude-opus-5-5',
     max_tokens: 16000,
@@ -128,7 +156,7 @@ async function findEvents (answers) {
   response.allContent = allContent
   // Every link the searches really returned, including ones Claude printed while filtering results
   const bare = url => url.replace(/[?#].*$/, '').replace(/\/$/, '')
-  const seen = new Set()
+  const seen = new Set(listed.map(o => o.url))
   for (const block of response.allContent) {
     if (block.type === 'web_search_tool_result' && Array.isArray(block.content)) {
       for (const r of block.content) if (r.url) seen.add(bare(r.url))
@@ -143,18 +171,18 @@ async function findEvents (answers) {
       const site = Object.keys(SOURCES).find(d => u.hostname === d || u.hostname.endsWith('.' + d))
       if (!site || !EVENT_PAGE[SOURCES[site]].test(u.pathname)) return null
       const url = bare(a.url) // drop tracking bits
-      // Not in the results? Eventbrite says "not found" for made-up links, so ask it. (Meetup doesn't, so it must be in the results.)
-      if (!seen.has(url) && !(SOURCES[site] === 'Eventbrite' && await exists(url))) return null
+      // Not in the results? Ask the site, if it says "not found" for made-up links. (Meetup doesn't, so it must be in the results.)
+      if (!seen.has(url) && !(CHECKABLE.includes(SOURCES[site]) && await exists(url, SOURCES[site]))) return null
       return { ...a, url, source: SOURCES[site] }
     } catch { return null }
   }))
   return checked.filter(Boolean).slice(0, 3)
 }
 
-async function exists (url) {
+async function exists (url, source) {
   try {
     const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(6000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; PlotTwistPrototype/1.0)' } })
-    return res.ok && EVENT_PAGE.Eventbrite.test(new URL(res.url).pathname)
+    return res.ok && EVENT_PAGE[source].test(new URL(res.url).pathname)
   } catch { return false }
 }
 
