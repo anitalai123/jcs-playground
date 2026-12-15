@@ -223,6 +223,11 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-pill[aria-pressed="true"] { background: #fff; color: var(--pt-blue); font-weight: 700; }
 .pt-pill[aria-pressed="true"]::before { content: "\2713\00a0"; }
 .pt-pill:focus { outline: 3px solid transparent; background: var(--pt-yellow); color: var(--pt-ink); border-color: var(--pt-yellow); box-shadow: 0 4px #0b0c0c; }
+/* A link that looks like a pill, e.g. Back to side quests */
+.pt-pill--link { display: inline-block; text-decoration: none; }
+.pt-pill--link:link, .pt-pill--link:visited { color: #fff; }
+.pt-pill--link:focus { color: var(--pt-ink); }
+.pt-done__back { margin: 10px 0 30px; }
 
 /* Finding (stands in for AI) */
 .pt-finding { padding: 40px 0; }

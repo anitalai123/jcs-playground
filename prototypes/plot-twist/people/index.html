@@ -253,10 +253,8 @@
             <p class="govuk-body">Not sure what to say? Try one of these.</p>
             <ul class="pt-starters">${(a.starters || starters).map(s => `<li>“${esc(s.replace(/^["“]|["”]$/g, ''))}”</li>`).join('')}</ul>
           </section>
-          <a href="../quests/" role="button" draggable="false" class="govuk-button govuk-button--inverse" data-module="govuk-button">Back to side quests</a>
-          <p class="govuk-body"><a class="govuk-link" href="#card" id="other">Choose a different adventure</a></p>
+          <p class="pt-done__back"><a href="../quests/" class="pt-pill pt-pill--link">Back to side quests</a></p>
         </div>`
-      document.getElementById('other').addEventListener('click', e => { e.preventDefault(); state.i = (state.i + 1) % state.list.length; state.accepted = null; save(); go('#card') })
     }
 
     render()
