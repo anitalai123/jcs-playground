@@ -1,0 +1,8 @@
+{
+  "name": "jcs-playground",
+  "private": true,
+  "description": "Static prototypes, plus serverless functions in api/ (Vercel installs these dependencies for them)",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  }
+}

@@ -281,3 +281,8 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
   .pt-thumb::after { animation: none; }
   .pt-splash, .pt-thumb-wrap { transition: none; }
 }
+
+/* Shuffle while more adventures load */
+.pt-shuffle.is-busy svg { animation: pt-spin 0.9s linear infinite; }
+@keyframes pt-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pt-shuffle.is-busy svg { animation: none; } .pt-shuffle.is-busy { opacity: 0.6; } }

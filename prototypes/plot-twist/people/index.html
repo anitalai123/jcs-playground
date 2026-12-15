@@ -34,16 +34,36 @@
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
 
-    import { questions, rank, adventures, starters } from './adventures.js'
+    import { questions, rank, starters } from './adventures.js'
 
     // ---------- State: kept for the visit, so refresh and back keep your answers ----------
     const KEY = 'pt-people'
-    const state = Object.assign({ answers: {}, order: [], i: 0, accepted: null }, JSON.parse(sessionStorage.getItem(KEY) || '{}'))
+    const state = Object.assign({ answers: {}, list: [], i: 0, accepted: null, ai: false }, JSON.parse(sessionStorage.getItem(KEY) || '{}'))
     const save = () => sessionStorage.setItem(KEY, JSON.stringify(state))
     const view = document.getElementById('view')
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     const levelLabel = { comfortable: 'Comfortable', stretch: 'A little stretch' }
-    const current = () => adventures.find(a => a.id === state.order[state.i])
+    const current = () => state.list[state.i]
+    // AI text goes into the page, so escape it
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+    const whoLabel = { creatives: 'Creatives', artsy: 'Arty types', tech: 'Tech people', outdoorsy: 'Outdoorsy types', makers: 'Makers and fixers', changemakers: 'Changemakers', founders: 'Entrepreneurs', bookworms: 'Bookworms', foodies: 'Foodies' }
+
+    // ---------- Adventures: from Claude via /api/adventures, or the written list if that fails ----------
+    async function askAI (exclude) {
+      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000)
+      try {
+        const res = await fetch('/api/adventures', {
+          method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctrl.signal,
+          body: JSON.stringify({ ...state.answers, exclude })
+        })
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return (await res.json()).adventures
+      } finally { clearTimeout(timer) }
+    }
+    // The hand-written list, shaped like the AI's answers
+    const fromList = (skip = []) => rank(state.answers).filter(a => !skip.includes(a.title)).map(a => ({
+      ...a, meet: a.who.includes('anyone') ? 'All sorts' : a.who.map(w => whoLabel[w]).join(', '), starters
+    }))
 
     // ---------- Routing: #q1 #q2 #q3 #finding #card #done ----------
     function go (hash, replace) {
@@ -54,7 +74,7 @@
 
     function render () {
       let route = location.hash.slice(1) || 'q1'
-      if ((route === 'card' || route === 'done') && !state.order.length) route = 'q1'
+      if ((route === 'card' || route === 'done') && !state.list.length) route = 'q1'
       if (route === 'done' && !state.accepted) route = 'card'
       const q = route.match(/^q([123])$/)
       if (q) showQuestion(Number(q[1]) - 1)
@@ -95,10 +115,22 @@
         <div class="pt-finding">
           <img class="pt-finding__img" src="../images/people.svg" alt="" width="200" height="150">
           <h1 class="govuk-heading-l" tabindex="-1">Finding your adventure<span class="pt-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></h1>
-          <p class="govuk-body">Matching your answers to things you could try.</p>
+          <p class="govuk-body" id="finding-msg">Matching your answers to things you could try.</p>
         </div>`
-      state.order = rank(state.answers).map(a => a.id); state.i = 0; state.accepted = null; save()
-      setTimeout(() => { if (location.hash === '#finding') go('#card', true) }, reduceMotion ? 300 : 1800)
+      state.list = []; state.i = 0; state.accepted = null; save()
+      const asked = { ...state.answers }
+      const msgs = ['Thinking about who you could meet.', 'Looking for something a bit different.', 'Nearly there.']
+      const ticker = setInterval(() => { const el = document.getElementById('finding-msg'); if (el) el.textContent = msgs.shift() || 'Nearly there.' }, 3500)
+      const wait = new Promise(resolve => setTimeout(resolve, reduceMotion ? 300 : 1800)) // a beat, even if it's quick
+      askAI([])
+        .then(list => { state.ai = true; return list })
+        .catch(err => { console.warn('Using the written adventures:', err.message); state.ai = false; return fromList() })
+        .then(async list => {
+          await wait; clearInterval(ticker)
+          if (location.hash !== '#finding' || JSON.stringify(asked) !== JSON.stringify(state.answers)) return
+          state.list = list; state.i = 0; save()
+          go('#card', true)
+        })
     }
 
     // ---------- The Adventure card ----------
@@ -106,27 +138,27 @@
       return `
         <article class="pt-adventure" aria-labelledby="adv-title">
           <ul class="pt-tags" aria-label="About this adventure">
-            <li class="pt-tag pt-tag--quest">People quest</li><li class="pt-tag">${a.type}</li><li class="pt-tag">${levelLabel[a.level]}</li>
+            <li class="pt-tag pt-tag--quest">People quest</li><li class="pt-tag">${esc(a.type)}</li><li class="pt-tag">${levelLabel[a.level] || ''}</li>${state.ai ? '<li class="pt-tag">Suggested by AI</li>' : ''}
           </ul>
           <img class="pt-adventure__img" src="../images/people.svg" alt="" width="200" height="150">
-          <h1 class="govuk-heading-xl" id="adv-title" tabindex="-1">${a.title}</h1>
-          <p class="govuk-body-l">${a.summary}</p>
+          <h1 class="govuk-heading-xl" id="adv-title" tabindex="-1">${esc(a.title)}</h1>
+          <p class="govuk-body-l">${esc(a.summary)}</p>
           <h2 class="govuk-heading-m">About this adventure</h2>
-          <p class="govuk-body">${a.about}</p>
+          <p class="govuk-body">${esc(a.about)}</p>
           <h2 class="govuk-heading-s">Skills you’ll build</h2>
-          <ul class="pt-chips">${a.skills.map(s => `<li>${s}</li>`).join('')}</ul>
+          <ul class="pt-chips">${a.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
           <dl class="pt-facts">
-            <div><dt>Time</dt><dd>${a.time}</dd></div>
-            <div><dt>Cost</dt><dd>${a.cost}</dd></div>
-            <div><dt>Where</dt><dd>${a.where}</dd></div>
-            <div><dt>Who you’ll meet</dt><dd>${a.who.includes('anyone') ? 'All sorts' : a.who.map(w => ({ creatives: 'Creatives', artsy: 'Arty types', tech: 'Tech people', outdoorsy: 'Outdoorsy types', makers: 'Makers and fixers', changemakers: 'Changemakers', founders: 'Entrepreneurs', bookworms: 'Bookworms', foodies: 'Foodies' })[w]).join(', ')}</dd></div>
+            <div><dt>Time</dt><dd>${esc(a.time)}</dd></div>
+            <div><dt>Cost</dt><dd>${esc(a.cost)}</dd></div>
+            <div><dt>Where</dt><dd>${esc(a.where)}</dd></div>
+            <div><dt>Who you’ll meet</dt><dd>${esc(a.meet)}</dd></div>
           </dl>
         </article>`
     }
 
     function showCard () {
       const a = current()
-      document.title = `${a.title} – The people quest – Plot twist – Prototype`
+      document.title = `${esc(a.title)} – The people quest – Plot twist – Prototype`
       view.innerHTML = `
         <a href="#q1" class="govuk-back-link govuk-back-link--inverse">Change my answers</a>
         <span class="govuk-caption-l pt-card-caption">Your adventure</span>
@@ -148,16 +180,35 @@
           <p class="govuk-visually-hidden" id="slide-hint">Slide the arrow to the right to accept. With a keyboard, press Enter.</p>
         </div>`
       document.getElementById('shuffle').addEventListener('click', shuffle)
-      setupSlide(document.getElementById('slide'), () => { state.accepted = current().id; save(); go('#done') })
+      setupSlide(document.getElementById('slide'), () => { state.accepted = current(); save(); go('#done') })
     }
 
-    function shuffle () {
-      const slot = document.getElementById('card-slot')
-      state.i = (state.i + 1) % state.order.length; save()
+    // Fetch the next few while they look at the last one, so Shuffle stays quick
+    let more = null
+    function topUp () {
+      if (more || state.i < state.list.length - 1) return more
+      const seen = state.list.map(a => a.title)
+      more = (state.ai ? askAI(seen) : Promise.reject(new Error('list')))
+        .catch(() => fromList(seen))
+        .then(list => { state.list.push(...(list.length ? list : fromList())); save() })
+        .finally(() => { more = null })
+      return more
+    }
+
+    async function shuffle () {
+      const slot = document.getElementById('card-slot'), btn = document.getElementById('shuffle')
+      if (btn.getAttribute('aria-busy') === 'true') return
+      if (state.i >= state.list.length - 1) {
+        btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-busy')
+        await topUp()
+        btn.removeAttribute('aria-busy'); btn.classList.remove('is-busy')
+      }
+      state.i = (state.i + 1) % state.list.length; save()
+      topUp()
       const swap = () => {
         const a = current()
         slot.innerHTML = cardHTML(a)
-        document.title = `${a.title} – The people quest – Plot twist – Prototype`
+        document.title = `${esc(a.title)} – The people quest – Plot twist – Prototype`
         slot.classList.remove('is-out'); slot.classList.add('is-in')
         setTimeout(() => slot.classList.remove('is-in'), 400)
         document.getElementById('adv-title').focus({ preventScroll: true })
@@ -217,8 +268,8 @@
 
     // ---------- Confirmation ----------
     function showDone () {
-      const a = adventures.find(x => x.id === state.accepted)
-      document.title = `Quest accepted: ${a.title} – Plot twist – Prototype`
+      const a = state.accepted
+      document.title = `Quest accepted: ${esc(a.title)} – Plot twist – Prototype`
       view.innerHTML = `
         <div class="pt-done">
           <div class="pt-done__badge pt-pop" aria-hidden="true">
@@ -226,28 +277,28 @@
             <span class="pt-burst"></span><span class="pt-burst"></span><span class="pt-burst"></span><span class="pt-burst"></span>
           </div>
           <span class="govuk-caption-l">Quest accepted</span>
-          <h1 class="govuk-heading-xl" tabindex="-1">${a.title}</h1>
+          <h1 class="govuk-heading-xl" tabindex="-1">${esc(a.title)}</h1>
           <p class="govuk-body-l">Nice one. Here’s how to make it happen.</p>
           <ul class="pt-facts pt-facts--inline">
-            <li><strong>Time</strong> ${a.time}</li><li><strong>Cost</strong> ${a.cost}</li><li><strong>Where</strong> ${a.where}</li>
+            <li><strong>Time</strong> ${esc(a.time)}</li><li><strong>Cost</strong> ${esc(a.cost)}</li><li><strong>Where</strong> ${esc(a.where)}</li>
           </ul>
           <section class="pt-paper pt-rise" style="--i:1">
             <h2 class="govuk-heading-m">How to do it</h2>
-            <ol class="pt-steps">${a.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            <ol class="pt-steps">${a.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
           </section>
           <section class="pt-paper pt-rise" style="--i:2">
             <h2 class="govuk-heading-m">What to bring</h2>
-            <ul class="pt-bring">${a.bring.map(s => `<li>${s}</li>`).join('')}</ul>
+            <ul class="pt-bring">${a.bring.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
           </section>
           <section class="pt-paper pt-rise" style="--i:3">
             <h2 class="govuk-heading-m">Conversation starters</h2>
             <p class="govuk-body">Not sure what to say? Try one of these.</p>
-            <ul class="pt-starters">${starters.map(s => `<li>“${s}”</li>`).join('')}</ul>
+            <ul class="pt-starters">${(a.starters || starters).map(s => `<li>“${esc(s.replace(/^["“]|["”]$/g, ''))}”</li>`).join('')}</ul>
           </section>
           <a href="../quests/" role="button" draggable="false" class="govuk-button govuk-button--inverse" data-module="govuk-button">Back to side quests</a>
           <p class="govuk-body"><a class="govuk-link" href="#card" id="other">Choose a different adventure</a></p>
         </div>`
-      document.getElementById('other').addEventListener('click', e => { e.preventDefault(); state.i = (state.i + 1) % state.order.length; state.accepted = null; save(); go('#card') })
+      document.getElementById('other').addEventListener('click', e => { e.preventDefault(); state.i = (state.i + 1) % state.list.length; state.accepted = null; save(); go('#card') })
     }
 
     render()
