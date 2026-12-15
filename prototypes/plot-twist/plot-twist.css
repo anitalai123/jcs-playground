@@ -21,7 +21,8 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 /* Everything is centred on Plot twist pages */
 .pt main, .pt-header { text-align: center; }
 .pt .govuk-grid-column-two-thirds { float: none; margin: 0 auto; }
-.pt .govuk-back-link { display: inline-block; }
+.pt .govuk-back-link { display: block; width: max-content; text-align: left; } /* back links sit on the left */
+.pt-question .govuk-caption-l { text-align: left; }
 
 /* Chrome around the page, turned inside out */
 .pt .govuk-service-navigation { background-color: var(--pt-blue); border-bottom-color: var(--pt-line); }

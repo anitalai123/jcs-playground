@@ -119,7 +119,7 @@
             <div><dt>Time</dt><dd>${a.time}</dd></div>
             <div><dt>Cost</dt><dd>${a.cost}</dd></div>
             <div><dt>Where</dt><dd>${a.where}</dd></div>
-            <div><dt>Who you’ll meet</dt><dd>${a.who.includes('anyone') ? 'All sorts' : a.who.map(w => ({ creatives: 'Creatives', artsy: 'Arty types', tech: 'Tech people' })[w]).join(', ')}</dd></div>
+            <div><dt>Who you’ll meet</dt><dd>${a.who.includes('anyone') ? 'All sorts' : a.who.map(w => ({ creatives: 'Creatives', artsy: 'Arty types', tech: 'Tech people', outdoorsy: 'Outdoorsy types', makers: 'Makers and fixers', changemakers: 'Changemakers', founders: 'Entrepreneurs', bookworms: 'Bookworms', foodies: 'Foodies' })[w]).join(', ')}</dd></div>
           </dl>
         </article>`
     }

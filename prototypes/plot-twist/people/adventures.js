@@ -9,6 +9,12 @@ export const questions = [
       { value: 'creatives', label: 'Creatives' },
       { value: 'artsy', label: 'The artsy type' },
       { value: 'tech', label: 'Tech bros' },
+      { value: 'outdoorsy', label: 'Outdoorsy types' },
+      { value: 'makers', label: 'Makers and fixers' },
+      { value: 'changemakers', label: 'Changemakers' },
+      { value: 'founders', label: 'Entrepreneurs' },
+      { value: 'bookworms', label: 'Bookworms' },
+      { value: 'foodies', label: 'Foodies' },
       { value: 'anyone', label: 'Anyone' }
     ]
   },
@@ -52,7 +58,7 @@ export const adventures = [
     about: 'On open studios weekends, painters, potters and printmakers open their doors. It’s relaxed: you walk in, look around and say hello. Artists love being asked how they made something.',
     skills: ['Curiosity', 'Small talk', 'Seeing how creative work gets made'],
     time: '1 to 3 hours', cost: 'Free', where: 'Studio buildings and artists’ homes',
-    who: ['creatives', 'artsy', 'anyone'], how: ['event', 'coffee'], level: 'comfortable',
+    who: ['creatives', 'artsy', 'makers', 'anyone'], how: ['event', 'coffee'], level: 'comfortable',
     steps: ['Search “open studios” with your town or the nearest city.', 'Pick 2 or 3 studios close together.', 'Ask each artist one question: “What are you working on at the moment?”', 'Grab a coffee nearby and note down who you’d like to follow.'],
     bring: ['A phone to note names', 'Comfy shoes']
   },
@@ -82,7 +88,7 @@ export const adventures = [
     about: 'Tech meetups are usually an evening of 2 or 3 short talks followed by chat. You don’t need to code: product, design and curious people are all welcome. Most people go on their own.',
     skills: ['Networking', 'Learning about tech jobs', 'Asking good questions'],
     time: '2 to 3 hours', cost: 'Usually free', where: 'Offices, co-working spaces, pubs',
-    who: ['tech'], how: ['event'], level: 'stretch',
+    who: ['tech', 'founders'], how: ['event'], level: 'stretch',
     steps: ['Search for tech meetups in your area and pick one with a talk that sounds interesting.', 'RSVP so they know numbers (and pizza).', 'After the talks, ask a speaker one question about their job.', 'Swap details with one person you’d like to talk to again.'],
     bring: ['A question about the talk topic', 'Your phone, to swap details']
   },
@@ -92,7 +98,7 @@ export const adventures = [
     about: 'Hack days for charities need designers, writers, organisers and problem-solvers as well as coders. You’ll be put in a team, given a real problem, and by the end of the day you’ll know your teammates well.',
     skills: ['Teamwork', 'Problem solving', 'Digital skills'],
     time: '1 day', cost: 'Free', where: 'Universities, offices, community hubs',
-    who: ['tech', 'creatives'], how: ['activity', 'event'], level: 'stretch',
+    who: ['tech', 'creatives', 'changemakers', 'founders'], how: ['activity', 'event'], level: 'stretch',
     steps: ['Search “civic hack day” or “charity hackathon” near you.', 'Sign up and say what you’re good at: it doesn’t have to be coding.', 'On the day, join a team whose problem you care about.', 'Stay for the show-and-tell at the end.'],
     bring: ['A laptop if you have one', 'A water bottle', 'Snacks (there’s usually food too)']
   },
@@ -112,7 +118,7 @@ export const adventures = [
     about: 'Lots of people in tech and creative jobs are happy to give 20 minutes to someone curious. Online communities often have a channel for exactly this, and it’s lower pressure than meeting in person.',
     skills: ['Asking for help', 'Career research', 'Online confidence'],
     time: '20 minutes each', cost: 'Free', where: 'Online',
-    who: ['tech', 'creatives', 'anyone'], how: ['online', 'coffee'], level: 'comfortable',
+    who: ['tech', 'creatives', 'founders', 'anyone'], how: ['online', 'coffee'], level: 'comfortable',
     steps: ['Join an online community for a job you’re curious about.', 'Post a short message: who you are and that you’d love a 20-minute chat.', 'Prepare 3 questions, like “What does a normal day look like?”', 'Say thank you afterwards and ask who else they’d suggest you talk to.'],
     bring: ['3 questions', 'Headphones']
   },
@@ -122,7 +128,7 @@ export const adventures = [
     about: 'Repair cafés are free events where volunteers fix things people bring in. You don’t need to be an expert: helping on the welcome desk or making tea puts you in the middle of every conversation.',
     skills: ['Practical skills', 'Helping others', 'Teamwork'],
     time: '3 hours', cost: 'Free', where: 'Community centres, libraries',
-    who: ['tech', 'anyone'], how: ['activity', 'event'], level: 'comfortable',
+    who: ['tech', 'makers', 'changemakers', 'anyone'], how: ['activity', 'event'], level: 'comfortable',
     steps: ['Search “repair café” with your town.', 'Email the organiser and offer to help, even on the welcome desk.', 'On the day, ask a fixer if you can watch and hand them tools.'],
     bring: ['Something broken of your own, if you like']
   },
@@ -142,7 +148,7 @@ export const adventures = [
     about: 'Language exchange meetups pair you with people learning English. You help them, they help you, and you get a window into somewhere else entirely. Many happen in cafés.',
     skills: ['Listening', 'A new language', 'Seeing other perspectives'],
     time: '1 to 2 hours', cost: 'The price of a coffee', where: 'Cafés, libraries',
-    who: ['anyone'], how: ['coffee', 'event'], level: 'stretch',
+    who: ['foodies', 'bookworms', 'anyone'], how: ['coffee', 'event'], level: 'stretch',
     steps: ['Search “language exchange” with your town.', 'Pick a language you’ve always fancied, even if you know nothing.', 'Learn to say “hello, I’m a beginner” before you go.'],
     bring: ['A notebook', 'Patience with yourself']
   },
@@ -152,7 +158,7 @@ export const adventures = [
     about: 'Free weekly community runs rely on volunteers, and you don’t have to run. Marshals cheer from the side of the course, and everyone has a coffee together afterwards.',
     skills: ['Reliability', 'Encouraging others', 'Being part of a team'],
     time: 'Saturday morning, 2 hours', cost: 'Free', where: 'Parks',
-    who: ['anyone'], how: ['activity', 'event'], level: 'comfortable',
+    who: ['outdoorsy', 'changemakers', 'anyone'], how: ['activity', 'event'], level: 'comfortable',
     steps: ['Find your nearest free weekly community run.', 'Sign up for a volunteer role. Marshal is great for first-timers.', 'Join the group for coffee afterwards.'],
     bring: ['Warm layers', 'Your volunteer barcode, if they use one']
   },
@@ -172,9 +178,89 @@ export const adventures = [
     about: 'Online book clubs bring together people from all over. Pick one that reads short books and you’ll always have something to say. Camera off is usually fine.',
     skills: ['Sharing opinions', 'Reading', 'Listening to other views'],
     time: '1 hour a month', cost: 'Free (library books)', where: 'Online',
-    who: ['anyone', 'artsy'], how: ['online'], level: 'comfortable',
+    who: ['bookworms', 'anyone', 'artsy'], how: ['online'], level: 'comfortable',
     steps: ['Find an online book club that reads short or popular books.', 'Borrow this month’s book from the library app.', 'Note one thing you liked and one you didn’t, to share on the call.'],
     bring: ['The book', 'One opinion']
+  },
+  {
+    id: 'community-garden', title: 'Dig in at a community garden', type: 'Volunteering',
+    summary: 'Spend a morning weeding, planting and chatting with local growers.',
+    about: 'Community gardens welcome drop-in volunteers, and no one expects you to know a weed from a seedling. Working side by side makes conversation easy, and there’s usually a tea break where everyone gathers.',
+    skills: ['Growing food', 'Teamwork', 'Patience'],
+    time: '2 to 3 hours', cost: 'Free', where: 'Community gardens, allotments',
+    who: ['outdoorsy', 'changemakers', 'makers', 'anyone'], how: ['activity'], level: 'comfortable',
+    steps: ['Search “community garden volunteering” with your town.', 'Check when their drop-in sessions are and turn up for one.', 'Ask someone what they’re growing and offer to help.'],
+    bring: ['Old clothes and shoes', 'Gardening gloves, if you have them']
+  },
+  {
+    id: 'guided-walk', title: 'Join a guided group walk', type: 'Activity',
+    summary: 'A friendly walk with a group, a guide and a café at the end.',
+    about: 'Walking groups run free or cheap guided walks for all fitness levels. Walking next to someone is one of the easiest ways to talk, and the group changes as people fall into step.',
+    skills: ['Getting outdoors', 'Easy conversation', 'Local knowledge'],
+    time: '2 to 4 hours', cost: 'Free to £5', where: 'Parks, countryside, city routes',
+    who: ['outdoorsy', 'anyone'], how: ['activity', 'event'], level: 'comfortable',
+    steps: ['Search “group walks” or “walking group” near you.', 'Pick a short, beginner-friendly walk.', 'Introduce yourself to the walk leader when you arrive.'],
+    bring: ['Comfy shoes', 'Water and a snack', 'A waterproof']
+  },
+  {
+    id: 'clean-up', title: 'Join a community clean-up', type: 'Volunteering',
+    summary: 'Litter-pick a park, canal or beach with a crew of local do-gooders.',
+    about: 'Clean-ups are a quick way to meet people who care about where they live. Kit is usually provided, it lasts a couple of hours, and you’ll see the difference you’ve made straight away.',
+    skills: ['Taking action', 'Teamwork', 'Knowing your area'],
+    time: '2 hours', cost: 'Free', where: 'Parks, canals, beaches',
+    who: ['changemakers', 'outdoorsy', 'anyone'], how: ['activity', 'event'], level: 'comfortable',
+    steps: ['Search “community clean-up” or “litter pick” with your town.', 'Sign up for the next one.', 'Ask the organiser what else the group gets up to.'],
+    bring: ['Old clothes', 'Gloves, if they don’t provide them']
+  },
+  {
+    id: 'supper-club', title: 'Book a seat at a supper club', type: 'Event',
+    summary: 'Share a long table and a set menu with a room full of strangers.',
+    about: 'Supper clubs are pop-up dinners, often in someone’s home or a small venue, where guests sit together. The food gives you something to talk about from the first course.',
+    skills: ['Talking to new people', 'Trying new things', 'Being a good guest'],
+    time: 'An evening', cost: '£25 to £50', where: 'Homes, pop-up venues',
+    who: ['foodies', 'creatives'], how: ['event'], level: 'stretch',
+    steps: ['Search “supper club” with your town.', 'Book a single seat: lots of guests come on their own.', 'Ask the people next to you what brought them there.'],
+    bring: ['Your appetite', 'A drink, if it’s bring your own']
+  },
+  {
+    id: 'cooking-class', title: 'Take a community cooking class', type: 'Class',
+    summary: 'Learn a new dish in a small group, then eat it together.',
+    about: 'Community kitchens and cookery schools run one-off classes where you cook in pairs or small groups. Chopping onions next to someone breaks the ice fast.',
+    skills: ['Cooking', 'Working together', 'Following a method'],
+    time: '2 to 3 hours', cost: '£10 to £40', where: 'Community kitchens, cookery schools',
+    who: ['foodies', 'makers', 'anyone'], how: ['activity'], level: 'comfortable',
+    steps: ['Search “cooking class” or “community kitchen” near you.', 'Choose a cuisine you’ve never cooked.', 'Offer to pair up with someone on their own.'],
+    bring: ['An apron, if you have one', 'A container for leftovers']
+  },
+  {
+    id: 'founder-breakfast', title: 'Go to a start-up breakfast', type: 'Meetup',
+    summary: 'Coffee, pastries and quick chats with people building their own thing.',
+    about: 'Early-morning business meetups bring together founders, freelancers and the curious. Everyone is there to talk about what they’re working on, so it’s easy to ask questions.',
+    skills: ['Networking', 'Describing what you do', 'Business ideas'],
+    time: '1 to 2 hours', cost: 'Free to £10', where: 'Co-working spaces, cafés',
+    who: ['founders', 'tech'], how: ['coffee', 'event'], level: 'stretch',
+    steps: ['Search “start-up breakfast” or “founders meetup” near you.', 'Prepare one sentence about what you do, or want to do.', 'Ask 3 people what problem they’re solving.'],
+    bring: ['A way to swap contact details']
+  },
+  {
+    id: 'author-event', title: 'Go to a bookshop author talk', type: 'Event',
+    summary: 'Hear a writer talk about their book, then chat in the signing queue.',
+    about: 'Independent bookshops and libraries host author talks, often for free. The queue for signing is full of people who love the same book, so there’s an easy opener.',
+    skills: ['Listening', 'Asking questions', 'Discovering new ideas'],
+    time: '1 to 2 hours', cost: 'Free to £10', where: 'Bookshops, libraries',
+    who: ['bookworms', 'artsy', 'anyone'], how: ['event'], level: 'comfortable',
+    steps: ['Check your local bookshop or library’s events page.', 'Pick a talk by someone you haven’t read.', 'Ask the person next to you why they came.'],
+    bring: ['A question for the author']
+  },
+  {
+    id: 'makerspace', title: 'Visit a makerspace open evening', type: 'Visit',
+    summary: 'Try 3D printers, laser cutters and woodwork with people who love making.',
+    about: 'Makerspaces are shared workshops, and most run open evenings for newcomers. Members love showing off their projects, so just ask what they’re making.',
+    skills: ['Making things', 'Problem solving', 'Using new tools'],
+    time: '2 hours', cost: 'Usually free', where: 'Makerspaces, hackspaces',
+    who: ['makers', 'tech', 'creatives'], how: ['activity', 'event'], level: 'stretch',
+    steps: ['Search “makerspace” or “hackspace” with your town.', 'Find their open evening and turn up.', 'Ask a member to show you one machine.'],
+    bring: ['An idea for something you’d like to make']
   }
 ]
 
