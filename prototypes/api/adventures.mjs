@@ -112,7 +112,7 @@ const clean = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g,
 function describe ({ who, how, level, place, extra, exclude }) {
   return `They want to meet ${WHO[who]}, ${HOW[how]}, and want to ${LEVEL[level]}.` +
     (level === 'surprise' ? '' : ` Every adventure's level should be "${level === 'comfortable' ? 'comfortable' : 'stretch'}".`) +
-    (place ? `\nThey're in or near: ${place}` : '') +
+    (place ? `\nThey're in or near: ${place}` : `\nWe don't know where in the UK they are, so prefer online events and opportunities, or ones that run in many places or that anyone could travel to.`) +
     (extra ? `\nTheir own requirements: ${extra}` : '') +
     (exclude.length ? `\n\nThey've already seen these, so suggest something else:\n${exclude.map(t => `- ${t}`).join('\n')}` : '')
 }
@@ -214,9 +214,8 @@ export async function POST (request) {
   }
 
   // Search for real events and write general ideas at the same time; ideas fill any gaps
-  const searching = answers.place || how === 'online'
   const [events, ideas] = await Promise.allSettled([
-    searching ? findEvents(answers) : Promise.resolve([]),
+    findEvents(answers),
     suggestIdeas(answers)
   ])
   if (events.status === 'rejected') report(events.reason)
