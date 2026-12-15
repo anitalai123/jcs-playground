@@ -162,8 +162,121 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-next { text-align: center; }
 .pt-next ol { margin: 0; padding: 0; list-style-position: inside; }
 
+/* ---------- Quest flow (people quest first) ---------- */
+
+.pt-view { max-width: 720px; margin: 0 auto; }
+/* Headings get focus when a step changes (for screen readers): no visible box */
+.pt-view h1:focus { outline: none; }
+
+/* Questions */
+.pt-question { padding-top: 10px; }
+.pt-progress { display: flex; justify-content: center; gap: 8px; margin: 5px 0 25px; }
+.pt-progress span { width: 40px; height: 6px; border-radius: 3px; background: var(--pt-line); }
+.pt-progress span.is-done { background: var(--pt-yellow); }
+.pt-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.pt-pill {
+  font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased; font-size: 1.1875rem; line-height: 1.3;
+  padding: 12px 22px; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, transform .15s ease;
+}
+.pt-pill:hover { background: rgba(255, 255, 255, .14); }
+.pt-pill:active { transform: scale(.97); }
+.pt-pill[aria-pressed="true"] { background: #fff; color: var(--pt-blue); font-weight: 700; }
+.pt-pill[aria-pressed="true"]::before { content: "\2713\00a0"; }
+.pt-pill:focus { outline: 3px solid transparent; background: var(--pt-yellow); color: var(--pt-ink); border-color: var(--pt-yellow); box-shadow: 0 4px #0b0c0c; }
+
+/* Finding (stands in for AI) */
+.pt-finding { padding: 40px 0; }
+.pt-finding__img { display: block; margin: 0 auto 25px; animation: pt-bob 1.6s ease-in-out infinite; }
+@keyframes pt-bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+.pt-dots span { animation: pt-dot 1.2s infinite; opacity: .2; }
+.pt-dots span:nth-child(2) { animation-delay: .2s; }
+.pt-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes pt-dot { 40% { opacity: 1; } }
+
+/* The Adventure card: a full page of off-white */
+.pt-card-caption { display: block; margin: 10px 0 15px; }
+.pt-adventure { background: var(--pt-card); color: var(--pt-ink); border-radius: 16px; padding: 30px 40px 40px; box-shadow: 0 10px 30px rgba(11, 12, 12, .2); }
+@media (max-width: 40.0525em) { .pt-adventure { padding: 20px 18px 28px; } }
+.pt .pt-adventure [class*="govuk-heading-"], .pt .pt-adventure .govuk-body, .pt .pt-adventure .govuk-body-l { color: var(--pt-ink); }
+.pt-adventure .govuk-body { max-width: 34em; margin-left: auto; margin-right: auto; }
+.pt-adventure__img { display: block; margin: 10px auto 15px; }
+.pt-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pt-tag { font-family: "GDS Transport", arial, sans-serif; font-size: .875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid #d9d2c3; color: var(--pt-ink); }
+.pt-tag--quest { background: var(--pt-yellow); border-color: var(--pt-yellow); }
+.pt-chips { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pt-chips li { font-family: "GDS Transport", arial, sans-serif; font-size: 1rem; padding: 6px 14px; border-radius: 999px; background: #fbe3d4; color: var(--pt-ink); }
+.pt-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; }
+@media (min-width: 40.0625em) { .pt-facts { grid-template-columns: repeat(4, 1fr); } }
+.pt-facts > div { background: #fff; border-radius: 10px; padding: 12px 10px; }
+.pt-facts dt { font-family: "GDS Transport", arial, sans-serif; font-size: .875rem; color: var(--pt-ink-soft); margin-bottom: 4px; }
+.pt-facts dd { margin: 0; font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1rem; line-height: 1.3; color: var(--pt-ink); }
+
+/* Shuffle: the card flips out and a new one flips in */
+#card-slot { transition: transform .25s ease, opacity .25s ease; }
+#card-slot.is-out { opacity: 0; transform: rotate(-3deg) translateX(-40px); }
+#card-slot.is-in { animation: pt-card-in .4s cubic-bezier(.2, .7, .2, 1); }
+@keyframes pt-card-in { from { opacity: 0; transform: rotate(3deg) translateX(40px); } }
+
+/* Slide and Shuffle stay at the bottom of the screen, like the controls for answering a call */
+.pt-commit { position: sticky; bottom: 0; z-index: 2; margin: 20px -15px 0; padding: 25px 15px calc(15px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, rgba(29, 112, 184, 0), var(--pt-blue) 22px); }
+.pt-commit__row { display: flex; align-items: center; gap: 12px; max-width: 480px; margin: 0 auto; }
+.pt-commit__row .pt-slide { flex: 1; }
+.pt-shuffle { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 64px; min-width: 64px; padding: 0 20px;
+  border-radius: 999px; border: 2px solid #fff; background: var(--pt-blue); color: #fff; cursor: pointer;
+  font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased; font-size: 1.1875rem; font-weight: 700; }
+@media (max-width: 40.0525em) { .pt-shuffle { padding: 0; width: 64px; } .pt-shuffle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.pt-shuffle:hover { background: rgba(255, 255, 255, .14); }
+.pt-shuffle:focus { outline: 3px solid transparent; background: var(--pt-yellow); color: var(--pt-ink); border-color: var(--pt-yellow); box-shadow: 0 4px #0b0c0c; }
+
+/* Slide to accept, like answering a call on a phone */
+.pt-slide { position: relative; height: 64px; border-radius: 999px; background: rgba(255, 255, 255, .18); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pt-slide__fill { position: absolute; inset: 0 auto 0 0; width: 36px; border-radius: 999px; background: var(--pt-yellow); opacity: .9; }
+.pt-slide__label { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 40px;
+  font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.1875rem; pointer-events: none;
+  color: transparent; background: linear-gradient(90deg, rgba(255,255,255,.55) 0%, #fff 45%, rgba(255,255,255,.55) 60%) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text; animation: pt-shimmer 2.4s linear infinite; }
+@keyframes pt-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.pt-slide__knob { position: absolute; top: 4px; left: 4px; width: 56px; height: 56px; border-radius: 50%; border: 0; padding: 0;
+  display: grid; place-items: center; background: #fff; color: var(--pt-blue); cursor: grab; touch-action: none;
+  box-shadow: 0 2px 6px rgba(11, 12, 12, .25); }
+.pt-slide__knob:active { cursor: grabbing; }
+.pt-slide__knob:focus { outline: 3px solid var(--pt-yellow); outline-offset: 3px; }
+.pt-slide.is-animating .pt-slide__knob, .pt-slide.is-animating .pt-slide__fill { transition: transform .3s cubic-bezier(.2, .7, .2, 1), width .3s cubic-bezier(.2, .7, .2, 1); }
+.pt-slide.is-done .pt-slide__label { color: var(--pt-ink); background: none; animation: none; padding: 0 70px 0 0; }
+.pt-slide.is-nudge .pt-slide__knob { animation: pt-nudge .6s ease; }
+@keyframes pt-nudge { 30% { transform: translateX(36px); } 60% { transform: translateX(0); } 80% { transform: translateX(12px); } }
+
+/* Confirmation */
+.pt-done { padding-top: 10px; }
+.pt-done__badge { position: relative; width: 96px; height: 96px; margin: 0 auto 20px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--pt-yellow); color: var(--pt-ink); }
+.pt-pop { animation: pt-pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes pt-pop { from { transform: scale(.3); opacity: 0; } }
+.pt-burst { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #fbe3d4; animation: pt-burst .7s ease-out .15s both; }
+.pt-burst:nth-child(2) { --bx: -70px; --by: -30px; background: #f7996a; }
+.pt-burst:nth-child(3) { --bx: 70px; --by: -40px; background: #fff; }
+.pt-burst:nth-child(4) { --bx: -55px; --by: 50px; background: #fff; }
+.pt-burst:nth-child(5) { --bx: 60px; --by: 45px; background: #f7996a; }
+@keyframes pt-burst { from { transform: none; opacity: 1; } to { transform: translate(var(--bx), var(--by)) scale(.4); opacity: 0; } }
+.pt-facts--inline { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0 0 30px; }
+.pt-facts--inline li { font-family: "GDS Transport", arial, sans-serif; color: #fff; }
+.pt-facts--inline strong { color: var(--pt-pale); font-weight: 400; margin-right: 4px; }
+.pt-paper { background: var(--pt-card); color: var(--pt-ink); border-radius: 16px; padding: 25px 25px 20px; margin-bottom: 20px; }
+.pt .pt-paper [class*="govuk-heading-"], .pt .pt-paper .govuk-body { color: var(--pt-ink); }
+.pt-steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+.pt-steps li { counter-increment: step; font-family: "GDS Transport", arial, sans-serif; font-size: 1.1875rem; line-height: 1.4; margin: 0 auto 18px; max-width: 30em; }
+.pt-steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; margin: 0 auto 8px;
+  border-radius: 50%; background: var(--pt-blue); color: #fff; font-weight: 700; }
+.pt-bring, .pt-starters { list-style: none; padding: 0; margin: 0; font-family: "GDS Transport", arial, sans-serif; font-size: 1.1875rem; line-height: 1.4; }
+.pt-bring li, .pt-starters li { margin-bottom: 10px; }
+.pt-starters li { font-weight: 700; }
+
 @media (prefers-reduced-motion: reduce) {
-  .pt-word, .pt-rise { animation: none; opacity: 1; filter: none; transform: none; }
+  .pt-word, .pt-rise, .pt-pop, .pt-burst, .pt-slide__label, .pt-finding__img, .pt-dots span { animation: none; opacity: 1; filter: none; transform: none; }
+  .pt-burst { display: none; }
   .pt-thumb::after { animation: none; }
   .pt-splash, .pt-thumb-wrap { transition: none; }
 }

@@ -40,6 +40,8 @@
     import { quests } from '../quests.js'
     const id = new URLSearchParams(location.search).get('q')
     const quest = quests.find(q => q.id === id) || quests[0]
+    // Quests with a flow built so far
+    const ready = { people: '../people/' }
     document.title = `${quest.title} – Plot twist – Prototype`
     document.getElementById('quest').innerHTML = `
       <img class="pt-quest__img pt-rise" style="--i:0" src="../images/${quest.id}.svg" alt="" width="240" height="180">
@@ -47,14 +49,16 @@
       <h1 class="govuk-heading-xl">${quest.title}</h1>
       <p class="govuk-body-l">${quest.text}</p>
       <div class="pt-next">
-        <h2 class="govuk-heading-s">Coming next</h2>
+        <h2 class="govuk-heading-s">How it works</h2>
         <ol class="govuk-body">
-          <li>We ask you 3 questions</li>
-          <li>AI suggests 3 side quests for you</li>
-          <li>You pick one to try</li>
+          <li>Answer 3 quick questions</li>
+          <li>We suggest an adventure. Shuffle if it’s not for you</li>
+          <li>Slide to accept, and we’ll show you how to do it</li>
         </ol>
       </div>
-      <a href="#" role="button" draggable="false" class="govuk-button govuk-button--inverse" data-module="govuk-button">Start</a>`
+      ${ready[quest.id]
+        ? `<a href="${ready[quest.id]}" role="button" draggable="false" class="govuk-button govuk-button--inverse" data-module="govuk-button">Start</a>`
+        : `<p class="govuk-body">This quest is coming soon. Try the people quest.</p>`}`
   </script>
 </body>
 </html>
