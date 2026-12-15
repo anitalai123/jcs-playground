@@ -286,3 +286,16 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-shuffle.is-busy svg { animation: pt-spin 0.9s linear infinite; }
 @keyframes pt-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .pt-shuffle.is-busy svg { animation: none; } .pt-shuffle.is-busy { opacity: 0.6; } }
+
+/* Question 4: place and requirements, on blue */
+.pt-extras { max-width: 30em; margin: 20px auto 0; text-align: left; }
+.pt-extras .govuk-label, .pt-extras .govuk-hint { color: #fff; }
+.pt-extras .govuk-hint { color: var(--pt-pale); }
+.pt-extras .govuk-input, .pt-extras .govuk-textarea { border-color: #fff; }
+.pt-extras .govuk-input:focus, .pt-extras .govuk-textarea:focus { outline-color: var(--pt-yellow); }
+.pt-extras .govuk-button { width: 100%; }
+
+/* Real events */
+.pt-tag--real { background: #00703c; border-color: #00703c; color: #fff; }
+.pt-source { margin: 20px 0 0; font-family: "GDS Transport", arial, sans-serif; font-size: 1.1875rem; }
+.pt-book { margin-bottom: 30px; }

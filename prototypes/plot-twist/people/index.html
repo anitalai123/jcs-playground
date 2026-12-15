@@ -50,7 +50,7 @@
 
     // ---------- Adventures: from Claude via /api/adventures, or the written list if that fails ----------
     async function askAI (exclude) {
-      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000)
+      const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 90000) // searching for real events can take a while
       try {
         const res = await fetch('/api/adventures/', {
           method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctrl.signal,
@@ -65,7 +65,7 @@
       ...a, meet: a.who.includes('anyone') ? 'All sorts' : a.who.map(w => whoLabel[w]).join(', '), starters
     }))
 
-    // ---------- Routing: #q1 #q2 #q3 #finding #card #done ----------
+    // ---------- Routing: #q1 #q2 #q3 #q4 (place and extras) #finding #card #done ----------
     function go (hash, replace) {
       history[replace ? 'replaceState' : 'pushState'](null, '', hash)
       render()
@@ -77,6 +77,7 @@
       if ((route === 'card' || route === 'done') && !state.list.length) route = 'q1'
       if (route === 'done' && !state.accepted) route = 'card'
       const q = route.match(/^q([123])$/)
+      if (route === 'q4') return showExtras(), scrollTo(0, 0), view.querySelector('h1')?.focus({ preventScroll: true })
       if (q) showQuestion(Number(q[1]) - 1)
       else if (route === 'finding') showFinding()
       else if (route === 'card') showCard()
@@ -89,12 +90,12 @@
     // ---------- Questions: pills, one answer each ----------
     function showQuestion (n) {
       const q = questions[n]
-      document.title = `Question ${n + 1} of 3 – The people quest – Plot twist – Prototype`
+      document.title = `Question ${n + 1} of 4 – The people quest – Plot twist – Prototype`
       view.innerHTML = `
         <a href="${n ? '#q' + n : '../quests/'}" class="govuk-back-link govuk-back-link--inverse">Back</a>
         <div class="pt-question">
           <span class="govuk-caption-l">The people quest</span>
-          <div class="pt-progress" aria-label="Question ${n + 1} of 3">${[0, 1, 2].map(i => `<span class="${i <= n ? 'is-done' : ''}"></span>`).join('')}</div>
+          <div class="pt-progress" aria-label="Question ${n + 1} of 4">${[0, 1, 2, 3].map(i => `<span class="${i <= n ? 'is-done' : ''}"></span>`).join('')}</div>
           <h1 class="govuk-heading-l" id="q-title" tabindex="-1">${q.title}</h1>
           <div class="pt-pills" role="group" aria-labelledby="q-title">
             ${q.options.map((o, i) => `<button type="button" class="pt-pill pt-rise" style="--i:${i}" data-value="${o.value}" aria-pressed="${state.answers[q.id] === o.value}">${o.label}</button>`).join('')}
@@ -104,8 +105,40 @@
         state.answers[q.id] = pill.dataset.value; save()
         view.querySelectorAll('.pt-pill').forEach(p => p.setAttribute('aria-pressed', p === pill))
         // A beat to see your choice, then on to the next question
-        setTimeout(() => go(n < 2 ? '#q' + (n + 2) : '#finding'), reduceMotion ? 0 : 350)
+        setTimeout(() => go('#q' + (n + 2)), reduceMotion ? 0 : 350)
       }))
+    }
+
+    // ---------- Question 4: where they are and anything else, so the AI can find real events ----------
+    function showExtras () {
+      document.title = 'Question 4 of 4 – The people quest – Plot twist – Prototype'
+      const { place = '', extra = '' } = state.answers
+      view.innerHTML = `
+        <a href="#q3" class="govuk-back-link govuk-back-link--inverse">Back</a>
+        <div class="pt-question">
+          <span class="govuk-caption-l">The people quest</span>
+          <div class="pt-progress" aria-label="Question 4 of 4">${[0, 1, 2, 3].map(() => '<span class="is-done"></span>').join('')}</div>
+          <h1 class="govuk-heading-l" tabindex="-1">Anything else we should know?</h1>
+          <p class="govuk-body">Tell us where you are and we’ll look for real events on Eventbrite and Meetup. Both are optional.</p>
+          <form class="pt-extras" id="extras" novalidate>
+            <div class="govuk-form-group">
+              <label class="govuk-label govuk-label--s" for="place">Town, city or postcode</label>
+              <input class="govuk-input govuk-input--width-20" id="place" name="place" type="text" autocomplete="address-level2" spellcheck="false" maxlength="60" value="${esc(place)}">
+            </div>
+            <div class="govuk-form-group">
+              <label class="govuk-label govuk-label--s" for="extra">Your requirements</label>
+              <div class="govuk-hint" id="extra-hint">For example, step-free access, weekday evenings or under £10</div>
+              <textarea class="govuk-textarea" id="extra" name="extra" rows="3" maxlength="300" aria-describedby="extra-hint">${esc(extra)}</textarea>
+            </div>
+            <button type="submit" class="govuk-button govuk-button--inverse" data-module="govuk-button">Find my adventure</button>
+          </form>
+        </div>`
+      document.getElementById('extras').addEventListener('submit', e => {
+        e.preventDefault()
+        state.answers.place = document.getElementById('place').value.trim()
+        state.answers.extra = document.getElementById('extra').value.trim()
+        save(); go('#finding')
+      })
     }
 
     // ---------- Finding: stands in for the AI ----------
@@ -119,8 +152,13 @@
         </div>`
       state.list = []; state.i = 0; state.accepted = null; save()
       const asked = { ...state.answers }
-      const msgs = ['Thinking about who you could meet.', 'Looking for something a bit different.', 'Nearly there.']
-      const ticker = setInterval(() => { const el = document.getElementById('finding-msg'); if (el) el.textContent = msgs.shift() || 'Nearly there.' }, 3500)
+      const { place, how } = state.answers
+      const msgs = place || how === 'online'
+        ? [`Searching Eventbrite and Meetup${place ? ` near ${place}` : ''}.`, 'Checking dates and prices.', 'Picking the ones that suit you.', 'Making sure the links are real.', 'Nearly there.']
+        : ['Thinking about who you could meet.', 'Looking for something a bit different.', 'Nearly there.']
+      const tick = () => { const el = document.getElementById('finding-msg'); if (el) el.textContent = msgs.shift() || 'Nearly there.' }
+      setTimeout(tick, 1200)
+      const ticker = setInterval(tick, 6000)
       const wait = new Promise(resolve => setTimeout(resolve, reduceMotion ? 300 : 1800)) // a beat, even if it's quick
       askAI([])
         .then(list => { state.ai = true; return list })
@@ -138,7 +176,7 @@
       return `
         <article class="pt-adventure" aria-labelledby="adv-title">
           <ul class="pt-tags" aria-label="About this adventure">
-            <li class="pt-tag pt-tag--quest">People quest</li><li class="pt-tag">${esc(a.type)}</li><li class="pt-tag">${levelLabel[a.level] || ''}</li>${state.ai ? '<li class="pt-tag">Suggested by AI</li>' : ''}
+            <li class="pt-tag pt-tag--quest">People quest</li><li class="pt-tag">${esc(a.type)}</li><li class="pt-tag">${levelLabel[a.level] || ''}</li>${a.url ? `<li class="pt-tag pt-tag--real">Real event on ${esc(a.source)}</li>` : state.ai ? '<li class="pt-tag">Suggested by AI</li>' : ''}
           </ul>
           <img class="pt-adventure__img" src="../images/people.svg" alt="" width="200" height="150">
           <h1 class="govuk-heading-xl" id="adv-title" tabindex="-1">${esc(a.title)}</h1>
@@ -148,11 +186,12 @@
           <h2 class="govuk-heading-s">Skills you’ll build</h2>
           <ul class="pt-chips">${a.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
           <dl class="pt-facts">
-            <div><dt>Time</dt><dd>${esc(a.time)}</dd></div>
+            <div><dt>${a.url ? 'When' : 'Time'}</dt><dd>${esc(a.time)}</dd></div>
             <div><dt>Cost</dt><dd>${esc(a.cost)}</dd></div>
             <div><dt>Where</dt><dd>${esc(a.where)}</dd></div>
             <div><dt>Who you’ll meet</dt><dd>${esc(a.meet)}</dd></div>
           </dl>
+          ${a.url ? `<p class="pt-source"><a class="govuk-link govuk-link--inverse" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">See this event on ${esc(a.source)} (opens in new tab)</a></p>` : ''}
         </article>`
     }
 
@@ -280,8 +319,9 @@
           <h1 class="govuk-heading-xl" tabindex="-1">${esc(a.title)}</h1>
           <p class="govuk-body-l">Nice one. Here’s how to make it happen.</p>
           <ul class="pt-facts pt-facts--inline">
-            <li><strong>Time</strong> ${esc(a.time)}</li><li><strong>Cost</strong> ${esc(a.cost)}</li><li><strong>Where</strong> ${esc(a.where)}</li>
+            <li><strong>${a.url ? 'When' : 'Time'}</strong> ${esc(a.time)}</li><li><strong>Cost</strong> ${esc(a.cost)}</li><li><strong>Where</strong> ${esc(a.where)}</li>
           </ul>
+          ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" role="button" draggable="false" class="govuk-button govuk-button--inverse pt-book" data-module="govuk-button">Book on ${esc(a.source)}<span class="govuk-visually-hidden"> (opens in new tab)</span></a>` : ''}
           <section class="pt-paper pt-rise" style="--i:1">
             <h2 class="govuk-heading-m">How to do it</h2>
             <ol class="pt-steps">${a.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
