@@ -52,7 +52,7 @@
     async function askAI (exclude) {
       const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000)
       try {
-        const res = await fetch('/api/adventures', {
+        const res = await fetch('/api/adventures/', {
           method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctrl.signal,
           body: JSON.stringify({ ...state.answers, exclude })
         })
