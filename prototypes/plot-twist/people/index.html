@@ -186,7 +186,7 @@
     // Fetch the next few while they look at the last one, so Shuffle stays quick
     let more = null
     function topUp () {
-      if (more || state.i < state.list.length - 1) return more
+      if (more || state.i < state.list.length - 2) return more // start on the second-to-last card
       const seen = state.list.map(a => a.title)
       more = (state.ai ? askAI(seen) : Promise.reject(new Error('list')))
         .catch(() => fromList(seen))
