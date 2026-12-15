@@ -78,7 +78,8 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
   margin: 22px 0; /* room for the ripple, so it doesn't touch the text */
   color: #fff; background: rgba(255, 255, 255, .08);
   text-decoration: none; cursor: pointer;
-  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none;
+  touch-action: none; /* the browser mustn't take over a long press (scroll, link preview) */
   transition: transform .2s ease, color .2s ease, background-color .2s ease;
 }
 .pt-thumb:link, .pt-thumb:visited { color: #fff; }

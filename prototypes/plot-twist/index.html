@@ -30,7 +30,7 @@
         <h2 class="govuk-heading-l" data-reveal>Your next opportunity might be hiding in something you’ve never tried.</h2>
         <div class="pt-thumb-wrap">
           <!-- A link, so it works without JavaScript. With it: press and hold on touch screens, click with a mouse. -->
-          <a class="pt-thumb" href="quests/" aria-describedby="pt-pledge pt-thumb-hint">
+          <a class="pt-thumb" href="quests/" draggable="false" aria-describedby="pt-pledge pt-thumb-hint">
             <svg class="pt-thumb__ring" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
               <circle class="pt-thumb__track" cx="64" cy="64" r="60"/>
               <circle class="pt-thumb__progress" cx="64" cy="64" r="60"/>
@@ -90,7 +90,7 @@
       if (!frame) last = 0
     }
     function fill (ms) {
-      if (done) return
+      if (done || holding) return // a fill already under way keeps its speed
       holding = true; speed = ms; thumb.classList.add('is-pressing')
       if (!frame) { last = 0; frame = requestAnimationFrame(tick) }
     }
@@ -107,7 +107,10 @@
     }
 
     if (holdToStart) {
-      thumb.addEventListener('pointerdown', e => { e.preventDefault(); thumb.setPointerCapture?.(e.pointerId); hint.textContent = 'Keep holding…'; fill(HOLD_MS) })
+      thumb.addEventListener('pointerdown', e => {
+        if (e.button > 0) return
+        e.preventDefault(); thumb.setPointerCapture?.(e.pointerId); hint.textContent = 'Keep holding…'; fill(HOLD_MS)
+      })
       thumb.addEventListener('pointerup', release)
       thumb.addEventListener('pointercancel', release)
       thumb.addEventListener('contextmenu', e => e.preventDefault())
@@ -122,11 +125,18 @@
       hint.textContent = holdToStart ? 'Press and hold to start' : 'Click to start'
     })
 
+    // Keyboard: Enter or Space starts straight away, with a quick fill
+    thumb.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      e.preventDefault()
+      fill(300)
+    })
     thumb.addEventListener('click', e => {
       e.preventDefault()
-      // A tap that wasn't held does nothing on touch screens. Keyboard (detail 0) and mouse clicks start straight away, with a quick fill.
-      if (holdToStart && e.detail !== 0) return
-      fill(300)
+      // On touch screens only the hold counts. Phones also send a click during or after a long press;
+      // it used to switch the hold to the quick fill, so the ring jumped from halfway to full. Ignore it.
+      if (holdToStart) return
+      fill(300) // mouse click
     })
   </script>
 </body>
