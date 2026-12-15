@@ -209,7 +209,7 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 
 /* Questions */
 .pt-question { padding-top: 10px; }
-.pt-progress { display: flex; justify-content: center; gap: 8px; margin: 5px 0 25px; }
+.pt-progress { display: flex; justify-content: flex-start; gap: 8px; margin: 5px 0 25px; }
 .pt-progress span { width: 40px; height: 6px; border-radius: 3px; background: var(--pt-line); }
 .pt-progress span.is-done { background: var(--pt-yellow); }
 .pt-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
@@ -258,35 +258,23 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 #card-slot.is-in { animation: pt-card-in .4s cubic-bezier(.2, .7, .2, 1); }
 @keyframes pt-card-in { from { opacity: 0; transform: rotate(3deg) translateX(40px); } }
 
-/* Slide and Shuffle stay at the bottom of the screen, like the controls for answering a call */
-.pt-commit { position: sticky; bottom: 0; z-index: 2; margin: 20px -15px 0; padding: 25px 15px calc(15px + env(safe-area-inset-bottom));
-  background: linear-gradient(to bottom, rgba(29, 112, 184, 0), var(--pt-blue) 22px); }
-.pt-commit__row { display: flex; align-items: center; gap: 12px; max-width: 480px; margin: 0 auto; }
-.pt-commit__row .pt-slide { flex: 1; }
-.pt-shuffle { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 64px; min-width: 64px; padding: 0 20px;
+/* Above the card: Start again on the left, Shuffle on the right */
+.pt-card-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.pt-card-top .govuk-back-link { margin-top: 0; margin-bottom: 0; }
+.pt-shuffle { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
   border-radius: 999px; border: 2px solid #fff; background: var(--pt-blue); color: #fff; cursor: pointer;
   font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased; font-size: 1.1875rem; font-weight: 700; }
-@media (max-width: 40.0525em) { .pt-shuffle { padding: 0; width: 64px; } .pt-shuffle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 .pt-shuffle:hover { background: rgba(255, 255, 255, .14); }
 .pt-shuffle:focus { outline: 3px solid transparent; background: var(--pt-yellow); color: var(--pt-ink); border-color: var(--pt-yellow); box-shadow: 0 4px #0b0c0c; }
 
-/* Slide to accept, like answering a call on a phone */
-.pt-slide { position: relative; height: 64px; border-radius: 999px; background: rgba(255, 255, 255, .18); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
-.pt-slide__fill { position: absolute; inset: 0 auto 0 0; width: 36px; border-radius: 999px; background: var(--pt-yellow); opacity: .9; }
-.pt-slide__label { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 40px;
-  font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.1875rem; pointer-events: none;
-  color: transparent; background: linear-gradient(90deg, rgba(255,255,255,.55) 0%, #fff 45%, rgba(255,255,255,.55) 60%) 0 0 / 200% 100%;
-  -webkit-background-clip: text; background-clip: text; animation: pt-shimmer 2.4s linear infinite; }
-@keyframes pt-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-.pt-slide__knob { position: absolute; top: 4px; left: 4px; width: 56px; height: 56px; border-radius: 50%; border: 0; padding: 0;
-  display: grid; place-items: center; background: #fff; color: var(--pt-blue); cursor: grab; touch-action: none;
-  box-shadow: 0 2px 6px rgba(11, 12, 12, .25); }
-.pt-slide__knob:active { cursor: grabbing; }
-.pt-slide__knob:focus { outline: 3px solid var(--pt-yellow); outline-offset: 3px; }
-.pt-slide.is-animating .pt-slide__knob, .pt-slide.is-animating .pt-slide__fill { transition: transform .3s cubic-bezier(.2, .7, .2, 1), width .3s cubic-bezier(.2, .7, .2, 1); }
-.pt-slide.is-done .pt-slide__label { color: var(--pt-ink); background: none; animation: none; padding: 0 70px 0 0; }
-.pt-slide.is-nudge .pt-slide__knob { animation: pt-nudge .6s ease; }
-@keyframes pt-nudge { 30% { transform: translateX(36px); } 60% { transform: translateX(0); } 80% { transform: translateX(12px); } }
+/* The card's title links to the real event */
+.pt-adventure__link:link, .pt-adventure__link:visited { color: var(--pt-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.pt-adventure__link:hover { color: var(--pt-blue); text-decoration-thickness: 4px; }
+.pt-adventure__link:focus { outline: 3px solid transparent; color: #0b0c0c; background: var(--pt-yellow);
+  box-shadow: 0 -2px var(--pt-yellow), 0 4px #0b0c0c; text-decoration: none; }
+
+/* Accept with the thumbprint, under the card */
+.pt-accept { margin-top: 30px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 
 /* Confirmation */
 .pt-done { padding-top: 10px; }
@@ -314,7 +302,7 @@ html.govuk-template, .pt { background-color: var(--pt-blue); }
 .pt-starters li { font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pt-word, .pt-rise, .pt-pop, .pt-burst, .pt-slide__label, .pt-finding__img, .pt-dots span { animation: none; opacity: 1; filter: none; transform: none; }
+  .pt-word, .pt-rise, .pt-pop, .pt-burst, .pt-finding__img, .pt-dots span { animation: none; opacity: 1; filter: none; transform: none; }
   .pt-burst { display: none; }
   .pt-thumb::after { animation: none; }
   .pt-splash, .pt-thumb-wrap { transition: none; }

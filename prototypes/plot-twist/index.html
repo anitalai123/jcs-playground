@@ -56,10 +56,9 @@
   <script type="module">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
+    import { setupThumb } from '/plot-twist/thumb.js'
 
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-    // Touch screens press and hold; a mouse just clicks
-    const holdToStart = !matchMedia('(hover: hover) and (pointer: fine)').matches
 
     // ---- The three lines slide in one at a time (left, right, left), then the thumbprint appears ----
     const thumbWrap = document.querySelector('.pt-thumb-wrap')
@@ -88,73 +87,18 @@
     }
 
     // ---- Press and hold (or click) to start ----
-    const thumb = document.querySelector('.pt-thumb')
-    const hint = document.querySelector('.pt-thumb__hint')
-    const ring = document.querySelector('.pt-thumb__progress')
-    const C = 2 * Math.PI * 60
-    ring.style.strokeDasharray = C
-    ring.style.strokeDashoffset = C
-    hint.textContent = holdToStart ? 'Press and hold to start' : 'Click to start'
-
-    const HOLD_MS = 1400 // how long a press has to last
-    let progress = 0, holding = false, speed = HOLD_MS, last = 0, frame = 0, done = false
-
-    function tick (now) {
-      const dt = now - (last || now); last = now
-      progress = Math.min(1, Math.max(0, progress + (holding ? dt / speed : -dt / 350)))
-      ring.style.strokeDashoffset = C * (1 - progress)
-      if (progress >= 1) return start()
-      frame = (holding || progress > 0) ? requestAnimationFrame(tick) : 0
-      if (!frame) last = 0
-    }
-    function fill (ms) {
-      if (done || holding) return // a fill already under way keeps its speed
-      holding = true; speed = ms; thumb.classList.add('is-pressing')
-      if (!frame) { last = 0; frame = requestAnimationFrame(tick) }
-    }
-    function release () {
-      if (done) return
-      holding = false; thumb.classList.remove('is-pressing')
-      if (progress > 0 && progress < 1) hint.textContent = 'Keep holding…'
-    }
-    function start () {
-      done = true
-      navigator.vibrate?.(40)
-      document.body.classList.add('pt-leaving')
-      setTimeout(() => { location.href = thumb.href }, reduceMotion ? 0 : 450)
-    }
-
-    if (holdToStart) {
-      thumb.addEventListener('pointerdown', e => {
-        if (e.button > 0) return
-        e.preventDefault(); thumb.setPointerCapture?.(e.pointerId); hint.textContent = 'Keep holding…'; fill(HOLD_MS)
-      })
-      thumb.addEventListener('pointerup', release)
-      thumb.addEventListener('pointercancel', release)
-      thumb.addEventListener('contextmenu', e => e.preventDefault())
-    }
+    const resetThumb = setupThumb(thumbWrap, {
+      verb: 'start',
+      onDone (thumb, reduced) {
+        document.body.classList.add('pt-leaving')
+        setTimeout(() => { location.href = thumb.href }, reduced ? 0 : 450)
+      }
+    })
     // Coming back with the browser's back button restores the faded-out page: reset it
     addEventListener('pageshow', e => {
       if (!e.persisted) return
       document.body.classList.remove('pt-leaving')
-      thumb.classList.remove('is-pressing')
-      done = false; holding = false; progress = 0
-      ring.style.strokeDashoffset = C
-      hint.textContent = holdToStart ? 'Press and hold to start' : 'Click to start'
-    })
-
-    // Keyboard: Enter or Space starts straight away, with a quick fill
-    thumb.addEventListener('keydown', e => {
-      if (e.key !== 'Enter' && e.key !== ' ') return
-      e.preventDefault()
-      fill(300)
-    })
-    thumb.addEventListener('click', e => {
-      e.preventDefault()
-      // On touch screens only the hold counts. Phones also send a click during or after a long press;
-      // it used to switch the hold to the quick fill, so the ring jumped from halfway to full. Ignore it.
-      if (holdToStart) return
-      fill(300) // mouse click
+      resetThumb()
     })
   </script>
 </body>

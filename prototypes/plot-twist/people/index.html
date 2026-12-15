@@ -35,6 +35,7 @@
     initAll()
 
     import { questions, rank, starters } from './adventures.js'
+    import { thumbHTML, setupThumb } from '/plot-twist/thumb.js'
 
     // ---------- State: kept for the visit, so refresh and back keep your answers ----------
     const KEY = 'pt-people'
@@ -145,7 +146,9 @@
             <li class="pt-tag pt-tag--quest">People quest</li><li class="pt-tag">${esc(a.type)}</li><li class="pt-tag">${levelLabel[a.level] || ''}</li>${a.url ? `<li class="pt-tag pt-tag--real">Real ${kind(a)} on ${esc(a.source)}</li>` : state.ai ? '<li class="pt-tag">Suggested by AI</li>' : ''}
           </ul>
           <img class="pt-adventure__img" src="../images/people.svg" alt="" width="200" height="150">
-          <h1 class="govuk-heading-xl" id="adv-title" tabindex="-1">${esc(a.title)}</h1>
+          <h1 class="govuk-heading-xl" id="adv-title" tabindex="-1">${a.url
+            ? `<a class="pt-adventure__link" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}<span class="govuk-visually-hidden"> (opens in new tab)</span></a>`
+            : esc(a.title)}</h1>
           <p class="govuk-body-l">${esc(a.summary)}</p>
           <h2 class="govuk-heading-m">About this adventure</h2>
           <p class="govuk-body">${esc(a.about)}</p>
@@ -165,27 +168,23 @@
       const a = current()
       document.title = `${esc(a.title)} – The people quest – SideQuest – Prototype`
       view.innerHTML = `
-        <a href="#q1" class="govuk-back-link govuk-back-link--inverse">Change my answers</a>
+        <div class="pt-card-top">
+          <a href="../quests/" class="govuk-back-link govuk-back-link--inverse" id="start-again">Start again</a>
+          <button type="button" class="pt-shuffle" id="shuffle">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 7h3.5c2 0 3.2 1 4.4 2.7l2.2 4.6C14.3 16 15.5 17 17.5 17H21M17.5 4 21 7l-3.5 3M3 17h3.5c1.3 0 2.2-.4 3-1.2M13.5 8.2C14.3 7.4 15.2 7 16.5 7M17.5 14 21 17l-3.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Shuffle<span class="govuk-visually-hidden">: show me another adventure</span>
+          </button>
+        </div>
         <span class="govuk-caption-l pt-card-caption">Your adventure</span>
         <div id="card-slot" class="pt-rise" style="--i:0">${cardHTML(a)}</div>
-        <div class="pt-commit">
-          <div class="pt-commit__row">
-            <div class="pt-slide" id="slide">
-              <div class="pt-slide__fill" aria-hidden="true"></div>
-              <span class="pt-slide__label" aria-hidden="true">Slide to accept</span>
-              <button type="button" class="pt-slide__knob" aria-label="Accept this adventure" aria-describedby="slide-hint">
-                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-            <button type="button" class="pt-shuffle" id="shuffle">
-              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M3 7h3.5c2 0 3.2 1 4.4 2.7l2.2 4.6C14.3 16 15.5 17 17.5 17H21M17.5 4 21 7l-3.5 3M3 17h3.5c1.3 0 2.2-.4 3-1.2M13.5 8.2C14.3 7.4 15.2 7 16.5 7M17.5 14 21 17l-3.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="pt-shuffle__label">Shuffle</span><span class="govuk-visually-hidden">: show me another adventure</span>
-            </button>
-          </div>
-          <p class="govuk-visually-hidden" id="slide-hint">Slide the arrow to the right to accept. With a keyboard, press Enter.</p>
-        </div>`
+        <div class="pt-accept">${thumbHTML({ href: '#done', label: 'Accept this adventure', pledge: 'I accept this adventure', id: 'accept' })}</div>`
       document.getElementById('shuffle').addEventListener('click', shuffle)
-      setupSlide(document.getElementById('slide'), () => { state.accepted = current(); save(); go('#done') })
+      // Start again: forget this visit's answers and go back to choosing a side quest
+      document.getElementById('start-again').addEventListener('click', () => sessionStorage.removeItem(KEY))
+      setupThumb(view.querySelector('.pt-accept .pt-thumb-wrap'), {
+        verb: 'accept',
+        onDone: (thumb, reduced) => setTimeout(() => { state.accepted = current(); save(); go('#done') }, reduced ? 0 : 450)
+      })
     }
 
     // Fetch the next few while they look at the last one, so Shuffle stays quick
@@ -222,53 +221,6 @@
       if (reduceMotion) return swap()
       slot.classList.add('is-out')
       setTimeout(swap, 250)
-    }
-
-    // ---------- Slide to accept, like answering a call ----------
-    function setupSlide (el, onCommit) {
-      const knob = el.querySelector('.pt-slide__knob'), fill = el.querySelector('.pt-slide__fill'), label = el.querySelector('.pt-slide__label')
-      const PAD = 4
-      let x = 0, startX = 0, dragging = false, moved = 0, done = false
-      const max = () => el.clientWidth - knob.offsetWidth - PAD * 2
-      function place (nx, animate) {
-        x = Math.max(0, Math.min(max(), nx))
-        el.classList.toggle('is-animating', !!animate)
-        knob.style.transform = `translateX(${x}px)`
-        fill.style.width = `${x + knob.offsetWidth / 2 + PAD}px` // hidden behind the arrow until you slide
-        label.style.opacity = Math.max(0, 1 - x / (max() * 0.6))
-      }
-      function commit () {
-        if (done) return
-        done = true
-        place(max(), true)
-        el.classList.add('is-done')
-        label.textContent = 'Accepted!'; label.style.opacity = 1
-        navigator.vibrate?.(40)
-        setTimeout(onCommit, reduceMotion ? 0 : 650)
-      }
-      knob.addEventListener('pointerdown', e => {
-        if (done || e.button > 0) return
-        e.preventDefault(); knob.setPointerCapture(e.pointerId)
-        dragging = true; moved = 0; startX = e.clientX - x
-        el.classList.remove('is-animating')
-      })
-      knob.addEventListener('pointermove', e => {
-        if (!dragging) return
-        moved = Math.max(moved, Math.abs(e.clientX - startX - x))
-        place(e.clientX - startX)
-      })
-      const end = () => {
-        if (!dragging) return
-        dragging = false
-        if (x >= max() * 0.85) return commit()
-        if (moved < 4) { el.classList.remove('is-nudge'); void el.offsetWidth; el.classList.add('is-nudge') } // a tap: show it slides
-        place(0, true)
-      }
-      knob.addEventListener('pointerup', end)
-      knob.addEventListener('pointercancel', end)
-      knob.addEventListener('click', e => e.preventDefault())
-      knob.addEventListener('keydown', e => { if (['Enter', ' ', 'ArrowRight'].includes(e.key)) { e.preventDefault(); commit() } })
-      place(0)
     }
 
     // ---------- Confirmation ----------
