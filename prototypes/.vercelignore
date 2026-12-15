@@ -1,1 +1,3 @@
 _template
+# Never upload local secrets
+.env*
