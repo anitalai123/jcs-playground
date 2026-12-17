@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
+    <!-- A rosette badge with a star: skills and experience you can show off -->
+    <circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
+    <path d="M66 66L58 104L68 98L74 106L80 72Z" fill="#1D70B8"/>
+    <path d="M94 66L102 104L92 98L86 106L80 72Z" fill="#16548A"/>
+    <circle cx="80" cy="50" r="27" fill="#FFDD00"/>
+    <circle cx="80" cy="50" r="20" stroke="#0F385C" stroke-width="3"/>
+    <path d="M80 38L83 46.3L91.9 46.4L84.8 51.7L87.4 60.2L80 55.1L72.6 60.2L75.2 51.7L68.1 46.4L77 46.3Z" fill="#0F385C"/>
+    <path d="M118 28V40M112 34H124" stroke="#11875A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="40" cy="76" r="4" fill="#F7996A"/>
+</svg>

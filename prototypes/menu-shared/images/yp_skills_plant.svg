@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
+    <!-- A plant growing in a pot: skills and experience growing over time -->
+    <circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
+    <path d="M80 76V34" stroke="#11875A" stroke-width="4"/>
+    <path d="M80 58C64 58 55 49 55 37C69 37 80 45 80 58Z" fill="#11875A"/>
+    <path d="M80 46C96 46 105 36 105 24C90 24 80 33 80 46Z" fill="#0D6544"/>
+    <path d="M60 80H100L95 106H65Z" fill="#F7996A"/>
+    <rect x="55" y="72" width="50" height="11" rx="2" fill="#D4733F"/>
+    <path d="M112 60L120 52L128 60" stroke="#1D70B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M120 53V80" stroke="#1D70B8" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="40" cy="44" r="4" fill="#FFDD00"/>
+</svg>

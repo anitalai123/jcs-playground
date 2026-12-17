@@ -6,103 +6,268 @@
   <meta name="theme-color" content="#1d70b8">
   <!-- Prototypes shouldn't show up in search results -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Chat-driven – Prototype</title>
+  <title>Chat-driven homepage – Work hub – Prototype</title>
   <!-- GOV.UK Frontend 6.5.1 (https://design-system.service.gov.uk/), served from /assets so the GDS Transport font loads -->
   <link rel="stylesheet" href="/assets/govuk-frontend.min.css">
+  <link rel="stylesheet" href="/menu-shared/menu.css">
+  <link rel="stylesheet" href="/nov-sprint/home.css">
+  <link rel="stylesheet" href="/homepage-shared/home-options.css">
 </head>
-<body class="govuk-template__body">
+<body class="govuk-template__body" data-no-menu-switcher>
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
 
-  <!-- Global header: keep in sync across prototypes/index.html, _template and every prototype page. Dark blue header matches the GOV.UK header style, with the GOV.UK logo. Light blue service navigation holds the prototype's name. -->
+  <!-- Homepage option, built on the November sprint homepage. The GOV.UK header (with Sign in) is shared: see
+       /menu-shared/menu.js. The mega menu and footer are the November sprint ones: see /nov-sprint/parts.js.
+       Sign in goes to the November sprint account home. No bottom menu. -->
   <header class="govuk-template__header">
-    <div class="govuk-header" data-module="govuk-header">
-      <div class="govuk-header__container govuk-width-container">
-        <div class="govuk-header__logo">
-          <a href="/" class="govuk-header__homepage-link">
-            <svg
-              focusable="false"
-              role="img"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 324 60"
-              height="30"
-              width="162"
-              fill="currentcolor"
-              class="govuk-header__logotype"
-              aria-label="GOV.UK"
-            >
-              <title>GOV.UK</title>
-              <g>
-                <circle cx="20" cy="17.6" r="3.7"/>
-                <circle cx="10.2" cy="23.5" r="3.7"/>
-                <circle cx="3.7" cy="33.2" r="3.7"/>
-                <circle cx="31.7" cy="30.6" r="3.7"/>
-                <circle cx="43.3" cy="17.6" r="3.7"/>
-                <circle cx="53.2" cy="23.5" r="3.7"/>
-                <circle cx="59.7" cy="33.2" r="3.7"/>
-                <circle cx="31.7" cy="30.6" r="3.7"/>
-                <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
-              </g>
-              <circle class="govuk-logo-dot" cx="226" cy="36" r="7.3"/>
-              <path d="M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
+    <div data-shared="header"></div>
     <section aria-label="Service information" class="govuk-service-navigation" data-module="govuk-service-navigation">
-      <div class="govuk-width-container">
+      <div class="govuk-width-container govuk-service-navigation__inlining-container">
         <div class="govuk-service-navigation__container">
           <span class="govuk-service-navigation__service-name">
-            <a href="index.html" class="govuk-service-navigation__link">Chat-driven</a>
+            <a href="index.html" class="govuk-service-navigation__link">Work hub</a>
           </span>
+          <!-- English | Cymraeg: right of the Work hub row on phones, far right of the menu bar from tablet up (see /nov-sprint/home.css) -->
+          <nav class="govuk-language-navigation" aria-label="Language">
+            <ul class="govuk-language-navigation__list">
+              <li class="govuk-language-navigation__list-item">
+                <span class="govuk-language-navigation__text" aria-current="true" lang="en">English</span>
+              </li>
+              <li class="govuk-language-navigation__list-item">
+                <a class="govuk-language-navigation__link" href="#" rel="alternate" lang="cy" hreflang="cy">Cymraeg</a>
+              </li>
+            </ul>
+          </nav>
+          <!-- 4 hero tools, then "More" opens the full mega menu. On phones, GOV.UK service navigation
+               tucks these behind its own Menu toggle. -->
+          <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+            <button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="navigation" hidden aria-hidden="true">
+              Menu
+            </button>
+            <ul class="govuk-service-navigation__list" id="navigation">
+              <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">AI work assistant</a></li>
+              <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Find a job</a></li>
+              <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Build a CV</a></li>
+              <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Action plan</a></li>
+              <li class="govuk-service-navigation__item">
+                <button type="button" class="jcs-menu-button jcs-menu-button--regular" id="mega-menu-toggle" aria-expanded="false" aria-controls="mega-menu">
+                  More
+                  <svg class="jcs-menu-button__icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 12 1 4h14z"/></svg>
+                </button>
+              </li>
+            </ul>
+          </nav>
         </div>
       </div>
     </section>
+
+    <div data-nov-sprint="mega-menu"></div>
   </header>
 
   <div class="govuk-width-container">
     <div class="govuk-phase-banner">
       <p class="govuk-phase-banner__content">
         <a href="/" class="govuk-link govuk-link--no-underline"><strong class="govuk-tag govuk-tag--red govuk-phase-banner__content__tag">Prototype</strong><span class="govuk-visually-hidden"> – go to all prototypes</span></a>
-        <span class="govuk-phase-banner__text">This is a prototype.</span>
+        <span class="govuk-phase-banner__text">Homepage op 1, chat-driven</span>
       </p>
     </div>
+  </div>
 
-    <main class="govuk-main-wrapper" id="main-content">
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          <h1 class="govuk-heading-l">Chat-driven</h1>
-          <p class="govuk-body-l">New prototype. Start building here.</p>
+  <!-- Option 1: Chat-driven homepage (from the "JCS Homepage Nov 2026" wireframes). The hero is an AI prompt box
+       with suggested prompts; stories from real users; then the help grouped by stage, mixing tools, guidance
+       and AI prompts. Header, mega menu and footer are the November sprint ones (see /nov-sprint/parts.js). -->
+  <!-- Hero: 3 photos behind (a collage, like a gallery), with the AI box and the suggested prompts each in a
+       white box of their own on top. The arrow links copy the "Chat with AI" links on jobs.service.gov.uk. -->
+  <div class="hx-ask">
+    <div class="govuk-width-container hx-ask__stage">
+      <div class="hx-ask__photos" aria-hidden="true">
+        <img class="hx-ask__photo hx-ask__photo--1" src="images/construction.jpg" alt="">
+        <img class="hx-ask__photo hx-ask__photo--2" src="images/office.jpg" alt="">
+        <img class="hx-ask__photo hx-ask__photo--3" src="images/greenhouse.jpg" alt="">
+      </div>
 
-          <form action="#" novalidate>
-            <div class="govuk-form-group">
-              <label class="govuk-label govuk-label--m" for="full-name">What is your full name?</label>
-              <input class="govuk-input" id="full-name" name="full-name" type="text" autocomplete="name" spellcheck="false">
-            </div>
-            <button type="submit" class="govuk-button" data-module="govuk-button">Continue</button>
+      <div class="hx-ask__boxes">
+        <div class="hx-ask__box hx-ask__box--chat">
+          <h1 class="govuk-heading-xl hx-ask__heading">Get work that works for you</h1>
+          <p class="govuk-body-l hx-ask__sub" id="ask-label">Ask our AI work assistant anything about work.</p>
+
+          <form class="hx-ask__form" id="ask-form" novalidate>
+            <img class="hx-ask__icon" src="/menu-shared/images/chat-icon.svg" width="40" height="33" alt="" aria-hidden="true">
+            <input class="hx-ask__input" id="ask-input" type="text" autocomplete="off" aria-labelledby="ask-label"
+                   placeholder="Can I bring my iced coffee into my interview?">
+            <button class="hx-ask__send" type="submit">
+              <span class="govuk-visually-hidden">Ask</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
           </form>
+
+          <!-- The conversation appears here once someone asks something -->
+          <div class="hx-chat" id="chat" hidden aria-live="polite"></div>
+        </div>
+
+        <div class="hx-ask__box hx-ask__box--prompts">
+          <h2 class="govuk-heading-s hx-ask__prompts-title" id="prompts-title">Chat with AI to</h2>
+          <ul class="hx-prompts" id="prompts" aria-labelledby="prompts-title">
+          <li><button type="button" class="hx-go hx-prompt"><span class="hx-go__circle" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 24 16" focusable="false"><rect y="8.98" width="2.66" height="22.63" rx="1.33" transform="rotate(-90 0 8.98)" fill="#fff"/><rect x="13.69" y="1.88" width="2.66" height="10.84" rx="1.33" transform="rotate(-45 13.69 1.88)" fill="#fff"/><rect x="15.59" y="15.44" width="2.66" height="10.84" rx="1.33" transform="rotate(-135 15.59 15.44)" fill="#fff"/></svg></span><span class="hx-go__text">Discover your skills</span></button></li>
+          <li><button type="button" class="hx-go hx-prompt"><span class="hx-go__circle" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 24 16" focusable="false"><rect y="8.98" width="2.66" height="22.63" rx="1.33" transform="rotate(-90 0 8.98)" fill="#fff"/><rect x="13.69" y="1.88" width="2.66" height="10.84" rx="1.33" transform="rotate(-45 13.69 1.88)" fill="#fff"/><rect x="15.59" y="15.44" width="2.66" height="10.84" rx="1.33" transform="rotate(-135 15.59 15.44)" fill="#fff"/></svg></span><span class="hx-go__text">Explore jobs</span></button></li>
+          <li><button type="button" class="hx-go hx-prompt"><span class="hx-go__circle" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 24 16" focusable="false"><rect y="8.98" width="2.66" height="22.63" rx="1.33" transform="rotate(-90 0 8.98)" fill="#fff"/><rect x="13.69" y="1.88" width="2.66" height="10.84" rx="1.33" transform="rotate(-45 13.69 1.88)" fill="#fff"/><rect x="15.59" y="15.44" width="2.66" height="10.84" rx="1.33" transform="rotate(-135 15.59 15.44)" fill="#fff"/></svg></span><span class="hx-go__text">Prep for interview</span></button></li>
+          <li><button type="button" class="hx-go hx-prompt"><span class="hx-go__circle" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 24 16" focusable="false"><rect y="8.98" width="2.66" height="22.63" rx="1.33" transform="rotate(-90 0 8.98)" fill="#fff"/><rect x="13.69" y="1.88" width="2.66" height="10.84" rx="1.33" transform="rotate(-45 13.69 1.88)" fill="#fff"/><rect x="15.59" y="15.44" width="2.66" height="10.84" rx="1.33" transform="rotate(-135 15.59 15.44)" fill="#fff"/></svg></span><span class="hx-go__text">Help me negotiate salary</span></button></li>
+          <li class="hx-prompts__more" hidden><button type="button" class="hx-go hx-prompt"><span class="hx-go__circle" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 24 16" focusable="false"><rect y="8.98" width="2.66" height="22.63" rx="1.33" transform="rotate(-90 0 8.98)" fill="#fff"/><rect x="13.69" y="1.88" width="2.66" height="10.84" rx="1.33" transform="rotate(-45 13.69 1.88)" fill="#fff"/><rect x="15.59" y="15.44" width="2.66" height="10.84" rx="1.33" transform="rotate(-135 15.59 15.44)" fill="#fff"/></svg></span><span class="hx-go__text">Write a cover letter</span></button></li>
+          <li class="hx-prompts__more" hidden><button type="button" class="hx-go hx-prompt"><span class="hx-go__circle" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 24 16" focusable="false"><rect y="8.98" width="2.66" height="22.63" rx="1.33" transform="rotate(-90 0 8.98)" fill="#fff"/><rect x="13.69" y="1.88" width="2.66" height="10.84" rx="1.33" transform="rotate(-45 13.69 1.88)" fill="#fff"/><rect x="15.59" y="15.44" width="2.66" height="10.84" rx="1.33" transform="rotate(-135 15.59 15.44)" fill="#fff"/></svg></span><span class="hx-go__text">Explain a gap in my CV</span></button></li>
+          <li class="hx-prompts__more" hidden><button type="button" class="hx-go hx-prompt"><span class="hx-go__circle" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 24 16" focusable="false"><rect y="8.98" width="2.66" height="22.63" rx="1.33" transform="rotate(-90 0 8.98)" fill="#fff"/><rect x="13.69" y="1.88" width="2.66" height="10.84" rx="1.33" transform="rotate(-45 13.69 1.88)" fill="#fff"/><rect x="15.59" y="15.44" width="2.66" height="10.84" rx="1.33" transform="rotate(-135 15.59 15.44)" fill="#fff"/></svg></span><span class="hx-go__text">Find part-time work</span></button></li>
+          <li class="hx-prompts__more" hidden><button type="button" class="hx-go hx-prompt"><span class="hx-go__circle" aria-hidden="true"><svg width="20" height="14" viewBox="0 0 24 16" focusable="false"><rect y="8.98" width="2.66" height="22.63" rx="1.33" transform="rotate(-90 0 8.98)" fill="#fff"/><rect x="13.69" y="1.88" width="2.66" height="10.84" rx="1.33" transform="rotate(-45 13.69 1.88)" fill="#fff"/><rect x="15.59" y="15.44" width="2.66" height="10.84" rx="1.33" transform="rotate(-135 15.59 15.44)" fill="#fff"/></svg></span><span class="hx-go__text">What benefits can I get while job hunting?</span></button></li>
+          </ul>
+          <button type="button" class="hx-ask__all" id="all-prompts" aria-expanded="false">View all prompts</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Stories: short quotes from people who used Work hub, each tagged with the tool that helped -->
+  <section class="hx-stories" aria-labelledby="stories-title">
+    <div class="govuk-width-container">
+      <h2 class="govuk-visually-hidden" id="stories-title">Stories from people using Work hub</h2>
+      <ul class="hx-stories__list">
+        <li class="hx-story" style="--bg: #FFF7BF">
+          <p class="hx-story__tag" data-tpl="Topic">Finding a job</p>
+          <p class="hx-story__quote" data-tpl="“Short quote from someone who used Work hub.”">“I found the job of my life with Work hub.”</p>
+          <img class="hx-story__img" src="/menu-shared/images/person_phone.svg" alt="" aria-hidden="true">
+          <a class="hx-story__pill" href="#" data-tpl="Tool name">AI work assistant</a>
+        </li>
+        <li class="hx-story" style="--bg: #D2E2F1">
+          <p class="hx-story__tag" data-tpl="Topic">Getting back into work</p>
+          <p class="hx-story__quote" data-tpl="“Short quote from someone who used Work hub.”">“I finally got a CV that works.”</p>
+          <img class="hx-story__img" src="/menu-shared/images/person_yellow_boxes.svg" alt="" aria-hidden="true">
+          <a class="hx-story__pill" href="#" data-tpl="Tool name">CV builder</a>
+        </li>
+        <li class="hx-story" style="--bg: #DBD5E9">
+          <p class="hx-story__tag" data-tpl="Topic">Changing career</p>
+          <p class="hx-story__quote" data-tpl="“Short quote from someone who used Work hub.”">“I was able to have a plan that worked for me.”</p>
+          <img class="hx-story__img" src="/menu-shared/images/person_laptop.svg" alt="" aria-hidden="true">
+          <a class="hx-story__pill" href="#" data-tpl="Tool name">Action plan</a>
+        </li>
+        <li class="hx-story" style="--bg: #CCE2D8">
+          <p class="hx-story__tag" data-tpl="Topic">Interviews</p>
+          <p class="hx-story__quote" data-tpl="“Short quote from someone who used Work hub.”">“I walked into my interview feeling ready.”</p>
+          <img class="hx-story__img" src="/menu-shared/images/person_standout_applicant.svg" alt="" aria-hidden="true">
+          <a class="hx-story__pill" href="#" data-tpl="Tool name">Practise interviewing</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper govuk-!-padding-top-0" id="main-content">
+      <h2 class="govuk-heading-l hx-help-title">Get the help you need</h2>
+
+      <!-- Each stage: up to 3 cards, mixing tools, guidance and AI prompts (the type tag says which) -->
+      <section class="hx-stage" aria-labelledby="stage-explore">
+        <div class="hx-stage__head">
+          <h2 class="govuk-heading-m hx-stage__title" id="stage-explore">Explore what I can do</h2>
+          <a class="hx-see-all" href="#">See all<span class="govuk-visually-hidden"> for explore what I can do</span></a>
+        </div>
+        <ul class="hx-cards">
+          <li class="hx-card"><span class="hx-card__img" style="--bg: #D2E2F1"><img src="/menu-shared/images/yp_explore.svg" alt=""></span><strong class="hx-type hx-type--tool">Tool</strong><h3 class="hx-card__title"><a class="govuk-link" href="#" data-tpl="Tool title">Skills assessment</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Find out what you’re good at and the jobs that use those skills.</p></li>
+          <li class="hx-card"><span class="hx-card__img" style="--bg: #FFF7BF"><img src="/menu-shared/images/yp_find.svg" alt=""></span><strong class="hx-type hx-type--content">Guidance</strong><h3 class="hx-card__title"><a class="govuk-link" href="#" data-tpl="Guidance title goes here">Learn about different jobs and sectors</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">What the work is like, what it pays and how to get in.</p></li>
+          <li class="hx-card"><span class="hx-card__img hx-card__img--ai"><img src="/menu-shared/images/chat-icon.svg" alt=""></span><strong class="hx-type hx-type--ai">AI prompt</strong><h3 class="hx-card__title"><a class="govuk-link hx-ask-link" href="#ask-form" data-tpl="“AI prompt goes here”">“What jobs could I do with my skills?”</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Chat it through with the AI work assistant.</p></li>
+        </ul>
+      </section>
+
+      <section class="hx-stage" aria-labelledby="stage-skills">
+        <div class="hx-stage__head">
+          <h2 class="govuk-heading-m hx-stage__title" id="stage-skills">Build skills and experience</h2>
+          <a class="hx-see-all" href="#">See all<span class="govuk-visually-hidden"> for build skills and experience</span></a>
+        </div>
+        <ul class="hx-cards">
+          <li class="hx-card"><span class="hx-card__img" style="--bg: #CCE2D8"><img src="/menu-shared/images/yp_skills.svg" alt=""></span><strong class="hx-type hx-type--content">Guidance</strong><h3 class="hx-card__title"><a class="govuk-link" href="#" data-tpl="Guidance title goes here">Free courses and training</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Courses you can do for free, including Skills Bootcamps.</p></li>
+          <li class="hx-card"><span class="hx-card__img" style="--bg: #DBD5E9"><img src="/menu-shared/images/yp_in_work.svg" alt=""></span><strong class="hx-type hx-type--tool">Tool</strong><h3 class="hx-card__title"><a class="govuk-link" href="#" data-tpl="Tool title">Find a course</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Search courses near you, online or part-time.</p></li>
+          <li class="hx-card"><span class="hx-card__img hx-card__img--ai"><img src="/menu-shared/images/chat-icon.svg" alt=""></span><strong class="hx-type hx-type--ai">AI prompt</strong><h3 class="hx-card__title"><a class="govuk-link hx-ask-link" href="#ask-form" data-tpl="“AI prompt goes here”">“How can I get experience without a job?”</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Ideas for volunteering, work experience and more.</p></li>
+        </ul>
+      </section>
+
+      <section class="hx-stage" aria-labelledby="stage-apply">
+        <div class="hx-stage__head">
+          <h2 class="govuk-heading-m hx-stage__title" id="stage-apply">Prepare for and apply for jobs</h2>
+          <a class="hx-see-all" href="#">See all<span class="govuk-visually-hidden"> for prepare for and apply for jobs</span></a>
+        </div>
+        <ul class="hx-cards">
+          <li class="hx-card"><span class="hx-card__img hx-card__img--ai"><img src="/menu-shared/images/chat-icon.svg" alt=""></span><strong class="hx-type hx-type--ai">AI prompt</strong><h3 class="hx-card__title"><a class="govuk-link hx-ask-link" href="#ask-form" data-tpl="“AI prompt goes here”">“Check my CV for a retail job”</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Get feedback you can act on straight away.</p></li>
+          <li class="hx-card"><span class="hx-card__img" style="--bg: #FFF7BF"><img src="/menu-shared/images/yp_apply.svg" alt=""></span><strong class="hx-type hx-type--content">Guidance</strong><h3 class="hx-card__title"><a class="govuk-link" href="#" data-tpl="Guidance title goes here">How to write a CV</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">What to include, and how to make it stand out.</p></li>
+          <li class="hx-card"><span class="hx-card__img" style="--bg: #CCE2D8"><img src="/menu-shared/images/interview_phone.svg" alt=""></span><strong class="hx-type hx-type--content">Guidance</strong><h3 class="hx-card__title"><a class="govuk-link" href="#" data-tpl="Guidance title goes here">Interview guidance</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Common questions and how to answer them.</p></li>
+        </ul>
+      </section>
+
+      <section class="hx-stage" aria-labelledby="stage-find">
+        <div class="hx-stage__head">
+          <h2 class="govuk-heading-m hx-stage__title" id="stage-find">Find jobs and opportunities</h2>
+          <a class="hx-see-all" href="#">See all<span class="govuk-visually-hidden"> for find jobs and opportunities</span></a>
+        </div>
+        <ul class="hx-cards">
+          <li class="hx-card"><span class="hx-card__img hx-card__img--ai"><img src="/menu-shared/images/chat-icon.svg" alt=""></span><strong class="hx-type hx-type--ai">AI prompt</strong><h3 class="hx-card__title"><a class="govuk-link hx-ask-link" href="#ask-form" data-tpl="“AI prompt goes here”">“Find jobs near me that fit around childcare”</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Narrow down your search in a chat.</p></li>
+          <li class="hx-card"><span class="hx-card__img" style="--bg: #D2E2F1"><img src="/menu-shared/images/young_people.svg" alt=""></span><strong class="hx-type hx-type--content">Guidance</strong><h3 class="hx-card__title"><a class="govuk-link" href="#" data-tpl="Guidance title goes here">Apprenticeships explained</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Earn while you learn, at any age.</p></li>
+          <li class="hx-card"><span class="hx-card__img" style="--bg: #DBD5E9"><img src="/menu-shared/images/work_that_works_for_you.svg" alt=""></span><strong class="hx-type hx-type--content">Guidance</strong><h3 class="hx-card__title"><a class="govuk-link" href="#" data-tpl="Guidance title goes here">Seasonal and temporary work</a></h3><p class="hx-card__text" data-tpl="Short description goes here.">Short-term jobs that can lead to more.</p></li>
+        </ul>
+      </section>
+
+      <section class="jcs-home-section jcs-home-feedback">
+        <h2 class="govuk-heading-l">Give us feedback</h2>
+        <p class="govuk-body govuk-!-colour-secondary govuk-!-margin-bottom-6">This is a new service. Your feedback will help us improve it.</p>
+        <a href="#" role="button" draggable="false" class="govuk-button govuk-!-margin-bottom-0" data-module="govuk-button">Give feedback</a>
+      </section>
     </main>
   </div>
 
-  <footer class="govuk-footer">
-    <div class="govuk-width-container">
-      <div class="govuk-footer__meta">
-        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
-          <p class="govuk-body-s govuk-!-margin-bottom-0">Prototype – not a real service</p>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <div data-nov-sprint="footer"></div>
 
   <script type="module">
+    // Shared header, plus the November sprint mega menu and footer (see /nov-sprint/parts.js)
+    import '/homepage-shared/content-switch.js'
+    import '/nov-sprint/parts.js'
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
 
-    // Prototype logic goes here
+    // ---------- The AI box: a pretend conversation, so the flow can be tested ----------
+    const form = document.getElementById('ask-form'), input = document.getElementById('ask-input'), chat = document.getElementById('chat')
+    const replies = {
+      'Discover your skills': 'Let’s start with what you’ve done before. Tell me about a job, a course or something you do in your free time, and I’ll pick out the skills it shows.',
+      'Explore jobs': 'Happy to help. What do you enjoy doing, and is there anything you’d rather avoid, like working weekends or being on your feet all day?',
+      'Prep for interview': 'Great. What’s the job, and when is the interview? I can take you through the questions you’re likely to be asked.',
+      'Help me negotiate salary': 'First, let’s check what the job usually pays in your area. What’s the job title, and roughly where is it?'
+    }
+    const fallback = 'Good question. I can help with that. Can you tell me a bit more about your situation, so I can point you to the right support?'
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+    function ask (q) {
+      q = q.trim()
+      if (!q) return input.focus()
+      chat.hidden = false
+      chat.insertAdjacentHTML('beforeend', `<p class="hx-msg hx-msg--me">${esc(q)}</p><p class="hx-msg hx-msg--ai hx-msg--typing"><span class="govuk-visually-hidden">AI is typing</span><span aria-hidden="true">•••</span></p>`)
+      input.value = ''
+      setTimeout(() => {
+        const typing = chat.querySelector('.hx-msg--typing')
+        typing.classList.remove('hx-msg--typing')
+        typing.innerHTML = `${esc(replies[q] || fallback)} <a class="govuk-link" href="#">Carry on in the AI work assistant</a>`
+      }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 900)
+    }
+    form.addEventListener('submit', e => { e.preventDefault(); ask(input.value) })
+    document.querySelectorAll('.hx-prompt').forEach(b => b.addEventListener('click', () => ask(b.querySelector('.hx-go__text').textContent)))
+
+    // View all prompts: show the rest
+    const all = document.getElementById('all-prompts')
+    all.addEventListener('click', () => {
+      const open = all.getAttribute('aria-expanded') !== 'true'
+      all.setAttribute('aria-expanded', open)
+      all.textContent = open ? 'Show fewer prompts' : 'View all prompts'
+      document.querySelectorAll('.hx-prompts__more').forEach(li => { li.hidden = !open })
+    })
+
+    // AI prompt cards drop their question into the box and ask it
+    document.querySelectorAll('.hx-ask-link').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      ask(a.textContent.replace(/[“”]/g, ''))
+    }))
   </script>
 </body>
 </html>

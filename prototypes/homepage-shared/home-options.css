@@ -1,0 +1,223 @@
+/* Homepage options from the "JCS Homepage Nov 2026" wireframes: Chat-driven (homepage-chat-driven) and
+   Homepage as a tool and guidance finder (homepage-tool-finder). Both sit on the November sprint homepage's
+   parts and styles (/nov-sprint/home.css): same blue hero, pastel card colours and GOV.UK type. */
+
+:root { --hx-blue: #1d70b8; --hx-navy: #0f385c; --hx-pale: #d2e2f1; --hx-border: #cecece; --hx-grey: #f3f2f1; }
+.hx-ask, .hx-builder, .hx-stories, .hx-cards, .hx-grid { font-family: "GDS Transport", arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Type tags: small uppercase labels, each type its own colour */
+.hx-type { display: inline-block; font-size: .875rem; font-weight: 700; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; }
+.hx-type--tool { color: #00703c; }
+.hx-type--guidance { color: #a14b00; }
+.hx-type--career { color: #912b88; }
+.hx-type--ai { color: var(--hx-blue); }
+
+/* A link that makes its whole card clickable */
+.hx-stretch::after { content: ""; position: absolute; inset: 0; }
+
+/* ================= 1. Chat-driven ================= */
+
+/* Hero: a collage of 3 photos, with the AI box and the suggested prompts each in a white box on top.
+   Phones: the photos make a strip across the top and the boxes overlap its bottom edge.
+   Tablet and up: the photos fan out behind (middle one tallest) and the boxes sit across the middle. */
+.hx-ask { padding: 20px 0 40px; background: #fff; }
+.hx-ask__stage { position: relative; }
+.hx-ask__photos { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; gap: 8px; }
+.hx-ask__photo { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 4px; }
+.hx-ask__photo--2 { height: 190px; }
+.hx-ask__photo--1 { object-position: 50% 30%; }
+.hx-ask__photo--3 { object-position: 60% 40%; }
+.hx-ask__boxes { position: relative; display: flex; flex-direction: column; gap: 12px; margin-top: -50px; }
+.hx-ask__box { padding: 20px; border: 1px solid #e3e3e3; border-radius: 16px; background: #fff; box-shadow: 0 10px 40px rgba(11, 12, 12, .12); }
+.hx-ask__heading { margin-bottom: 10px; text-wrap: balance; }
+/* The AI box is GOV.UK light blue (as the "Chat with AI" panel on jobs.service.gov.uk); the prompts box stays white */
+.hx-ask__box--chat { border-color: var(--hx-pale); background: var(--hx-pale); }
+.hx-ask__box--chat .hx-ask__sub { color: #0b0c0c; }
+.hx-ask__box--chat .hx-msg--ai { background: #fff; }
+.hx-ask__sub { margin-bottom: 20px; color: #505a5f; }
+@media (min-width: 40.0625em) {
+  .hx-ask { padding: 30px 0 60px; }
+  .hx-ask__photos { position: absolute; inset: 0 15px; display: block; }
+  .hx-ask__photo { position: absolute; height: auto; border-radius: 0; }
+  .hx-ask__photo--1 { left: 0; top: 70px; width: 30%; height: 440px; object-position: 50% 30%; }
+  .hx-ask__photo--2 { left: 33%; top: 0; width: 34%; height: 600px; object-position: 36% 0; }
+  .hx-ask__photo--3 { right: 0; top: 70px; width: 30%; height: 440px; object-position: 66% 30%; }
+  .hx-ask__boxes { max-width: 44rem; margin: 0 auto; padding: 270px 0 0; gap: 16px; }
+  .hx-ask__box { padding: 30px 35px; }
+  .hx-ask__heading { font-size: 3rem; line-height: 1.05; letter-spacing: -.01em; }
+}
+@media (min-width: 60em) { .hx-ask__heading { font-size: 3.5rem; } }
+
+.hx-ask__form { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 15px; border: 2px solid #0b0c0c; border-radius: 34px;
+  background: #fff; text-align: left; }
+.hx-ask__form:focus-within { outline: 3px solid #ffdd00; outline-offset: 0; box-shadow: 0 0 0 6px #0b0c0c; }
+.hx-ask__icon { flex: none; }
+.hx-ask__input { flex: 1; min-width: 0; height: 48px; padding: 0 5px; border: 0; background: transparent;
+  font-family: inherit; font-size: 1.1875rem; color: #0b0c0c; }
+.hx-ask__input:focus { outline: none; }
+.hx-ask__input::placeholder { color: #505a5f; opacity: 1; }
+.hx-ask__send { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: #0b0c0c; color: #fff; cursor: pointer; }
+.hx-ask__send:hover { background: #383f43; }
+.hx-ask__send:focus { outline: 3px solid transparent; background: #ffdd00; color: #0b0c0c; box-shadow: 0 0 0 3px #0b0c0c; }
+
+/* Suggested prompts: bold links with a blue arrow circle, as on jobs.service.gov.uk ("Chat with AI") */
+.hx-ask__prompts-title { margin-bottom: 15px; }
+.hx-prompts { display: grid; gap: 15px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40.0625em) { .hx-prompts { grid-template-columns: 1fr 1fr; gap: 18px 30px; } }
+.hx-go { display: flex; align-items: center; gap: 15px; width: 100%; padding: 0; border: 0; background: none; color: #0b0c0c;
+  font-family: inherit; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; text-align: left; cursor: pointer; }
+.hx-go__circle { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hx-blue); }
+.hx-go:hover .hx-go__text { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+.hx-go:hover .hx-go__circle { background: #0f385c; }
+.hx-go:focus { outline: 3px solid transparent; }
+.hx-go:focus .hx-go__text { background: #ffdd00; box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c; text-decoration: none; }
+.hx-go:focus .hx-go__circle { background: #0b0c0c; }
+.hx-ask__all { margin-top: 20px; padding: 0; border: 0; background: none; color: var(--hx-blue); font-family: inherit; font-size: 1.1875rem;
+  text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+.hx-ask__all:hover { color: #003078; text-decoration-thickness: 3px; }
+.hx-ask__all:focus { outline: 3px solid transparent; background: #ffdd00; color: #0b0c0c; box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c; text-decoration: none; }
+
+/* The pretend conversation, under the box */
+.hx-chat[hidden] { display: none; }
+.hx-chat { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; text-align: left; }
+.hx-msg { max-width: 85%; margin: 0; padding: 12px 16px; border-radius: 18px; font-size: 1.1875rem; line-height: 1.4; }
+.hx-msg--me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--hx-navy); color: #fff; }
+.hx-msg--ai { align-self: flex-start; border-bottom-left-radius: 4px; background: #f3f2f1; color: #0b0c0c; }
+.hx-msg--typing span[aria-hidden] { letter-spacing: 3px; animation: hx-blink 1s infinite; }
+@keyframes hx-blink { 50% { opacity: .3; } }
+
+/* Stories: 4 short quotes on pastel cards, each with the tool that helped. Swipe across on phones. */
+.hx-stories { padding: 30px 0; background: var(--hx-grey); }
+.hx-stories__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 70%); gap: 15px; margin: 0 -15px; padding: 0 15px 5px;
+  list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+@media (min-width: 40.0625em) { .hx-stories__list { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); margin: 0; padding: 0; overflow: visible; } }
+@media (min-width: 60em) { .hx-stories__list { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.hx-story { position: relative; display: flex; flex-direction: column; min-height: 260px; padding: 20px; overflow: hidden; background: var(--bg); scroll-snap-align: start; }
+.hx-story__tag { margin: 0 0 10px; font-size: .875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--hx-navy); }
+.hx-story__quote { position: relative; z-index: 1; margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: #0b0c0c; }
+.hx-story__img { position: absolute; right: -10px; bottom: 0; width: 120px; height: 120px; pointer-events: none; }
+.hx-story__pill { position: relative; z-index: 1; align-self: flex-start; margin-top: auto; padding: 6px 14px; border-radius: 16px; background: #fff;
+  font-size: 1rem; font-weight: 700; line-height: 1.25; }
+.hx-story__pill:link, .hx-story__pill:visited { color: var(--hx-blue); text-decoration: none; }
+.hx-story__pill:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.hx-story__pill:focus { outline: 3px solid transparent; background: #ffdd00; color: #0b0c0c; box-shadow: 0 4px #0b0c0c; }
+
+/* Get the help you need: a section per stage, 3 cards each */
+.hx-help-title { margin: 50px 0 10px; text-align: center; }
+.hx-stage { padding: 30px 0; border-bottom: 1px solid var(--hx-border); }
+.hx-stage:last-of-type { border-bottom: 0; }
+.hx-stage__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-bottom: 20px; }
+.hx-stage__title { margin: 0; }
+.hx-see-all { padding: 4px 14px; border-radius: 16px; background: var(--hx-pale); font-family: "GDS Transport", arial, sans-serif;
+  font-size: 1rem; font-weight: 700; line-height: 1.25; }
+.hx-see-all:link, .hx-see-all:visited { color: var(--hx-navy); text-decoration: none; }
+.hx-see-all:hover { text-decoration: underline; }
+.hx-see-all:focus { outline: 3px solid transparent; background: #ffdd00; color: #0b0c0c; box-shadow: 0 4px #0b0c0c; }
+.hx-cards { display: grid; gap: 25px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40.0625em) { .hx-cards { grid-template-columns: repeat(3, 1fr); gap: 30px; } }
+.hx-card { position: relative; }
+.hx-card__img { display: grid; place-items: center; height: 140px; margin-bottom: 15px; background: var(--bg); }
+.hx-card__img img { max-width: 70%; max-height: 110px; }
+.hx-card__img--ai { background: var(--hx-blue); }
+.hx-card__img--ai img { width: 80px; filter: brightness(0) invert(1); }
+.hx-card__title { margin: 5px 0 5px; font-size: 1.1875rem; line-height: 1.3; }
+.hx-card__title a::after { content: ""; position: absolute; inset: 0; }
+.hx-card__text { margin: 0; font-size: 1rem; line-height: 1.4; color: #505a5f; }
+.hx-card:hover .hx-card__title a { text-decoration-thickness: 3px; }
+
+/* ================= 2. Tool and guidance finder ================= */
+
+/* Statement builder hero: big sentence with dropdowns, on the November sprint blue */
+.hx-builder { padding: 40px 0 45px; background: var(--hx-blue); color: #fff; }
+.hx-builder__caption { margin: 0 0 15px; font-size: 1rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--hx-pale); }
+.hx-sentence { max-width: 46rem; margin: 0 0 30px; font-size: 1.75rem; line-height: 1.75; }
+@media (min-width: 40.0625em) { .hx-sentence { font-size: 2.5rem; line-height: 1.6; } }
+.hx-choice { white-space: nowrap; }
+/* Each dropdown reads as bold, underlined words with a caret; its width follows the words (see the page script) */
+.hx-select { -webkit-appearance: none; appearance: none; box-sizing: content-box; max-width: 85vw; margin: 0; padding: 0 1.1em 2px 0; border: 0;
+  border-bottom: 3px solid #fff; border-radius: 0; color: #fff; font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M8 10 0 0h16z' fill='%23fff'/%3E%3C/svg%3E") no-repeat right .1em center / .5em auto;
+  text-overflow: ellipsis; }
+.hx-select option { color: #0b0c0c; font-size: 1.1875rem; font-weight: 400; }
+.hx-select:hover { border-bottom-color: #ffdd00; }
+.hx-select:focus { outline: 3px solid transparent; background-color: #ffdd00; color: #0b0c0c; border-bottom-color: #0b0c0c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M8 10 0 0h16z' fill='%230b0c0c'/%3E%3C/svg%3E"); }
+.hx-select--ruler { position: absolute; visibility: hidden; white-space: nowrap; width: auto; padding: 0; border: 0; background: none; font-family: "GDS Transport", arial, sans-serif; font-size: 1.75rem; }
+@media (min-width: 40.0625em) { .hx-select--ruler { font-size: 2.5rem; } }
+.hx-builder__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 30px; }
+.hx-builder__chat { display: inline-flex; align-items: center; gap: 10px; font-size: 1.1875rem; font-weight: 700; }
+.hx-builder__chat img { filter: brightness(0) invert(1); }
+.hx-builder__chat:focus img { filter: none; }
+
+/* Sections and grids */
+.hx-section { margin: 45px 0; }
+.hx-grid { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40.0625em) { .hx-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 52em) { .hx-grid { grid-template-columns: repeat(3, 1fr); gap: 30px; } }
+@media (min-width: 52em) { .hx-grid--2 { grid-template-columns: repeat(2, 1fr); } }
+
+/* What's new: campaign cards on pastel colours, illustration on the right */
+.hx-campaign { position: relative; display: flex; align-items: center; gap: 15px; padding: 25px; background: var(--bg); }
+.hx-campaign__text { flex: 1; }
+.hx-campaign .govuk-tag { max-width: none; }
+.hx-campaign__img { flex: none; width: 110px; height: auto; max-height: 110px; }
+.hx-campaign .hx-stretch:link, .hx-campaign .hx-stretch:visited { color: #0b0c0c; }
+
+/* Tiles: tools, careers and guidance. White with a coloured top line by type; tools have a button. */
+.hx-tile { position: relative; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--hx-border); border-top: 5px solid var(--line); background: #fff; }
+.hx-tile--tool { --line: #00703c; }
+.hx-tile--guidance { --line: #f47738; }
+.hx-tile--career { --line: #912b88; }
+.hx-tile__tags { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 10px; margin: 0 0 10px; }
+.hx-tile__flag { font-size: .875rem; }
+.hx-tile__title { margin: 0 0 10px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: #0b0c0c; }
+.hx-tile__title .govuk-link:link, .hx-tile__title .govuk-link:visited { color: #0b0c0c; }
+.hx-tile:hover .hx-tile__title .govuk-link { text-decoration-thickness: 3px; }
+.hx-tile__text { margin: 0 0 20px; font-size: 1.1875rem; line-height: 1.3; color: #505a5f; }
+.hx-tile__button { align-self: flex-start; margin-top: auto; }
+
+/* Results (2.1) */
+.hx-results { margin: 45px 0; }
+.hx-results__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 20px; margin-bottom: 25px; scroll-margin-top: 20px; }
+.hx-results__head h2 { scroll-margin-top: 20px; }
+.hx-results__head h2:focus { outline: none; }
+.hx-results__reset { padding: 0; border: 0; background: none; font-family: "GDS Transport", arial, sans-serif; font-size: 1.1875rem; cursor: pointer; color: var(--hx-blue); }
+/* A line from the guidance, to tempt people in */
+.hx-quote { margin: 30px 0 0; padding: 30px; background: var(--hx-pale); border-left: 8px solid var(--hx-blue); }
+.hx-quote__text { margin: 0 0 15px; font-family: "GDS Transport", arial, sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1.3; color: #0b0c0c; }
+.hx-quote figcaption { font-family: "GDS Transport", arial, sans-serif; font-size: 1.1875rem; }
+
+/* Why use Work hub? */
+.hx-why { padding: 30px; background: var(--hx-grey); }
+.hx-why__list { display: grid; gap: 25px; margin: 10px 0 0; padding: 0; list-style: none; font-family: "GDS Transport", arial, sans-serif; font-size: 1.1875rem; color: #0b0c0c; text-align: center; }
+@media (min-width: 40.0625em) { .hx-why__list { grid-template-columns: repeat(3, 1fr); } }
+.hx-why__list li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hx-why__circle { display: grid; place-items: center; width: 80px; height: 80px; margin-bottom: 5px; border-radius: 50%; background: #fff; }
+.hx-why__text { font-size: 1rem; line-height: 1.4; color: #505a5f; }
+
+/* Are you hiring? */
+.hx-hiring { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px 30px; padding: 25px 30px; border: 1px solid var(--hx-border); }
+.hx-hiring__link { font-family: "GDS Transport", arial, sans-serif; font-size: 1.1875rem; font-weight: 700; }
+
+
+@media (prefers-reduced-motion: reduce) { .hx-msg--typing span[aria-hidden] { animation: none; } }
+
+/* ================= Template view (see content-switch.js) =================
+   Wireframe-style: illustrations become grey boxes with an image icon, story cards and campaigns go grey */
+.hx-template .hx-card__img, .hx-template .hx-campaign { background: #f3f2f1; }
+.hx-template .hx-story { background: #fff; }
+.hx-template .hx-card__img--ai { background: #f3f2f1; }
+.hx-template .hx-card__img img, .hx-template .hx-story__img, .hx-template .hx-campaign__img { visibility: hidden; }
+.hx-template .hx-card__img, .hx-template .hx-campaign { position: relative; }
+.hx-template .hx-card__img::after, .hx-template .hx-story::after, .hx-template .hx-campaign::after { content: ""; position: absolute; width: 64px; height: 52px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat center / contain; }
+.hx-template .hx-card__img::after { top: 50%; left: 50%; translate: -50% -50%; }
+.hx-template .hx-story::after { right: 20px; bottom: 60px; }
+.hx-template .hx-campaign::after { right: 25px; top: 50%; translate: 0 -50%; }
+.hx-template .hx-campaign__img { width: 64px; }
+.hx-template .hx-story__pill { background: var(--hx-pale); }
+.hx-template .hx-ask__photo { content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");
+  background: #f3f2f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat 50% 22% / 64px 52px; }
+
+/* English | Cymraeg at the far right from tablet up: see /nov-sprint/home.css */

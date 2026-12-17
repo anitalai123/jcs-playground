@@ -139,7 +139,7 @@ for (const el of document.querySelectorAll('[data-nov-sprint]')) {
 // Two versions of the employer link in the mega menu, picked with ?menu=1 or ?menu=2 (remembered for the visit).
 // Version 1 puts it in the Other UK career services strip; version 2 makes it a group under Get support.
 // A switcher in the phase banner flips between them.
-const menuVersions = { 1: 'Employer link in the strip', 2: 'Employer link as a group' }
+const menuVersions = { 1: 'At corner', 2: 'As a group' }
 let menuVersion = new URLSearchParams(location.search).get('menu')
 try {
   if (menuVersions[menuVersion]) sessionStorage.setItem('jcs-nov-menu', menuVersion)
@@ -149,11 +149,12 @@ if (!menuVersions[menuVersion]) menuVersion = '1'
 for (const el of document.querySelectorAll('[data-menu-version]')) {
   if (el.dataset.menuVersion !== menuVersion) el.remove()
 }
+// Pages that don't compare menus (the homepage exploration options) opt out with <body data-no-menu-switcher>
 const bannerText = document.querySelector('.govuk-phase-banner__text')
-if (bannerText) {
+if (bannerText && !document.body.hasAttribute('data-no-menu-switcher')) {
   const switcher = document.createElement('span')
   switcher.className = 'jcs-menu-switcher'
-  switcher.innerHTML = ' · Menu: ' + Object.entries(menuVersions).map(([v, label]) => {
+  switcher.innerHTML = ' · Employer link: ' + Object.entries(menuVersions).map(([v, label]) => {
     const url = new URL(location.href)
     url.searchParams.set('menu', v)
     return v === menuVersion

@@ -119,7 +119,9 @@
   .govuk-service-navigation__list + * { margin-top: 0; }
   /* When the last item's panel is open, its white panel runs straight down to the line (no strip of blue) */
   .govuk-service-navigation__list:has(> li:last-child > .jcs-mega-menu:not([hidden])) { padding-bottom: 0; }
-  .govuk-service-navigation .govuk-language-navigation { margin-top: 15px; margin-bottom: 15px; }
+  /* English | Cymraeg sits on the Work hub row, at the right; the menu toggle wraps onto the next row */
+  .govuk-service-navigation__container { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .govuk-service-navigation__container > .govuk-language-navigation { margin: 0 0 0 auto; }
   /* Each item is a row (no hairlines between them), text lined up with the toggles' text (behind the 30px chevron space) */
   .govuk-service-navigation__item,
   .govuk-service-navigation__item:first-child { display: block; margin: 0; padding: 5px 0 5px 30.5px; border: 0; }
@@ -565,4 +567,15 @@ html { scroll-behavior: smooth; }
   .jcs-yp-anim.is-in .jcs-yp-anim__part--green { animation: jcs-yp-hop .6s both; }
   .jcs-yp-anim.is-in .jcs-yp-anim__part--yellow { animation: jcs-yp-hop .6s .25s both; }
   .jcs-yp-anim.is-in .jcs-yp-anim__part--bubble { opacity: 1; transform: none; transition: opacity .1s ease-out .6s, transform .5s cubic-bezier(.3, 2.2, .5, 1) .6s; }
+}
+
+/* English | Cymraeg: on phones it shares the Work hub row, at the right (see above). From tablet up it sits at the
+   far right of the menu bar, after the menu items, as in the GOV.UK Design System's service navigation with a
+   language toggle (on narrower tablets it wraps onto its own row, still at the right). */
+.govuk-service-navigation__container > .govuk-language-navigation { display: flex; align-items: center; }
+.govuk-service-navigation__container > .govuk-language-navigation .govuk-language-navigation__list { margin: 0; }
+@media (min-width: 40.0625em) {
+  .govuk-service-navigation__inlining-container > .govuk-service-navigation__container { flex: 1; }
+  .govuk-service-navigation__container > .govuk-language-navigation { order: 3; margin: 0 0 0 auto; padding-left: 30px; }
+}
 }
