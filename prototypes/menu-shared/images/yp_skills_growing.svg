@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120" fill="none">
+    <!-- A seedling with leaves and a bud, and a tall arrow: skills growing upwards -->
+    <circle cx="80" cy="60" r="56" fill="#D2E2F1"/>
+    <path d="M72 72V36" stroke="#11875A" stroke-width="4"/>
+    <path d="M72 24C78 30 78 38 72 44C66 38 66 30 72 24Z" fill="#11875A"/>
+    <path d="M72 60C60 60 52 54 50 44C62 44 70 50 72 60Z" fill="#0D6544"/>
+    <path d="M72 52C84 52 92 46 94 36C82 36 74 42 72 52Z" fill="#11875A"/>
+    <path d="M50 76H94L89 104H55Z" fill="#1D70B8"/>
+    <rect x="46" y="70" width="52" height="10" rx="2" fill="#16548A"/>
+    <path d="M58 90Q64 86 70 90T82 90" stroke="#D2E2F1" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="112" y="44" width="10" height="60" rx="2" fill="#F7996A"/>
+    <path d="M105 46L117 28L129 46Z" fill="#F7996A"/>
+</svg>
