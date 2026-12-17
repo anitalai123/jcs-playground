@@ -1,13 +1,13 @@
 // Young people pages: try replacements for the skills illustration (the mortar board suggested university).
-// Adds "Skills graphic: Steps* | Plant* | Level up* | Badge | Growing" to the phase banner (* = shortlisted). The choice comes from ?skills=,
+// Adds "Skills graphic: Level up* | Steps* | Plant* | Badge | Growing" to the phase banner (* = shortlisted). The choice comes from ?skills=,
 // is remembered for the session, and swaps every yp_skills.svg on the page.
-const graphics = { steps: 'Steps*', plant: 'Plant*', levelup: 'Level up*', badge: 'Badge', growing: 'Growing' }
+const graphics = { levelup: 'Level up*', steps: 'Steps*', plant: 'Plant*', badge: 'Badge', growing: 'Growing' }
 let pick = new URLSearchParams(location.search).get('skills')
 try {
   if (graphics[pick]) sessionStorage.setItem('jcs-yp-skills', pick)
   else pick = sessionStorage.getItem('jcs-yp-skills')
 } catch (e) {}
-if (!graphics[pick]) pick = 'steps'
+if (!graphics[pick]) pick = 'levelup'
 
 for (const img of document.querySelectorAll('img[src$="/yp_skills.svg"]')) {
   img.src = img.getAttribute('src').replace('yp_skills.svg', `yp_skills_${pick}.svg`)
