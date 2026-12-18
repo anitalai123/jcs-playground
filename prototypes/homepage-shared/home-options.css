@@ -134,9 +134,19 @@
 .hx-new__title .hx-stretch:link, .hx-new__title .hx-stretch:visited { color: #0b0c0c; }
 .hx-new__tile:hover .hx-new__title a { text-decoration-thickness: 3px; }
 .hx-new__text { margin: 0; }
+.hx-new__text + .hx-new__text { margin-top: 10px; }
+/* Photo tile: the photo runs edge to edge across the top, the text sits under it */
+.hx-new__tile--photo { padding: 0; aspect-ratio: auto; }
+.hx-new__photo { display: block; height: 220px; }
+.hx-new__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 20% 25%; }
+.hx-new__body { padding: 20px 25px 25px; }
+.hx-new__body .hx-new__title { margin-top: 12px; }
 @media (min-width: 40.0625em) {
   .hx-new__list { grid-template-columns: repeat(2, 1fr); gap: 30px; }
   .hx-new__tile { aspect-ratio: 1; padding: 30px; border-radius: 20px; }
+  .hx-new__tile--photo { padding: 0; }
+  .hx-new__photo { flex: 1; min-height: 0; height: auto; }
+  .hx-new__body { padding: 20px 30px 30px; }
 }
 .hx-stage { padding: 30px 0; border-bottom: 1px solid var(--hx-border); }
 .hx-stage:last-of-type { border-bottom: 0; }
@@ -266,6 +276,7 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat center / contain; }
 .hx-template .hx-card__img::after { top: 50%; left: 50%; translate: -50% -50%; }
 .hx-template .hx-new__img { position: relative; }
+.hx-template .hx-new__photo img { content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"); background: #dee0e2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat center / 64px 52px; }
 .hx-template .hx-new__img::after { top: 50%; left: 50%; translate: -50% -50%; }
 .hx-template .hx-campaign::after { right: 25px; top: 50%; translate: 0 -50%; }
 .hx-template .hx-campaign__img { width: 64px; }
@@ -273,3 +284,4 @@
   background: #f3f2f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat 50% 22% / 64px 52px; }
 
 /* English | Cymraeg at the far right from tablet up: see /nov-sprint/home.css */
+.hx-template .hx-new__text:empty { display: none; }
