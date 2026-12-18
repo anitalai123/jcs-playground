@@ -128,23 +128,35 @@
 
   <div class="govuk-width-container">
     <main class="govuk-main-wrapper govuk-!-padding-top-0" id="main-content">
-      <!-- What's new: 2 square tiles with rounded corners. Practise interviewing (as on op 2), and the Jobs and Skills
-           Support campaign with its photo across the top. -->
+      <!-- What's new: one bucket for campaigns and experimental services, up to 3 items. The layout picks itself from
+           how many items there are (see home-options.css), so a CMS only adds, removes and orders items:
+           1 = a full-width banner, 2 = 2 square tiles, 3 = the first item large with the other 2 stacked beside it.
+           The first item is the lead. Phones always stack. The banner's "What's new: 1 | 2 | 3" links preview each. -->
       <section class="hx-new" aria-labelledby="new-title">
         <h2 class="govuk-heading-l" id="new-title">What’s new</h2>
-        <ul class="hx-new__list">
-          <li class="hx-new__tile" style="--bg: #CCE2D8">
-            <strong class="govuk-tag govuk-tag--yellow" data-tpl="Tag">Experimental service</strong>
-            <span class="hx-new__img"><img src="/menu-shared/images/interview_phone.svg" alt=""></span>
-            <h3 class="govuk-heading-m hx-new__title"><a class="govuk-link hx-stretch" href="#" data-tpl="New campaign">Practise interviewing</a></h3>
-            <p class="govuk-body hx-new__text" data-tpl="Short description of the campaign goes here.">Get AI feedback on the questions you’re likely to be asked.</p>
-          </li>
-          <li class="hx-new__tile hx-new__tile--photo" style="--bg: #FFF7BF">
-            <span class="hx-new__photo"><img src="/homepage-shared/campaign-jobs-skills.jpg" alt=""></span>
+        <ul class="hx-new__list" id="new-list">
+          <li class="hx-new__tile" style="--bg: #FFF7BF">
+            <span class="hx-new__media hx-new__media--photo"><img src="/homepage-shared/campaign-jobs-skills.jpg" alt=""></span>
             <div class="hx-new__body">
-              <h3 class="govuk-heading-m hx-new__title"><a class="govuk-link hx-stretch" href="#" data-tpl="New campaign">Jobs and Skills Support</a></h3>
-              <p class="govuk-body hx-new__text" data-tpl="Short description of the campaign goes here.">Thinking about taking your next step?</p>
-              <p class="govuk-body hx-new__text" data-tpl="">Find support to help explore your options, build your skills through a range of training opportunities, find work and get ahead in your career.</p>
+              <h3 class="govuk-heading-m hx-new__title"><a class="govuk-link hx-stretch" href="#" data-tpl="Item title">Jobs and Skills Support</a></h3>
+              <p class="govuk-body hx-new__text" data-tpl="Short description goes here.">Thinking about taking your next step?</p>
+              <p class="govuk-body hx-new__text hx-new__more" data-tpl="">Find support to help explore your options, build your skills through a range of training opportunities, find work and get ahead in your career.</p>
+            </div>
+          </li>
+          <li class="hx-new__tile" style="--bg: #CCE2D8">
+            <span class="hx-new__media"><img src="/menu-shared/images/interview_phone.svg" alt=""></span>
+            <div class="hx-new__body">
+              <strong class="govuk-tag govuk-tag--yellow hx-new__tag" data-tpl="Tag">Experimental service</strong>
+              <h3 class="govuk-heading-m hx-new__title"><a class="govuk-link hx-stretch" href="#" data-tpl="Item title">Practise interviewing</a></h3>
+              <p class="govuk-body hx-new__text" data-tpl="Short description goes here.">Get AI feedback on the questions you’re likely to be asked.</p>
+            </div>
+          </li>
+          <li class="hx-new__tile" style="--bg: #DBD5E9">
+            <span class="hx-new__media"><img src="/menu-shared/images/work_that_works_for_you.svg" alt=""></span>
+            <div class="hx-new__body">
+              <strong class="govuk-tag govuk-tag--yellow hx-new__tag" data-tpl="Tag">Experimental service</strong>
+              <h3 class="govuk-heading-m hx-new__title"><a class="govuk-link hx-stretch" href="#" data-tpl="Item title">Job match</a></h3>
+              <p class="govuk-body hx-new__text" data-tpl="Short description goes here.">Tell us what you enjoy and get job ideas that fit around your life.</p>
             </div>
           </li>
         </ul>
@@ -278,6 +290,28 @@
     import '/nov-sprint/parts.js'
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
+
+    // ---------- What's new: preview 1, 2 or 3 items (?new=1|2|3, remembered for the session) ----------
+    // Extra items are taken out of the page, so the layout reacts to the real count, as it would from a CMS.
+    {
+      const list = document.getElementById('new-list'), max = list.children.length
+      let n = parseInt(new URLSearchParams(location.search).get('new'), 10)
+      try {
+        if (n >= 1 && n <= max) sessionStorage.setItem('hx-new-count', n)
+        else n = parseInt(sessionStorage.getItem('hx-new-count'), 10)
+      } catch (e) {}
+      if (!(n >= 1 && n <= max)) n = max
+      while (list.children.length > n) list.lastElementChild.remove()
+      const banner = document.querySelector('.govuk-phase-banner__text')
+      if (banner) {
+        const links = document.createElement('span')
+        links.innerHTML = ' · What’s new: ' + Array.from({ length: max }, (_, i) => i + 1).map(k => {
+          const url = new URL(location.href); url.searchParams.set('new', k)
+          return k === n ? `<strong>${k}</strong>` : `<a class="govuk-link" href="${url.pathname + url.search}">${k}</a>`
+        }).join(' | ') + (n === 1 ? ' item' : ' items')
+        banner.append(links)
+      }
+    }
 
     // ---------- The AI box: a pretend conversation, so the flow can be tested ----------
     const form = document.getElementById('ask-form'), input = document.getElementById('ask-input'), chat = document.getElementById('chat')
