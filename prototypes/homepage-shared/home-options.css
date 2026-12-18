@@ -223,6 +223,16 @@
 .hx-campaign .govuk-tag { max-width: none; }
 .hx-campaign__img { flex: none; width: 110px; height: auto; max-height: 110px; }
 .hx-campaign .hx-stretch:link, .hx-campaign .hx-stretch:visited { color: #0b0c0c; }
+/* Campaign with a photo: the photo fills the right-hand side, top to bottom (stacks on top on phones) */
+.hx-campaign--photo { flex-direction: column-reverse; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+.hx-campaign--photo .hx-campaign__text { padding: 20px 25px 25px; }
+.hx-campaign__photo { display: block; height: 200px; }
+.hx-campaign__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 20% 25%; }
+@media (min-width: 40.0625em) {
+  .hx-campaign--photo { flex-direction: row; }
+  .hx-campaign--photo .hx-campaign__text { padding: 25px; }
+  .hx-campaign__photo { flex: 0 0 38%; height: auto; }
+}
 
 /* Tiles: tools, careers and guidance. White with a coloured top line by type; tools have a button. */
 .hx-tile { position: relative; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--hx-border); border-top: 5px solid var(--line); background: #fff; }
@@ -276,7 +286,7 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat center / contain; }
 .hx-template .hx-card__img::after { top: 50%; left: 50%; translate: -50% -50%; }
 .hx-template .hx-new__img { position: relative; }
-.hx-template .hx-new__photo img { content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"); background: #dee0e2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat center / 64px 52px; }
+.hx-template .hx-new__photo img, .hx-template .hx-campaign__photo img { content: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"); background: #dee0e2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat center / 64px 52px; }
 .hx-template .hx-new__img::after { top: 50%; left: 50%; translate: -50% -50%; }
 .hx-template .hx-campaign::after { right: 25px; top: 50%; translate: 0 -50%; }
 .hx-template .hx-campaign__img { width: 64px; }
@@ -284,4 +294,4 @@
   background: #f3f2f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat 50% 22% / 64px 52px; }
 
 /* English | Cymraeg at the far right from tablet up: see /nov-sprint/home.css */
-.hx-template .hx-new__text:empty { display: none; }
+.hx-template .hx-new__text:empty, .hx-template .hx-campaign__more:empty { display: none; }
