@@ -87,32 +87,32 @@
 .hx-msg--typing span[aria-hidden] { letter-spacing: 3px; animation: hx-blink 1s infinite; }
 @keyframes hx-blink { 50% { opacity: .3; } }
 
-/* Stories: testimonial quotes. Each has a thin grey rule down its left, a big quote with a hanging opening mark, and
+/* Stories: testimonial quotes on pastel cards. Each has a big quote with a hanging opening mark, and
    the person underneath (profile photo in a solid blue ring, name, what they did and the tool that helped).
-   Phones: stacked, smaller, no carousel. Tablet: 2 by 2. Desktop: 4 across. */
-.hx-stories { padding: 40px 0; background: #fff; border-bottom: 1px solid var(--hx-border); }
-.hx-stories__list { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 40.0625em) { .hx-stories__list { grid-template-columns: repeat(2, 1fr); gap: 40px 30px; } }
-@media (min-width: 60em) { .hx-stories__list { grid-template-columns: repeat(4, 1fr); gap: 30px; } }
+   Phones: stacked, smaller, no carousel. Tablet: 2 by 2. Desktop: 4 across. Colours set per card with --bg. */
+.hx-stories { padding: 40px 0; background: var(--hx-grey); }
+.hx-stories__list { display: grid; gap: 15px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40.0625em) { .hx-stories__list { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+@media (min-width: 60em) { .hx-stories__list { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
 .hx-story { display: flex; }
-.hx-story__fig { display: flex; flex-direction: column; gap: 20px; margin: 0; padding: 0 0 0 15px; border-left: 1px solid var(--hx-border); }
+.hx-story__fig { display: flex; flex-direction: column; gap: 20px; width: 100%; margin: 0; padding: 20px; background: var(--bg); }
 .hx-story__quote { margin: 0; padding-left: .45em; }
 .hx-story__quote p { margin: 0; text-indent: -.45em; font-size: 1.25rem; font-weight: 400; line-height: 1.25; letter-spacing: -.005em; color: #0b0c0c; }
 .hx-story__by { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-left: .55rem; }
-.hx-story__avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 3px; border: 2px solid var(--hx-blue); border-radius: 50%; }
+.hx-story__avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 3px; border: 2px solid var(--hx-blue); border-radius: 50%; background: #fff; }
 .hx-story__avatar { box-sizing: border-box; overflow: hidden; }
 .hx-story__avatar img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--hx-pale); object-fit: cover; object-position: 50% 30%; }
 .hx-story__who { display: flex; flex-direction: column; font-size: 1rem; line-height: 1.35; }
 .hx-story__name { color: #0b0c0c; }
-.hx-story__role { color: #505a5f; }
+.hx-story__role { color: #383f43; }
 @media (min-width: 40.0625em) {
-  .hx-story__fig { gap: 30px; padding-left: 20px; }
+  .hx-story__fig { gap: 30px; padding: 25px; }
   .hx-story__quote p { font-size: 1.5rem; line-height: 1.2; }
   .hx-story__avatar { width: 64px; height: 64px; }
 }
 /* 4 across: a little smaller, so the person's details don't wrap as much */
 @media (min-width: 60em) {
-  .hx-story__fig { padding-left: 15px; }
+  .hx-story__fig { padding: 20px; }
   .hx-story__quote p { font-size: 1.375rem; }
   .hx-story__avatar { width: 58px; height: 58px; }
   .hx-story__by { padding-left: .45rem; gap: 10px; }
@@ -222,6 +222,7 @@
 /* ================= Template view (see content-switch.js) =================
    Wireframe-style: illustrations become grey boxes with an image icon, story cards and campaigns go grey */
 .hx-template .hx-card__img, .hx-template .hx-campaign { background: #f3f2f1; }
+.hx-template .hx-story__fig { background: #fff; }
 .hx-template .hx-card__img--ai { background: #f3f2f1; }
 .hx-template .hx-card__img img, .hx-template .hx-story__avatar img, .hx-template .hx-campaign__img { visibility: hidden; }
 .hx-template .hx-story__avatar { border-color: #b1b4b6; border-style: dashed; background: radial-gradient(circle, #f3f2f1 0 65%, transparent 66%); }
