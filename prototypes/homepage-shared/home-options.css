@@ -88,7 +88,7 @@
 @keyframes hx-blink { 50% { opacity: .3; } }
 
 /* Stories: testimonial quotes. Each has a thin grey rule down its left, a big quote with a hanging opening mark, and
-   the person underneath (picture in a dashed blue ring, name, what they did and the tool that helped).
+   the person underneath (profile photo in a solid blue ring, name, what they did and the tool that helped).
    Phones: stacked, smaller, no carousel. Tablet: 2 by 2. Desktop: 4 across. */
 .hx-stories { padding: 40px 0; background: #fff; border-bottom: 1px solid var(--hx-border); }
 .hx-stories__list { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; }
@@ -99,9 +99,9 @@
 .hx-story__quote { margin: 0; padding-left: .45em; }
 .hx-story__quote p { margin: 0; text-indent: -.45em; font-size: 1.25rem; font-weight: 400; line-height: 1.25; letter-spacing: -.005em; color: #0b0c0c; }
 .hx-story__by { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-left: .55rem; }
-.hx-story__avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 3px; border: 2px dashed #5694ca; border-radius: 50%; }
+.hx-story__avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 3px; border: 2px solid var(--hx-blue); border-radius: 50%; }
 .hx-story__avatar { box-sizing: border-box; overflow: hidden; }
-.hx-story__avatar img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--hx-pale); object-fit: cover; object-position: 50% 15%; }
+.hx-story__avatar img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--hx-pale); object-fit: cover; object-position: 50% 30%; }
 .hx-story__who { display: flex; flex-direction: column; font-size: 1rem; line-height: 1.35; }
 .hx-story__name { color: #0b0c0c; }
 .hx-story__role { color: #505a5f; }
@@ -224,7 +224,7 @@
 .hx-template .hx-card__img, .hx-template .hx-campaign { background: #f3f2f1; }
 .hx-template .hx-card__img--ai { background: #f3f2f1; }
 .hx-template .hx-card__img img, .hx-template .hx-story__avatar img, .hx-template .hx-campaign__img { visibility: hidden; }
-.hx-template .hx-story__avatar { border-color: #b1b4b6; background: radial-gradient(circle, #f3f2f1 0 65%, transparent 66%); }
+.hx-template .hx-story__avatar { border-color: #b1b4b6; border-style: dashed; background: radial-gradient(circle, #f3f2f1 0 65%, transparent 66%); }
 .hx-template .hx-card__img, .hx-template .hx-campaign { position: relative; }
 .hx-template .hx-card__img::after, .hx-template .hx-campaign::after { content: ""; position: absolute; width: 64px; height: 52px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Crect x='2' y='2' width='60' height='48' rx='3' fill='none' stroke='%23b1b4b6' stroke-width='4'/%3E%3Ccircle cx='18' cy='16' r='5' fill='%23b1b4b6'/%3E%3Cpath d='M6 46l18-20 12 12 8-8 16 16z' fill='%23b1b4b6'/%3E%3C/svg%3E") no-repeat center / contain; }
