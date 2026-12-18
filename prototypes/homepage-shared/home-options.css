@@ -142,6 +142,23 @@
 .hx-card__text { margin: 0; font-size: 1rem; line-height: 1.4; color: #505a5f; }
 .hx-card:hover .hx-card__title a { text-decoration-thickness: 3px; }
 
+/* AI prompt cards: one coloured card, like a shared lyrics card. Small icon with the label and description at the
+   top, the prompt itself big and bold in the middle, and "AI work assistant" at the bottom. */
+.hx-card--ai { display: flex; }
+.hx-ai { display: flex; flex-direction: column; gap: 20px; width: 100%; min-height: 260px; padding: 20px; border-radius: 12px; background: #bfd6ec; color: #0b0c0c; }
+.hx-ai__top { display: flex; align-items: center; gap: 12px; }
+.hx-ai__thumb { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 6px; background: #fff; }
+.hx-ai__thumb img { width: 32px; }
+.hx-ai__meta { display: flex; flex-direction: column; font-size: 1rem; line-height: 1.3; }
+.hx-ai__label { font-weight: 700; }
+.hx-ai__sub { color: #383f43; }
+.hx-ai__prompt { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.hx-ai__prompt a:link, .hx-ai__prompt a:visited { color: #0b0c0c; text-decoration: none; }
+.hx-ai__prompt a::after { content: ""; position: absolute; inset: 0; }
+.hx-card--ai:hover .hx-ai__prompt a { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+.hx-ai__prompt a:focus { outline: 3px solid transparent; background: #ffdd00; box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c; color: #0b0c0c; }
+.hx-ai__brand { display: flex; align-items: center; gap: 8px; margin: auto 0 0; font-size: 1rem; font-weight: 700; }
+
 /* ================= 2. Tool and guidance finder ================= */
 
 /* Statement builder hero: big sentence with dropdowns, on the November sprint blue */
@@ -224,6 +241,7 @@
 .hx-template .hx-card__img, .hx-template .hx-campaign { background: #f3f2f1; }
 .hx-template .hx-story__fig { background: #fff; }
 .hx-template .hx-card__img--ai { background: #f3f2f1; }
+.hx-template .hx-ai { background: #f3f2f1; }
 .hx-template .hx-card__img img, .hx-template .hx-story__avatar img, .hx-template .hx-campaign__img { visibility: hidden; }
 .hx-template .hx-story__avatar { border-color: #b1b4b6; border-style: dashed; background: radial-gradient(circle, #f3f2f1 0 65%, transparent 66%); }
 .hx-template .hx-card__img, .hx-template .hx-campaign { position: relative; }
