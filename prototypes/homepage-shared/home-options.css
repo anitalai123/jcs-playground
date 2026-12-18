@@ -88,7 +88,7 @@
 @keyframes hx-blink { 50% { opacity: .3; } }
 
 /* Stories: testimonial quotes on pastel cards. Each has a big quote with a hanging opening mark, and
-   the person underneath (profile photo in a solid blue ring, name, what they did and the tool that helped).
+   the person underneath (generic grey person icon in a solid blue ring, name, what they did and the tool that helped).
    Phones: stacked, smaller, no carousel. Tablet: 2 by 2. Desktop: 4 across. Colours set per card with --bg. */
 .hx-stories { padding: 40px 0; background: var(--hx-grey); }
 .hx-stories__list { display: grid; gap: 15px; margin: 0; padding: 0; list-style: none; }
@@ -101,7 +101,7 @@
 .hx-story__by { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-left: .55rem; }
 .hx-story__avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 3px; border: 2px solid var(--hx-blue); border-radius: 50%; background: #fff; }
 .hx-story__avatar { box-sizing: border-box; overflow: hidden; }
-.hx-story__avatar img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--hx-pale); object-fit: cover; object-position: 50% 30%; }
+.hx-story__avatar img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--hx-pale); object-fit: cover; }
 .hx-story__who { display: flex; flex-direction: column; font-size: 1rem; line-height: 1.35; }
 .hx-story__name { color: #0b0c0c; }
 .hx-story__role { color: #383f43; }

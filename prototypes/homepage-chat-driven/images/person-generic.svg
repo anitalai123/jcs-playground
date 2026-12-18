@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Generic person: grey head and shoulders on a pale grey circle -->
+  <rect width="64" height="64" fill="#dee0e2"/>
+  <circle cx="32" cy="25" r="12" fill="#8c9196"/>
+  <path d="M8 64c0-14 10.7-23 24-23s24 9 24 23z" fill="#8c9196"/>
+</svg>
