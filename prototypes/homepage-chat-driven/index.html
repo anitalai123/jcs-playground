@@ -251,6 +251,36 @@
       }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 900)
     }
     form.addEventListener('submit', e => { e.preventDefault(); ask(input.value) })
+
+    // Example questions take turns in the box: each types out, waits, then rubs out for the next.
+    // Pauses while the box has focus. With reduced motion, the whole line swaps every few seconds instead.
+    const examples = [
+      'I have an interview coming up, help me prep for it',
+      'I just graduated from uni, help me find a job!',
+      'I want to help my child to look for their first job',
+      'I am retiring from my career. Help me find something else to do!'
+    ]
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let ex = 0, shown = examples[0].length, typingOut = false
+    input.placeholder = examples[0]
+    function tick () {
+      let wait = 45
+      if (document.activeElement !== input) {
+        const text = examples[ex]
+        if (still) { ex = (ex + 1) % examples.length; input.placeholder = examples[ex]; return setTimeout(tick, 4000) }
+        if (typingOut) {
+          shown++
+          if (shown >= text.length) { typingOut = false; wait = 2600 }
+        } else {
+          shown -= 2
+          if (shown <= 0) { shown = 0; ex = (ex + 1) % examples.length; typingOut = true; wait = 300 }
+          else wait = 18
+        }
+        input.placeholder = examples[ex].slice(0, shown)
+      } else wait = 500
+      setTimeout(tick, wait)
+    }
+    setTimeout(tick, still ? 4000 : 2600)
     document.querySelectorAll('.hx-prompt').forEach(b => b.addEventListener('click', () => ask(b.querySelector('.hx-go__text').textContent)))
 
     // View all prompts: show the rest
