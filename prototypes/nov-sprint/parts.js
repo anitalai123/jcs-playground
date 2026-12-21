@@ -50,7 +50,6 @@ const parts = {
               <h2 class="govuk-heading-s govuk-!-margin-bottom-4">Find jobs &amp; opportunities</h2>
               <ul class="govuk-list">
                 <li><a class="govuk-link jcs-mega-menu__link" href="#">Find a job</a></li>
-                <li><a class="govuk-link jcs-mega-menu__link" href="#">Find seasonal jobs</a></li>
                 <li><a class="govuk-link jcs-mega-menu__link" href="#">Find an apprenticeship</a></li>
               </ul>
             </div>
