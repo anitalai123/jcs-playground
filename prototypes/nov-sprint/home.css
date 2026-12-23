@@ -87,8 +87,8 @@
 .jcs-mega-menu__strap-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; }
 /* Tablet: the employer group starts its own row, lined up under Other UK career services (no stray indent) */
 @media (min-width: 40.0625em) and (max-width: 59.375em) { .jcs-mega-menu__strap-group { flex-basis: 100%; } }
-/* Wider screens: everything on one line, with a bigger gap between the two groups */
-@media (min-width: 59.4375em) { .jcs-mega-menu__strap-group { margin-left: 20px; } }
+/* Wider screens: everything on one line, with a hairline between the two groups */
+@media (min-width: 59.4375em) { .jcs-mega-menu__strap-group { padding-left: 20px; border-left: 1px solid #b1b4b6; } }
 @media (max-width: 40.0525em) {
   .jcs-mega-menu__strap-group { flex-basis: 100%; margin-top: 10px; }
   .jcs-mega-menu__strap-group .jcs-mega-menu__strap-title { flex-basis: 100%; }
