@@ -94,6 +94,14 @@ const parts = {
             <li><a class="govuk-link jcs-mega-menu__link" href="#">Employer portal</a></li>
           </ul>
         </div>
+        <!-- Employer link, version 3: in the strip like version 1, with two links -->
+        <div class="jcs-mega-menu__strap-group" data-menu-version="3">
+          <h2 class="jcs-mega-menu__strap-title">For employers</h2>
+          <ul class="jcs-mega-menu__strap-list">
+            <li><a class="govuk-link jcs-mega-menu__link" href="#">Advertise a job</a></li>
+            <li><a class="govuk-link jcs-mega-menu__link" href="#">Employer portal</a></li>
+          </ul>
+        </div>
       </div>
     </div>
     </div>
@@ -135,10 +143,10 @@ for (const el of document.querySelectorAll('[data-nov-sprint]')) {
   el.outerHTML = parts[el.dataset.novSprint]
 }
 
-// Two versions of the employer link in the mega menu, picked with ?menu=1 or ?menu=2 (remembered for the visit).
+// Three versions of the employer link in the mega menu, picked with ?menu=1, 2 or 3 (remembered for the visit).
 // Version 1 puts it in the Other UK career services strip; version 2 makes it a group under Get support.
 // A switcher in the phase banner flips between them.
-const menuVersions = { 1: 'At corner', 2: 'As a group' }
+const menuVersions = { 1: 'At corner', 2: 'As a group', 3: 'At corner, 2 links' }
 let menuVersion = new URLSearchParams(location.search).get('menu')
 try {
   if (menuVersions[menuVersion]) sessionStorage.setItem('jcs-nov-menu', menuVersion)
