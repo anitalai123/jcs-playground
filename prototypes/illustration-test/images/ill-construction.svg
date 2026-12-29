@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 402" width="343" height="201" role="img" aria-labelledby="t">
+<title id="t">A construction worker in a hard hat laying a brick on a wall, with a crane and scaffolding behind.</title>
+<!-- No background rectangle: this sits on the #1D70B8 hero band -->
+<!-- Back: crane -->
+<rect x="540" y="40" width="22" height="362" fill="#5694CA"/>
+<rect x="300" y="40" width="370" height="18" fill="#5694CA"/>
+<rect x="398" y="58" width="5" height="96" fill="#16548A"/>
+<rect x="372" y="152" width="58" height="22" fill="#8EB8DC"/>
+<!-- Middle: building under scaffolding -->
+<rect x="40" y="120" width="250" height="282" fill="#8EB8DC"/>
+<path d="M70 150H120V200H70ZM150 150H200V200H150ZM70 236H120V286H70ZM150 236H200V286H150Z" fill="#D2E2F1"/>
+<path d="M36 110H46V402H36ZM160 110H170V402H160ZM284 110H294V402H284ZM36 212H294V222H36ZM36 300H294V310H36Z" fill="#16548A"/>
+<!-- Middle: brick wall, top row nearly done, on mortar -->
+<path d="M508 266H650V402H380V298H508Z" fill="#CECECE"/>
+<path d="M508 266H568V294H508ZM572 266H632V294H572ZM636 266H650V294H636ZM380 298H408V326H380ZM412 298H472V326H412ZM476 298H536V326H476ZM540 298H600V326H540ZM604 298H650V326H604ZM380 330H440V358H380ZM444 330H504V358H444ZM508 330H568V358H508ZM572 330H632V358H572ZM636 330H650V358H636ZM380 362H408V390H380ZM412 362H472V390H412ZM476 362H536V390H476ZM540 362H600V390H540ZM604 362H650V390H604ZM380 394H440V422H380ZM444 394H504V422H444ZM508 394H568V422H508ZM572 394H632V422H572ZM636 394H650V422H636Z" fill="#CA3535"/>
+<!-- Key action: the brick being placed -->
+<rect x="440" y="234" width="64" height="28" fill="#D76868"/>
+<!-- Worker: faces right, hard hat, hi-vis vest -->
+<g id="worker">
+  <g transform="translate(296 150) scale(1.3)">
+    <path d="M-27 200L-25 52A26 26 0 0 1 27 52L31 200Z" fill="#F47738"/>
+    <rect x="-27" y="96" width="56" height="8" fill="#F4F8FB"/>
+    <circle cx="-25" cy="14" r="9" fill="#0F385C"/>
+    <circle r="24" fill="#B39477"/>
+    <path d="M18 -10A25 25 0 1 0 -21 13C-12 10 -6 4 -4 -6C4 -4 12 -6 18 -10Z" fill="#0F385C"/>
+    <circle cx="-7" cy="4" r="5" fill="#B39477"/>
+    <path d="M-26 -8A26 26 0 0 1 26 -8Z" fill="#FFDD00"/>
+    <rect x="-28" y="-11" width="64" height="7" rx="3.5" fill="#FFDD00"/>
+  </g>
+  <path d="M312 226C316 276 380 282 436 252" fill="none" stroke="#F7996A" stroke-width="29" stroke-linecap="round"/>
+  <circle cx="436" cy="252" r="14.5" fill="#B39477"/>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 402" width="343" height="201" role="img" aria-labelledby="t">
+<title id="t">A parent and a young person sitting side by side, looking at a laptop together.</title>
+<!-- No background rectangle: this sits on the #1D70B8 hero band -->
+<!-- Back: living room window -->
+<path d="M150 402V90A50 50 0 0 1 200 40H486A50 50 0 0 1 536 90V402Z" fill="#5694CA"/>
+<path d="M174 64H334V214H174ZM352 64H512V214H352Z" fill="#8EB8DC"/>
+<!-- Middle: sofa back -->
+<rect x="60" y="236" width="566" height="166" rx="34" fill="#16548A"/>
+<!-- Parent: faces right, leans in, points at the screen -->
+<g id="parent">
+  <g transform="translate(222 160) rotate(6) scale(1.35)">
+    <path d="M-27 190L-25 52A26 26 0 0 1 27 52L31 190Z" fill="#FFDD00"/>
+    <circle cx="-19" cy="-21" r="10" fill="#0F385C"/>
+    <circle r="24" fill="#B39477"/>
+    <path d="M23 -9A25 25 0 0 0 -25 3C-8 7 6 0 13 -13C16 -11 19 -10 23 -9Z" fill="#0F385C"/>
+    <circle cx="-10" cy="7" r="5" fill="#B39477"/>
+  </g>
+  <path d="M236 248C244 290 290 296 322 262" fill="none" stroke="#FFE640" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="322" cy="262" r="15" fill="#B39477"/>
+</g>
+<!-- Young person: faces left, holds the laptop -->
+<g id="young-person">
+  <g transform="translate(476 196) rotate(-5) scale(1.15)">
+    <path d="M-31 190L-27 52A26 26 0 0 1 25 52L27 190Z" fill="#0F7A52"/>
+    <circle r="24" fill="#F4D7D7"/>
+    <g fill="#7A3C1C"><circle cx="23" cy="11" r="9"/><circle cx="27" cy="-2" r="10"/><circle cx="23" cy="-15" r="10"/><circle cx="12" cy="-25" r="10"/><circle cx="-2" cy="-28" r="10"/><circle cx="-15" cy="-22" r="9"/><path d="M26 6L20 -20L-12 -24L-17 -17C-12 -6 -2 1 9 1L14 12Z"/></g>
+    <circle cx="9" cy="6" r="5" fill="#F4D7D7"/>
+  </g>
+</g>
+<!-- Key action: the laptop they share -->
+<rect x="300" y="196" width="128" height="88" rx="6" fill="#0F385C"/>
+<rect x="308" y="204" width="112" height="72" fill="#F4F8FB"/>
+<path d="M318 216H372V224H318ZM318 234H404V240H318ZM318 248H392V254H318Z" fill="#8EB8DC"/>
+<rect x="378" y="260" width="30" height="10" fill="#00FFE0"/>
+<rect x="286" y="284" width="156" height="12" rx="4" fill="#8EB8DC"/>
+<!-- Young person's hand on the laptop, over its base -->
+<path d="M462 264C462 300 448 300 430 292" fill="none" stroke="#4B9B7D" stroke-width="26" stroke-linecap="round"/>
+<circle cx="430" cy="292" r="13" fill="#F4D7D7"/>
+</svg>
