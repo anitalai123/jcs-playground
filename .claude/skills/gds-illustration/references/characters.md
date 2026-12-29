@@ -20,7 +20,20 @@ GDS publishes no measurements. The ratios below were measured from its published
 | Ear | Small circle in the skin colour | 0.12r to 0.2r |
 | Legs | Tapered blocks or thick strokes | |
 | Shoes | Flat sole, rounded toe | |
+| Torso, shoulder to hip | | about 2 head heights (in `parts.svg`, the torso runs from y 26 to y 120 with r = 24) |
+| Legs, hip to sole | | about 2.5 head heights |
 | Whole standing adult | | 5 to 6 head heights |
+
+## When a figure runs off the canvas or behind something
+
+GDS asks for "realistic proportions" and anatomy that "respects the natural human … structure" (https://brand.design-system.service.gov.uk/illustration/characters/). The commonest way to break this is to stretch the torso down to the edge of the canvas, which turns an upper body into a very long tunic.
+
+- The torso always ends at the hip, about 2 head heights below the top of the shoulders, wherever the figure is cropped.
+- Below the hip, do one of these:
+  - draw the legs, and let them run off the canvas if they must (cropped at the knee or shin reads fine), or
+  - hide the body behind something solid at hip height or above: a desk, counter, bed, sofa seat or wall.
+- Seated figures: the hip is at seat height, so put the seat or the furniture in front of them from there down.
+- Never extend the torso to reach the canvas edge.
 
 A stroke is fine as a limb or a handle, because it reads as a solid shape. It is never an outline round a filled shape.
 

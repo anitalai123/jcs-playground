@@ -92,7 +92,7 @@ Fix every FAIL. Then open the preview PNG and look at it critically. The checker
 
 1. Is the message clear at 120px, without a caption?
 2. Does the eye go to the key action first? Does it still, in greyscale?
-3. Are heads, torsos, arms and hands joined and in proportion? Does each hand reach what it is holding?
+3. Are heads, torsos, arms and hands joined and in proportion? Does each hand reach what it is holding? Measure each person in head heights: torso about 2 from shoulder to hip, a standing adult 5 to 6. Does any torso run past the hip to the edge of the canvas? (See "When a figure runs off the canvas" in `references/characters.md`.)
 4. Are all faces blank, apart from glasses?
 5. Does anything cause confusion in the colour-blind views?
 6. What could be removed? Remove it.
