@@ -2,6 +2,8 @@
 
 Copy shapes from `assets/parts.svg` rather than starting from nothing. It has six heads, an arm, a pointing hand, and standing, seated and wheelchair-using figures, each in a labelled group.
 
+GDS: "Our geometric character system is built from three core shapes: circles for heads and hands, rounded rectangles for bodies, and curved paths for limbs." (https://brand.design-system.service.gov.uk/illustration/characters/)
+
 GDS publishes no measurements. The ratios below were measured from its published SVGs. Treat them as starting points.
 
 ## Build order (r = head radius)

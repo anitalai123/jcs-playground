@@ -9,13 +9,13 @@ import { screenshot } from './chrome.mjs';
 
 const BASE = process.env.GDS_BASE || 'https://brand.design-system.service.gov.uk';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'references', 'official');
-const PAGES = ['illustration-principles', 'creating-illustrations', 'layout-of-a-scene', 'characters', 'hands-and-gestures',
+const PAGES = ['overview', 'illustration-principles', 'creating-illustrations', 'layout-of-a-scene', 'characters', 'hands-and-gestures',
   'objects-and-props', 'incorrect-approaches', 'illustration-examples', 'accessibility'];
 const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${r.status} for ${u}`); return r; };
 
 const found = [];
 for (const page of PAGES) {
-  const url = `${BASE}/illustration/${page}/`;
+  const url = page === 'overview' ? `${BASE}/illustration/` : `${BASE}/illustration/${page}/`;
   const html = await (await get(url)).text();
   const main = html.match(/<main[\s\S]*<\/main>/i)?.[0] ?? html;
   let n = 0;

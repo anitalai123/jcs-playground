@@ -4,8 +4,15 @@ Downloaded 2026-12-29 from https://brand.design-system.service.gov.uk/illustrati
 
 Contains public sector information licensed under the Open Government Licence v3.0.
 
-Sheets to look at: sheet-illustration-principles.png, sheet-creating-illustrations.png, sheet-layout-of-a-scene.png, sheet-characters.png, sheet-hands-and-gestures.png, sheet-objects-and-props.png, sheet-incorrect-approaches.png, sheet-illustration-examples.png, sheet-accessibility.png
+Sheets to look at: sheet-overview.png, sheet-illustration-principles.png, sheet-creating-illustrations.png, sheet-layout-of-a-scene.png, sheet-characters.png, sheet-hands-and-gestures.png, sheet-objects-and-props.png, sheet-incorrect-approaches.png, sheet-illustration-examples.png, sheet-accessibility.png
 
+- overview-01.svg: A circle and a green &quot;start&quot; button separated by a plus sign. Below, an illustration of two women holding a potted plant in a window beside a house with a rain cloud and a tree.
+- overview-02.svg: A yellow sun icon on a blue background with the text: &quot;Today is the summer bank holiday.&quot;
+- overview-03.svg: A red piggy bank illustration with the text: &quot;Get help with your pension.&quot;
+- overview-04.svg: Graphic cards featuring a car, an L-plate, and an ID card icon, with text reading: &quot;Here's how I got my driving licence.&quot;
+- overview-05.svg: An illustration of a hand holding a UK passport with text reading: &quot;How to apply for a passport.&quot;
+- overview-06.svg: An approved ID photo layout with a green checkmark, topped with text reading: &quot;Tips for taking a passport photo.&quot;
+- overview-07.svg: An illustration of a garage mechanic shaking hands with a customer under text reading: &quot;MOT check a vehicle on GOV.UK.&quot;
 - illustration-principles-01.svg: Abstract shapes, including circles, stars, and rectangles, with a right-pointing arrow showing their transformation into completed documents and webpages.
 - illustration-principles-02.svg: A wallet with bank cards, alongside editable pound-sign graphics and a delete icon, representing that maybe you won't need the pound sign as well as the bank cards.
 - illustration-principles-03.svg: A vector graphics pen tool editing the curved edge of a garage illustration containing a car.

@@ -11,6 +11,26 @@ Left alone, models drift towards generic "tech company" art with gradients, smil
 
 Paths here are relative to this skill's folder. Official guidance: https://brand.design-system.service.gov.uk/illustration/
 
+## The dot: the signature of the style
+
+GDS builds the whole style from the dot in the GOV.UK logo. In its own words, from the illustration overview (https://brand.design-system.service.gov.uk/illustration/):
+
+> Our illustration style utilises solid, unshaded colour and a minimalist aesthetic, clean lines and geometric shapes inspired by ‘the dot’ in GOV.UK. The ‘dot’, and sections of a circle, are key building blocks of our illustration style, appearing in the faces and hands of our characters, speech bubbles, buttons, plants, trees, and the sun in the sky.
+
+> In our illustrations we look to find balance between the roundness of the circle derived from the dot, in contrast to the squareness of the buttons of the GOV.UK Design System.
+
+The other guidance pages repeat it:
+- Illustration principles: "Use flat colour, focussing on circles derived from the dot and other geometric shapes, to create simple forms, or combine them to produce complex imagery." (/illustration/illustration-principles/)
+- Creating illustrations: "Build objects from geometric shapes and where possible include the dot." (/illustration/creating-illustrations/)
+- Characters: "circles for heads and hands, rounded rectangles for bodies, and curved paths for limbs." (/illustration/characters/)
+
+So, in every illustration:
+- Reach for a circle, or a section of one, first: half circles, quarter circles, arcs and arches. Use other shapes when a circle would not be recognisable.
+- Heads and hands are always circles.
+- Speech bubbles, buttons, plants, trees and the sun are built from the dot. See "Build from the dot" in `references/scenes-and-objects.md`.
+- Balance the round against the square. The dot sits against the square corners of GOV.UK buttons and blocks. A scene of only rectangles has lost the signature. A scene of only circles has lost the contrast.
+- Before handing over, point to where the dot appears beyond heads and hands. If you cannot, look again.
+
 ## Workflow
 
 ### 1. Decide whether the page needs one
@@ -23,7 +43,7 @@ If the designer explicitly asked for one, make it, and give it a real job.
 
 View images, not just text. This matters more than any written rule.
 
-- If `references/official/` exists, open `sheet-characters.png`, `sheet-incorrect-approaches.png`, and the sheet closest to what you are making.
+- If `references/official/` exists, open `sheet-overview.png` (the dot plus a GOV.UK button, and how they combine), `sheet-characters.png`, `sheet-incorrect-approaches.png`, and the sheet closest to what you are making.
 - If it does not, offer to run `node scripts/fetch-references.mjs` once. It downloads the official examples. Carry on without it if it fails.
 - Read `assets/parts.svg` and the closest file in `assets/examples/`. These were made for this skill. They are not GDS artwork.
 
@@ -64,6 +84,7 @@ Fix every FAIL. Then open the preview PNG and look at it critically. The checker
 5. Does anything cause confusion in the colour-blind views?
 6. What could be removed? Remove it.
 7. Beside the official sheets, would it look out of place?
+8. Where is the dot, beyond heads and hands? Is the round balanced against the square?
 
 Expect two or three rounds. The first draft is rarely right. If no browser is available for the preview, say the image has not been checked visually.
 
@@ -89,7 +110,7 @@ Show the preview. Say what it communicates, the alt text you used, and anything 
 | 3D or isometric scenes | Flat 2D layers |
 | Pale on pale | A clear dark-to-light step between subject and background |
 | Off-palette colours | The nearest value in `references/palette.md` |
-| Floating blobs, dots or sparkles | Empty space |
+| Floating blobs, decorative dots or sparkles that do nothing | Empty space. The dot as a building block (a sun, a leaf, a bubble, a button) is the signature: use it |
 | Jokes, satire, distressing imagery, stereotypes | An ordinary, respectful moment |
 
 ## Reviewing an existing illustration

@@ -75,6 +75,8 @@ function check(raw) {
   if (outlined) fails.push(`${outlined} filled shape(s) also have a stroke. Outlines are not allowed: separate shapes with colour.`);
   if (thinDark) warns.push(`${thinDark} thin dark line(s). Check they are not acting as outlines or fine detail.`);
 
+  const dots = (svg.match(/<(circle|ellipse)[\s>]/gi) || []).length + (svg.match(/\sd="[^"]*[Aa][\d\s.-]/g) || []).length;
+  if (!dots) warns.push('No circles or arcs. The dot is the building block of the style: see "The dot" in SKILL.md.');
   const fams = new Set([...used].filter((h) => !PEOPLE.has(h)).map((h) => familyOf[h]).filter((f) => f !== 'neutral'));
   if (fams.size > 6) fails.push(`${fams.size} colour families (${[...fams].join(', ')}). Aim for 4 to 6 at most.`);
   if (!fams.has('blue')) fails.push('No GOV.UK blue. Blue should be the foundation.');

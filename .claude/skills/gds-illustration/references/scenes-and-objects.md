@@ -19,9 +19,26 @@
 6. Leave generous plain space. Everything needs a job, or it goes.
 7. For energy, tilt figures along a diagonal and let one element break the frame.
 
+## Build from the dot
+
+GDS names these as places the dot and sections of a circle appear (https://brand.design-system.service.gov.uk/illustration/). Construction suggestions below, not GDS measurements.
+
+| Element | Build it from |
+|---|---|
+| Faces and hands | A circle each. See `characters.md` |
+| Speech bubble | A circle, or a rounded block, with a small quarter-circle tail. Dots inside for "talking" |
+| Button | A pill (a rectangle with half-circle ends), or a square GOV.UK-style button beside a round element |
+| Plant | Leaves as circle segments (two arcs meeting at points) on a straight stem, in a pot with a half-circle or square base |
+| Tree | A cluster of overlapping circles on a trunk, or one large circle |
+| Sun | One solid circle. Rays, if any, as small circles or short rounded bars |
+| Clouds, wheels, clocks, coins, buttons on screens, ticks in circles | Circles and half circles |
+| Arches, doorways, windows, frames | Half circles on rectangles: the round meets the square |
+
+Balance: let one large round shape (a sun, an arch, a bubble, a circle behind the subject) sit against the square blocks of the setting. That contrast is the GOV.UK look.
+
 ## Objects
 
-- Think of the real object, then reduce it to rectangles, circles and triangles. Keep only what makes it recognisable.
+- Think of the real object, then reduce it to rectangles, circles and triangles. Keep only what makes it recognisable. Where possible, include the dot.
 - Mix square and rounded corners across the image. All-rounded looks like generic app art.
 - Flat view first. Use a simple angled side only if the object is unclear without it, with a darker blue for the side.
 - Combine two symbols to tell a story, such as a toolbox with an upward arrow.
