@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="60" height="60" role="img" aria-labelledby="t">
+<title id="t">A hand holding up a megaphone.</title>
+<!-- No background rectangle: this sits on the #1D70B8 blue card -->
+<!-- Megaphone -->
+<rect x="14" y="48" width="18" height="24" rx="4" fill="#FFDD00"/>
+<path d="M28 50L84 24V96L28 70Z" fill="#FFFFFF"/>
+<rect x="80" y="20" width="12" height="80" rx="5" fill="#FFDD00"/>
+<rect x="42" y="66" width="10" height="24" fill="#0F385C"/>
+<!-- Hand on the handle: sleeve runs off the canvas -->
+<g id="hand">
+  <path d="M30 128C36 112 42 100 47 92" fill="none" stroke="#F47738" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="47" cy="90" r="10" fill="#99704A"/>
+</g>
+</svg>

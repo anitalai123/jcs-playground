@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="160" height="120" role="img" aria-labelledby="t">
+<title id="t">A hand adding a section to a CV.</title>
+<!-- No background rectangle: this sits on the #D2E2F1 card panel -->
+<!-- CV: photo, name, sections as plain bars -->
+<rect x="64" y="20" width="150" height="206" rx="8" fill="#FFFFFF"/>
+<circle cx="96" cy="56" r="16" fill="#8EB8DC"/>
+<rect x="122" y="44" width="70" height="10" fill="#0F385C"/><rect x="122" y="62" width="48" height="8" fill="#8EB8DC"/>
+<path d="M84 94H194V102H84ZM84 110H174V118H84Z" fill="#5694CA"/>
+<!-- The space the new section goes into -->
+<rect x="80" y="134" width="118" height="38" fill="#D2E2F1"/>
+<path d="M84 188H190V196H84ZM84 204H160V212H84Z" fill="#5694CA"/>
+<!-- Key action: the new section -->
+<g transform="rotate(-8 214 132)">
+  <rect x="156" y="112" width="118" height="38" rx="3" fill="#FFDD00"/>
+  <rect x="166" y="122" width="62" height="8" fill="#806F00"/><rect x="166" y="135" width="84" height="6" fill="#BFA600"/>
+</g>
+<circle cx="180" cy="214" r="10" fill="#00FFE0"/>
+<!-- Hand: sleeve runs off the canvas -->
+<g id="hand">
+  <path d="M336 214C306 196 286 168 272 144" fill="none" stroke="#0F7A52" stroke-width="32" stroke-linecap="round"/>
+  <circle cx="270" cy="140" r="16" fill="#B39477"/>
+</g>
+</svg>

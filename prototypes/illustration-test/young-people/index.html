@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d70b8">
+  <!-- Prototypes shouldn't show up in search results -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Young people (redrawn illustrations) – Illustration test – Work hub – Prototype</title>
+  <!-- GOV.UK Frontend 6.5.1 (https://design-system.service.gov.uk/), served from /assets so the GDS Transport font loads -->
+  <link rel="stylesheet" href="/assets/govuk-frontend.min.css">
+  <link rel="stylesheet" href="/menu-shared/menu.css">
+  <link rel="stylesheet" href="/nov-sprint/home.css">
+</head>
+<body data-no-menu-switcher class="govuk-template__body" id="top">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- Illustration test: a copy of the November sprint young people page (Feed 2 layout) with every illustration
+       redrawn using the gds-illustration skill. Artwork is in /illustration-test/images/yp-*.svg. -->
+  <header class="govuk-template__header">
+    <div data-shared="header"></div>
+    <section aria-label="Service information" class="govuk-service-navigation" data-module="govuk-service-navigation">
+      <div class="govuk-width-container govuk-service-navigation__inlining-container">
+        <div class="govuk-service-navigation__container">
+          <span class="govuk-service-navigation__service-name">
+            <a href="/nov-sprint/" class="govuk-service-navigation__link">Work hub</a>
+          </span>
+          <!-- English | Cymraeg: right of the Work hub row on phones, far right of the menu bar from tablet up (see /nov-sprint/home.css) -->
+          <nav class="govuk-language-navigation" aria-label="Language">
+            <ul class="govuk-language-navigation__list">
+              <li class="govuk-language-navigation__list-item">
+                <span class="govuk-language-navigation__text" aria-current="true" lang="en">English</span>
+              </li>
+              <li class="govuk-language-navigation__list-item">
+                <a class="govuk-language-navigation__link" href="#" rel="alternate" lang="cy" hreflang="cy">Cymraeg</a>
+              </li>
+            </ul>
+          </nav>
+          <!-- 4 hero tools, then "More" opens the full mega menu. On phones, GOV.UK service navigation
+               tucks these behind its own Menu toggle. -->
+          <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+            <button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="navigation" hidden aria-hidden="true">
+              Menu
+            </button>
+            <ul class="govuk-service-navigation__list" id="navigation">
+              <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">AI work assistant</a></li>
+              <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Find a job</a></li>
+              <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Build a CV</a></li>
+              <li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Action plan</a></li>
+              <li class="govuk-service-navigation__item">
+                <button type="button" class="jcs-menu-button jcs-menu-button--regular" id="mega-menu-toggle" aria-expanded="false" aria-controls="mega-menu">
+                  More
+                  <svg class="jcs-menu-button__icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 12 1 4h14z"/></svg>
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <div data-nov-sprint="mega-menu"></div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content jcs-phase-banner--toggle">
+        <a href="/" class="govuk-link govuk-link--no-underline"><strong class="govuk-tag govuk-tag--red govuk-phase-banner__content__tag">Prototype</strong><span class="govuk-visually-hidden"> – go to all prototypes</span></a>
+        <span class="govuk-phase-banner__text">This is a prototype: Illustration test. Illustrations redrawn with the gds-illustration skill. <a class="govuk-link" href="/nov-sprint/young-people/">Compare with the original page</a></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="jcs-home-hero">
+    <div class="govuk-width-container jcs-home-hero__inner">
+      <img class="jcs-home-hero__image" src="/illustration-test/images/yp-hero.svg" alt="" aria-hidden="true" width="343" height="201">
+      <div class="jcs-home-hero__text">
+        <h1 class="govuk-heading-xl jcs-home-hero__heading">Taking your next steps towards work</h1>
+        <p class="govuk-body-l jcs-home-hero__body">You can get support to work out what to do next.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jump links to the 5 steps, the same strip as the Standard page -->
+  <!-- Jump links to the 5 steps as pill buttons with a down arrow (the GOV.UK back to top arrow, flipped) -->
+  <div class="jcs-yp-jump jcs-jump">
+    <div class="govuk-width-container">
+        <nav aria-label="On this page">
+          <ul class="jcs-jump-pills">
+            <li><a class="jcs-jump-pill" href="#step-1"><span class="jcs-jump-pill__inner"><span class="jcs-jump-pill__label">Explore your options</span><svg class="jcs-jump-pill__arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="17" viewBox="0 0 13 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 0L0 6.5 1.4 8l4-4v12.7h2V4l4.3 4L13 6.4z"/></svg></span></a></li>
+            <li><a class="jcs-jump-pill" href="#step-2"><span class="jcs-jump-pill__inner"><span class="jcs-jump-pill__label">Build skills and experience</span><svg class="jcs-jump-pill__arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="17" viewBox="0 0 13 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 0L0 6.5 1.4 8l4-4v12.7h2V4l4.3 4L13 6.4z"/></svg></span></a></li>
+            <li><a class="jcs-jump-pill" href="#step-3"><span class="jcs-jump-pill__inner"><span class="jcs-jump-pill__label">Get ready to apply</span><svg class="jcs-jump-pill__arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="17" viewBox="0 0 13 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 0L0 6.5 1.4 8l4-4v12.7h2V4l4.3 4L13 6.4z"/></svg></span></a></li>
+            <li><a class="jcs-jump-pill" href="#step-4"><span class="jcs-jump-pill__inner"><span class="jcs-jump-pill__label">Find jobs and opportunities</span><svg class="jcs-jump-pill__arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="17" viewBox="0 0 13 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 0L0 6.5 1.4 8l4-4v12.7h2V4l4.3 4L13 6.4z"/></svg></span></a></li>
+            <li><a class="jcs-jump-pill" href="#step-5"><span class="jcs-jump-pill__inner"><span class="jcs-jump-pill__label">Get support in work</span><svg class="jcs-jump-pill__arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="17" viewBox="0 0 13 17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 0L0 6.5 1.4 8l4-4v12.7h2V4l4.3 4L13 6.4z"/></svg></span></a></li>
+          </ul>
+        </nav>
+    </div>
+  </div>
+
+  <div class="jcs-feed jcs-feed--white">
+    <div class="govuk-width-container">
+      <main class="jcs-feed__column jcs-feed__column--grid" id="main-content">
+
+        <!-- Step 1 -->
+        <article class="jcs-feed-card jcs-feed-card--intro" id="step-1" aria-labelledby="step-1-title">
+          <div class="jcs-feed-card__media"><img src="/illustration-test/images/yp-explore.svg" alt="" width="160" height="120"></div>
+          <div class="jcs-feed-card__body">
+            <h2 class="govuk-heading-l jcs-feed-card__title" id="step-1-title">Explore your options</h2>
+            <p class="govuk-body jcs-feed-card__text">Knowing where to start can be overwhelming but you don’t need to have it all worked out. Finding out what skills you have right now and what jobs you might enjoy is a good place to start.</p>
+            <p class="jcs-feed-card__ai"><img src="/menu-shared/images/chat-icon.svg" width="49" height="40" alt="" aria-hidden="true"><a class="govuk-link jcs-feed-card__ai-link" href="#">Chat with AI about jobs you could do</a></p>
+          </div>
+        </article>
+        <article class="jcs-feed-card">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Finishing school, college or university</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/career-choices-at-16"><span><span class="jcs-feed-links__text">Options once you’re 16</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/career-choices-at-18"><span><span class="jcs-feed-links__text">Options once you’re 18</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Seeing what’s out there</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/explore-careers"><span><span class="jcs-feed-links__text">Job sectors and careers</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://www.gov.uk/become-apprentice"><span><span class="jcs-feed-links__text">How apprenticeships work</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Knowing your skills</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/discover-your-skills-and-careers"><span><span class="jcs-feed-links__text">Take a skills assessment</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--green jcs-wb">
+          <div class="jcs-feed-card__body jcs-wb__body">
+            <img class="jcs-wb__illo" src="/illustration-test/images/yp-heart-hand.svg" alt="" width="60" height="60">
+            <div class="jcs-wb__text">
+              <h3 class="govuk-heading-m jcs-feed-card__question">Not sure what to do next?</h3>
+              <p class="govuk-body jcs-feed-card__text"><a class="govuk-link govuk-link--text-colour" href="https://jobhelp.campaign.gov.uk/youth-hubs/">Visit a Youth Hub</a> to get free, practical help with work, training, mental health, and life advice.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="jcs-feed-card jcs-feed-card--intro" id="step-2" aria-labelledby="step-2-title">
+          <div class="jcs-feed-card__media"><img src="/illustration-test/images/yp-skills.svg" alt="" width="160" height="120"></div>
+          <div class="jcs-feed-card__body">
+            <h2 class="govuk-heading-l jcs-feed-card__title" id="step-2-title">Build skills and experience</h2>
+            <p class="govuk-body jcs-feed-card__text">You have more to offer than you might think. Experience can be a work placement, volunteering, further study or things you already do day to day.</p>
+            <p class="jcs-feed-card__ai"><img src="/menu-shared/images/chat-icon.svg" width="49" height="40" alt="" aria-hidden="true"><a class="govuk-link jcs-feed-card__ai-link" href="#">Chat with AI about your skills</a></p>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--half">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Getting experience</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/types-of-work-experience"><span><span class="jcs-feed-links__text">How to get work experience</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/advice-on-volunteering"><span><span class="jcs-feed-links__text">How to start volunteering</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--half">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Courses and training</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/find-a-course"><span><span class="jcs-feed-links__text">Find a course</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://www.skillsforcareers.education.gov.uk/pages/common/money-and-learning-costs-support"><span><span class="jcs-feed-links__text">Help with learning costs</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+
+        <!-- Universal Credit: full width light blue card under Build skills and experience, 3 links side by side on desktop -->
+        <article class="jcs-feed-card jcs-feed-card--uc" aria-labelledby="uc-title">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question" id="uc-title">Get paid work experience if you’re on Universal Credit</h3>
+            <ul class="jcs-feed-links jcs-feed-links--cols"><li><a class="govuk-link jcs-feed-links__link" href="https://jobhelp.campaign.gov.uk/support-for-all-young-people/"><span><span class="jcs-uc-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" fill="currentColor" focusable="false"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v8A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5m1.886 6.914L15 7.151V12.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V7.15l6.614 1.764a1.5 1.5 0 0 0 .772 0M1.5 4h13a.5.5 0 0 1 .5.5v1.616L8.129 7.948a.5.5 0 0 1-.258 0L1 6.116V4.5a.5.5 0 0 1 .5-.5"/></svg></span><span class="jcs-feed-links__text">Jobs guarantee</span><span class="jcs-feed-links__hint">A paid job for 6 months if you’re 16 to 24 and have been on benefits for more than a year.</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://jobhelp.campaign.gov.uk/skills-sector-based-work-academies-swaps/"><span><span class="jcs-uc-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" fill="currentColor" focusable="false"><path d="M.102 2.223A3.004 3.004 0 0 0 3.78 5.897l6.341 6.252A3.003 3.003 0 0 0 13 16a3 3 0 1 0-.851-5.878L5.897 3.781A3.004 3.004 0 0 0 2.223.1l2.141 2.142L4 4l-1.757.364zm13.37 9.019.528.026.287.445.445.287.026.529L15 13l-.242.471-.026.529-.445.287-.287.445-.529.026L13 15l-.471-.242-.529-.026-.287-.445-.445-.287-.026-.529L11 13l.242-.471.026-.529.445-.287.287-.445.529-.026L13 11z"/></svg></span><span class="jcs-feed-links__text">Sector-based work academy programme (SWAP)</span><span class="jcs-feed-links__hint">6 weeks of pre-employment training, work experience and a guaranteed job interview.</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://jobhelp.campaign.gov.uk/work-coach-role/"><span><span class="jcs-uc-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" fill="currentColor" focusable="false"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1z"/></svg></span><span class="jcs-feed-links__text">Work coach</span><span class="jcs-feed-links__hint">Get support from a work coach to find opportunities and help you into work.</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <!-- Make your voice heard (after the Universal Credit card): green strip layout in GOV.UK blue -->
+        <section class="jcs-feed-card jcs-useful jcs-useful--after-uc jcs-voice" aria-labelledby="useful-title-uc">
+          <div class="jcs-feed-card__body jcs-voice__body">
+            <img class="jcs-voice__illo" src="/illustration-test/images/yp-megaphone.svg" alt="" width="60" height="60">
+            <div class="jcs-voice__text">
+              <h2 class="govuk-heading-m jcs-feed-card__question" id="useful-title-uc">Make your voice heard</h2>
+              <p class="govuk-body jcs-feed-card__text"><a class="govuk-link govuk-link--inverse" href="#">Tell us what you think</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <article class="jcs-feed-card jcs-feed-card--intro" id="step-3" aria-labelledby="step-3-title">
+          <div class="jcs-feed-card__media"><img src="/illustration-test/images/yp-apply.svg" alt="" width="160" height="120"></div>
+          <div class="jcs-feed-card__body">
+            <h2 class="govuk-heading-l jcs-feed-card__title" id="step-3-title">Get ready to apply</h2>
+            <p class="govuk-body jcs-feed-card__text">Before you start applying, you’ll need a CV that shows what you can do and why you’d be a good fit for a job. Applications can take a while, so give yourself plenty of time.</p>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--half">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Preparing your CV</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/cv-sections"><span><span class="jcs-feed-links__text">How to write a CV</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://www.jobs.service.gov.uk/cv"><span><span class="jcs-feed-links__text">Build a CV</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--half">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Application help</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/application-forms"><span><span class="jcs-feed-links__text">Application form advice</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/covering-letter"><span><span class="jcs-feed-links__text">How to write a cover letter</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--green jcs-wb">
+          <div class="jcs-feed-card__body jcs-wb__body">
+            <img class="jcs-wb__illo" src="/illustration-test/images/yp-heart-hand.svg" alt="" width="60" height="60">
+            <div class="jcs-wb__text">
+              <h3 class="govuk-heading-m jcs-feed-card__question">Staying motivated along the way</h3>
+            <p class="govuk-body jcs-feed-card__text"><a class="govuk-link govuk-link--text-colour" href="https://jobhelp.campaign.gov.uk/confidence-motivation-and-mental-health/">Read about confidence, motivation and mental health</a></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="jcs-feed-card jcs-feed-card--intro" id="step-4" aria-labelledby="step-4-title">
+          <div class="jcs-feed-card__media"><img src="/illustration-test/images/yp-find.svg" alt="" width="160" height="120"></div>
+          <div class="jcs-feed-card__body">
+            <h2 class="govuk-heading-l jcs-feed-card__title" id="step-4-title">Find jobs and opportunities</h2>
+            <p class="govuk-body jcs-feed-card__text">There’s lots of jobs out there and lots of ways to find them. It can be tough when you don’t hear back and it happens to a lot of people.</p>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--half">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">How to start looking</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/advertised-job-vacancies"><span><span class="jcs-feed-links__text">Where to find job vacancies</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/how-to-find-a-virtual-internships/"><span><span class="jcs-feed-links__text">How to find an internship</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--half">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Finding work</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://www.gov.uk/apply-apprenticeship"><span><span class="jcs-feed-links__text">Find an apprenticeship</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://www.jobs.service.gov.uk/jobs"><span><span class="jcs-feed-links__text">Find a job</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--green jcs-wb">
+          <div class="jcs-feed-card__body jcs-wb__body">
+            <img class="jcs-wb__illo" src="/illustration-test/images/yp-heart-hand.svg" alt="" width="60" height="60">
+            <div class="jcs-wb__text">
+              <h3 class="govuk-heading-m jcs-feed-card__question">Looking for work can feel hard. You’re not alone.</h3>
+            <p class="govuk-body jcs-feed-card__text"><a class="govuk-link govuk-link--text-colour" href="https://www.youngminds.org.uk/young-person/">Get mental health support from Young Minds</a>, a charity for young people with a free text service.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 5 -->
+        <article class="jcs-feed-card jcs-feed-card--intro" id="step-5" aria-labelledby="step-5-title">
+          <div class="jcs-feed-card__media"><img src="/illustration-test/images/yp-in-work.svg" alt="" width="160" height="120"></div>
+          <div class="jcs-feed-card__body">
+            <h2 class="govuk-heading-l jcs-feed-card__title" id="step-5-title">Get support in work</h2>
+            <p class="govuk-body jcs-feed-card__text">Starting a job is a big step, so you might want some support. If you’re disabled, find out about your rights and check if you can get extra support, such as workplace adjustments.</p>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--half">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Your rights at work</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://www.gov.uk/rights-disabled-person/employment"><span><span class="jcs-feed-links__text">Read about disability rights</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://www.gov.uk/access-to-work"><span><span class="jcs-feed-links__text">Get help with Access to Work costs</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+        <article class="jcs-feed-card jcs-feed-card--half">
+          <div class="jcs-feed-card__body">
+            <h3 class="govuk-heading-m jcs-feed-card__question">Career tips</h3>
+            <ul class="jcs-feed-links"><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/getting-the-most-out-of-mentoring/"><span><span class="jcs-feed-links__text">How to get a mentor</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li><li><a class="govuk-link jcs-feed-links__link" href="https://nationalcareers.service.gov.uk/careers-advice/networking"><span><span class="jcs-feed-links__text">Networking tips to help your career</span></span><svg class="jcs-feed-links__chevron" xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4l5.1 5.1L0 11.6 1.4 13 7.9 6.5z"/></svg></a></li></ul>
+          </div>
+        </article>
+
+        <!-- Make your voice heard (end of page): green strip layout in GOV.UK blue -->
+        <section class="jcs-feed-card jcs-useful jcs-useful--end jcs-voice" aria-labelledby="useful-title">
+          <div class="jcs-feed-card__body jcs-voice__body">
+            <img class="jcs-voice__illo" src="/illustration-test/images/yp-megaphone.svg" alt="" width="60" height="60">
+            <div class="jcs-voice__text">
+              <h2 class="govuk-heading-m jcs-feed-card__question" id="useful-title">Make your voice heard</h2>
+              <p class="govuk-body jcs-feed-card__text"><a class="govuk-link govuk-link--inverse" href="#">Tell us what you think</a></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div data-nov-sprint="footer"></div>
+
+  <script type="module">
+    // Shared header (via /menu-shared/menu.js), plus this sprint's mega menu and footer (see parts.js)
+    import '/nov-sprint/parts.js'
+    import { initAll } from '/assets/govuk-frontend.min.js'
+    initAll()
+  </script>
+</body>
+</html>

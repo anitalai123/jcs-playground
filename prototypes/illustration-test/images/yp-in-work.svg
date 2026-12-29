@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="160" height="120" role="img" aria-labelledby="t">
+<title id="t">A colleague showing a new member of staff, who uses a wheelchair, something on their laptop.</title>
+<!-- No background rectangle: this sits on the #D2E2F1 card panel -->
+<!-- Desk and laptop -->
+<rect x="112" y="170" width="140" height="12" fill="#0F385C"/><rect x="236" y="182" width="10" height="58" fill="#0F385C"/>
+<rect x="132" y="110" width="84" height="58" rx="4" fill="#0F385C"/>
+<rect x="138" y="116" width="72" height="46" fill="#F4F8FB"/>
+<path d="M146 124H186V130H146ZM146 136H200V140H146Z" fill="#8EB8DC"/>
+<rect x="146" y="148" width="22" height="8" fill="#00FFE0"/>
+<rect x="124" y="166" width="100" height="6" rx="2" fill="#5694CA"/>
+<!-- New member of staff: seated in a wheelchair, faces right, typing -->
+<g id="wheelchair-user" transform="translate(70 104) scale(0.85)">
+  <rect x="-40" y="40" width="14" height="96" rx="4" fill="#0F385C"/>
+  <path d="M-10 104H50V160" fill="none" stroke="#0F385C" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M-26 116L-24 52A25 25 0 0 1 26 52L22 116Z" fill="#FFDD00"/>
+  <circle cx="-4" cy="140" r="48" fill="#5694CA"/><circle cx="-4" cy="140" r="9" fill="#0F385C"/>
+  <circle r="24" fill="#B39477"/>
+  <g fill="#484949"><circle cx="-23" cy="11" r="9"/><circle cx="-27" cy="-2" r="10"/><circle cx="-23" cy="-15" r="10"/><circle cx="-12" cy="-25" r="10"/><circle cx="2" cy="-28" r="10"/><circle cx="15" cy="-22" r="9"/><path d="M-26 6L-20 -20L12 -24L17 -17C12 -6 2 1 -9 1L-14 12Z"/></g>
+  <circle cx="-9" cy="6" r="5" fill="#B39477"/>
+  <path d="M8 60C10 86 40 82 74 70" fill="none" stroke="#FFE640" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="74" cy="70" r="11" fill="#B39477"/>
+</g>
+<!-- Colleague: stands at the end of the desk, faces left, points at the screen -->
+<g id="colleague" transform="translate(270 70) scale(0.9)">
+  <path d="M-31 200L-27 52A26 26 0 0 1 25 52L27 200Z" fill="#0F7A52"/>
+  <circle r="24" fill="#FABB9C"/>
+  <path d="M-21 -14A25 25 0 1 1 21 13C9 11 3 2 1 -9C-6 -6 -14 -8 -21 -14Z" fill="#F47738"/>
+  <circle cx="7" cy="4" r="5" fill="#FABB9C"/>
+  <path d="M-10 60C-16 90 -40 100 -62 86" fill="none" stroke="#4B9B7D" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="-62" cy="86" r="11" fill="#FABB9C"/>
+</g>
+</svg>

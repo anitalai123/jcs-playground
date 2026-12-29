@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="160" height="120" role="img" aria-labelledby="t">
+<title id="t">A hand picking one job advert from several.</title>
+<!-- No background rectangle: this sits on the #D2E2F1 card panel -->
+<!-- Job adverts, set out on the table -->
+<g transform="rotate(-10 108 160)">
+  <rect x="60" y="96" width="96" height="128" rx="8" fill="#FFFFFF"/><rect x="60" y="96" width="96" height="26" rx="8" fill="#5694CA"/><rect x="60" y="112" width="96" height="10" fill="#5694CA"/>
+  <path d="M74 136H138V144H74ZM74 152H124V158H74Z" fill="#8EB8DC"/>
+</g>
+<g transform="rotate(9 216 160)">
+  <rect x="168" y="96" width="96" height="128" rx="8" fill="#FFFFFF"/><rect x="168" y="96" width="96" height="26" rx="8" fill="#5694CA"/><rect x="168" y="112" width="96" height="10" fill="#5694CA"/>
+  <path d="M182 136H246V144H182ZM182 152H232V158H182Z" fill="#8EB8DC"/>
+</g>
+<!-- Key action: the advert being picked up -->
+<g transform="rotate(-4 166 90)">
+  <rect x="118" y="24" width="96" height="128" rx="8" fill="#FFFFFF"/><rect x="118" y="24" width="96" height="26" rx="8" fill="#FFDD00"/><rect x="118" y="40" width="96" height="10" fill="#FFDD00"/>
+  <path d="M132 64H196V72H132ZM132 80H182V86H132ZM132 96H190V102H132Z" fill="#0F385C"/>
+  <rect x="132" y="120" width="34" height="14" rx="7" fill="#00FFE0"/>
+</g>
+<!-- Hand: sleeve runs off the canvas -->
+<g id="hand">
+  <path d="M276 262C254 216 232 168 214 140" fill="none" stroke="#F47738" stroke-width="32" stroke-linecap="round"/>
+  <circle cx="212" cy="136" r="16" fill="#99704A"/>
+</g>
+</svg>

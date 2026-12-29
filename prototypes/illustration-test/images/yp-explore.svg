@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="160" height="120" role="img" aria-labelledby="t">
+<title id="t">A young person reaching for one arrow on a signpost that points three ways.</title>
+<!-- No background rectangle: this sits on the #D2E2F1 card panel -->
+<!-- Ground -->
+<rect x="40" y="228" width="260" height="12" fill="#8EB8DC"/>
+<!-- Signpost: three ways to go -->
+<rect x="196" y="36" width="10" height="196" fill="#0F385C"/>
+<path d="M206 46H278L294 62L278 78H206Z" fill="#1D70B8"/><rect x="220" y="58" width="44" height="8" fill="#8EB8DC"/>
+<path d="M196 92H134L118 108L134 124H196Z" fill="#0F7A52"/><rect x="138" y="104" width="44" height="8" fill="#87BCA8"/>
+<!-- Key action: the chosen way -->
+<path d="M206 138H264L280 154L264 170H206Z" fill="#FFDD00"/><rect x="218" y="150" width="34" height="8" fill="#BFA600"/>
+<!-- Young person: faces right, reaches for the yellow arrow -->
+<g id="young-person" transform="translate(84 106) scale(0.9)">
+  <path d="M-27 160L-25 52A26 26 0 0 1 27 52L31 160Z" fill="#F47738"/>
+  <circle r="24" fill="#99704A"/>
+  <path d="M21 -14A25 25 0 1 0 -21 13C-9 11 -3 2 -1 -9C6 -6 14 -8 21 -14Z" fill="#0F385C"/>
+  <circle cx="-7" cy="4" r="5" fill="#99704A"/>
+  <path d="M12 58C16 96 74 84 118 56" fill="none" stroke="#F7996A" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="118" cy="56" r="11" fill="#99704A"/>
+</g>
+</svg>
