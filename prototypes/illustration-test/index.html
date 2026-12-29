@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/assets/govuk-frontend.min.css">
   <link rel="stylesheet" href="/menu-shared/menu.css">
   <link rel="stylesheet" href="/nov-sprint/home.css">
+  <style>.jcs-ill-compare { display: flex; justify-content: center; margin-bottom: 10px; padding: 20px; } .jcs-ill-compare img { max-width: 100%; height: auto; }</style>
 </head>
 <body data-no-menu-switcher class="govuk-template__body" id="top">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
@@ -78,6 +79,34 @@
       <h1 class="govuk-heading-l govuk-!-margin-top-6">Illustration test</h1>
       <p class="govuk-body">Draft hero illustrations made with the gds-illustration skill, to test it before sharing it with the team. They follow the GOV.UK illustration style but are not official or approved GDS illustrations.</p>
       <p class="govuk-body">Each one is a separate SVG file the team can download and edit. There is also a <a class="govuk-link" href="young-people/">copy of the young people page with every illustration redrawn</a>.</p>
+    </div>
+
+    <!-- Before and after: the skill was updated to use the GOV.UK dot as the building block of the style -->
+    <div class="govuk-width-container">
+      <h2 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-2">Testing the dot update</h2>
+      <p class="govuk-body">The skill now follows the GDS guidance that the dot, and sections of a circle, are the key building blocks of the style (<a class="govuk-link" href="https://brand.design-system.service.gov.uk/illustration/">GOV.UK illustration guidance</a>). These two young people page illustrations were redrawn after that change.</p>
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Hero: before</h3>
+          <div class="jcs-ill-compare" style="background:#1d70b8"><img src="images/yp-hero.svg" alt="" width="343" height="201"></div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Hero: after, with the dot</h3>
+          <div class="jcs-ill-compare" style="background:#1d70b8"><img src="images/yp-hero-dot.svg" alt="" width="343" height="201"></div>
+          <p class="govuk-body-s">A large framing circle, a tree built from dots, and arched windows beside the arched door.</p>
+        </div>
+      </div>
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Wellbeing: before</h3>
+          <div class="jcs-ill-compare" style="background:#cfe4dc"><img src="images/yp-heart-hand.svg" alt="" width="120" height="120"></div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Wellbeing: after, with the dot</h3>
+          <div class="jcs-ill-compare" style="background:#cfe4dc"><img src="images/yp-heart-hand-dot.svg" alt="" width="120" height="120"></div>
+          <p class="govuk-body-s">The heart is two dots and a square, the hand is a dot, and a pale circle frames it.</p>
+        </div>
+      </div>
     </div>
 
     <div class="govuk-width-container">

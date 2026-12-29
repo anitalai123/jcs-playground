@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 402" width="343" height="201" role="img" aria-labelledby="t">
+<title id="t">A young person walking up to an open door and into a workplace.</title>
+<!-- No background rectangle: this sits on the #1D70B8 hero band -->
+<!-- Back: the dot as a big framing circle behind the scene -->
+<circle cx="190" cy="196" r="150" fill="#5694CA"/>
+<!-- Back: building front, arched windows (the round meets the square) -->
+<rect x="320" y="40" width="330" height="352" fill="#16548A"/>
+<path d="M566 196V126A30 30 0 0 1 626 126V196ZM566 316V256A30 30 0 0 1 626 256V316Z" fill="#8EB8DC"/>
+<!-- Middle: arched doorway, warm light inside, a desk and screen (the one accent) -->
+<path d="M388 402V120A70 70 0 0 1 528 120V402Z" fill="#8EB8DC"/>
+<path d="M404 402V126A54 54 0 0 1 512 126V402Z" fill="#FFDD00"/>
+<rect x="452" y="256" width="44" height="34" rx="3" fill="#0F385C"/>
+<rect x="458" y="262" width="32" height="22" fill="#00FFE0"/>
+<rect x="468" y="290" width="12" height="12" fill="#0F385C"/>
+<rect x="426" y="302" width="86" height="10" fill="#0F385C"/>
+<!-- Door swung open towards us -->
+<path d="M404 130L346 150V402H404Z" fill="#5694CA"/>
+<circle cx="360" cy="262" r="7" fill="#0F385C"/>
+<!-- Tree built from dots -->
+<rect x="72" y="250" width="12" height="142" fill="#0F385C"/>
+<g fill="#0F7A52"><circle cx="78" cy="214" r="40"/><circle cx="50" cy="248" r="28"/><circle cx="108" cy="246" r="30"/></g>
+<circle cx="92" cy="200" r="16" fill="#4B9B7D"/>
+<!-- Ground -->
+<rect y="392" width="686" height="10" fill="#0F385C"/>
+<!-- Young person: mid-stride, faces right, backpack, reaches for the door (key action) -->
+<g id="young-person" transform="translate(276 158) scale(1)">
+  <path d="M-8 112L-34 222" fill="none" stroke="#16548A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M-46 220H-26C-20 220 -16 224 -16 230H-46Z" fill="#F4F8FB"/>
+  <path d="M10 112L30 222" fill="none" stroke="#0F385C" stroke-width="22" stroke-linecap="round"/>
+  <path d="M22 220H40C48 220 54 224 54 230H22Z" fill="#F4F8FB"/>
+  <rect x="-44" y="58" width="24" height="54" rx="8" fill="#0F385C"/>
+  <path d="M-26 122L-24 52A26 26 0 0 1 28 52L30 122Z" fill="#F47738"/>
+  <circle r="24" fill="#CCB8A5"/>
+  <path d="M21 -14A25 25 0 1 0 -21 13C-9 11 -3 2 -1 -9C6 -6 14 -8 21 -14Z" fill="#7A3C1C"/>
+  <circle cx="-7" cy="4" r="5" fill="#CCB8A5"/>
+  <path d="M12 58C16 88 52 104 82 104" fill="none" stroke="#F7996A" stroke-width="21" stroke-linecap="round"/>
+  <circle cx="82" cy="104" r="10.5" fill="#CCB8A5"/>
+</g>
+</svg>

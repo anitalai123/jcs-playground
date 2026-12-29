@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="60" height="60" role="img" aria-labelledby="t">
+<title id="t">A hand holding up a heart.</title>
+<!-- No background rectangle: this sits on the #CFE4DC green card -->
+<!-- The dot as a framing circle -->
+<circle cx="64" cy="58" r="42" fill="#F3F8F6"/>
+<!-- Heart built from two dots and a square -->
+<g fill="#CA357C">
+  <circle cx="52" cy="50" r="14"/><circle cx="76" cy="50" r="14"/>
+  <path d="M38.6 54L64 80L89.4 54L64 44Z"/>
+</g>
+<!-- Hand: a dot, with the sleeve running off the canvas -->
+<g id="hand">
+  <path d="M-8 128C16 110 36 100 56 94" fill="none" stroke="#0F385C" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="64" cy="92" r="12" fill="#B39477"/>
+</g>
+</svg>
