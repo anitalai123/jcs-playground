@@ -1,10 +1,10 @@
 # Official GOV.UK illustration references
 
-Downloaded 2026-12-29 from https://brand.design-system.service.gov.uk/illustration/
+Downloaded 2026-12-29 from https://brand.design-system.service.gov.uk/illustration/ and https://brand.design-system.service.gov.uk/graphic-device/dot-use-examples/
 
 Contains public sector information licensed under the Open Government Licence v3.0.
 
-Sheets to look at: sheet-overview.png, sheet-illustration-principles.png, sheet-creating-illustrations.png, sheet-layout-of-a-scene.png, sheet-characters.png, sheet-hands-and-gestures.png, sheet-objects-and-props.png, sheet-incorrect-approaches.png, sheet-illustration-examples.png, sheet-accessibility.png
+Sheets to look at: sheet-overview.png, sheet-illustration-principles.png, sheet-creating-illustrations.png, sheet-layout-of-a-scene.png, sheet-characters.png, sheet-hands-and-gestures.png, sheet-objects-and-props.png, sheet-incorrect-approaches.png, sheet-illustration-examples.png, sheet-accessibility.png, sheet-formats.png, sheet-dot-use-examples.png
 
 - overview-01.svg: A circle and a green &quot;start&quot; button separated by a plus sign. Below, an illustration of two women holding a potted plant in a window beside a house with a rain cloud and a tree.
 - overview-02.svg: A yellow sun icon on a blue background with the text: &quot;Today is the summer bank holiday.&quot;
@@ -64,3 +64,17 @@ Sheets to look at: sheet-overview.png, sheet-illustration-principles.png, sheet-
 - illustration-examples-02.png: A confirmation screen reading &quot;That's all done!&quot; with a payment reference, shown alongside four service cards featuring icons for keys, a wallet, a calendar, and a passport.
 - illustration-examples-03.png: A screenshot of the official GOV.UK Instagram account landing page. It displays the GOV.UK logo mark, information about the number of posts and followers, and three illustrations. The first illustration is a yellow sun on a blue sky with the caption 'Today is the summer bank holiday'. The second illustration is a passport with the caption 'Tips for taking a passport photo.' The third illustration shows icons of a car, a learner driver plate and the licence itself with the caption 'Here's how I got my driving licence'.
 - accessibility-01.svg: A hand pointing at a laptop screen with the 'Apply online for a UK passport' page on GOV.UK open.
+- formats-01.svg: A laptop with four figurative icons floating above it, each showing a different file extension for SVG, EPS, Al and PNG, which are different file formats for storing computer graphics.
+- dot-use-examples-01.png: A video thumbnail for 'Get help with registering a death'. Title is shown within a simple blue circle graphic on a blue background.
+- dot-use-examples-02.png: A video thumbnail for 'How I learnt to drive. A smiling young adult is shown in front of a purple background, with the title in a dark purple circle.
+- dot-use-examples-03.png: Instagram post with image saying &quot;Today is the Summer bank holiday&quot; alongside a graphic of the sun, made up of a yellow circle with yellow half circles as sun rays.
+- dot-use-examples-04.png: Instagram post with image saying &quot;Register to vote&quot; inside a green circle.
+- dot-use-examples-05.png: Instagram post with image saying &quot;Get help with your pension&quot; alongside a graphic of a circular-shaped piggy bank.
+- dot-use-examples-06.png: Instagram post with image saying &quot;Here's how I got my driving licence&quot; with various circular and rounded-corner graphics. &quot;Driving license&quot; is in a lozenge-shaped highlight.
+- dot-use-examples-07.png: Series of images showing the storyboard for an Instagram story that guides the user through a DBS (Disclosure and Barring Service) check. Light blue circular and lozenge shapes are used to create icons and highlights to emphasise key information.
+- dot-use-examples-08.png: 
+- dot-use-examples-09.svg: Crossed out graphic with a small blank dot on the top left. Text placed in the centre within a large circle, and also contains a lozenge-shaped text highlight.
+- dot-use-examples-10.svg: Crossed out graphic with some text placed inside a stretched-out oval.
+- dot-use-examples-11.svg: Crossed out graphic of a circular outline, resembling a ring.
+- dot-use-examples-12.svg: Crossed out graphic showing only the cropped corner of a large circle.
+- dot-use-examples-13.png: Crossed out graphic of a circle with drop shadow.

@@ -31,6 +31,15 @@ So, in every illustration:
 - Balance the round against the square. The dot sits against the square corners of GOV.UK buttons and blocks. A scene of only rectangles has lost the signature. A scene of only circles has lost the contrast.
 - Before handing over, point to where the dot appears beyond heads and hands. If you cannot, look again.
 
+The dot also has rules of its own, from the Graphic device section (https://brand.design-system.service.gov.uk/graphic-device/dot-use-examples/), under "Incorrect dot usage":
+- Do not overuse the dot. Every dot needs a job.
+- In a still image, do not distort or skew it. A dot stays a true circle, not an oval.
+- Do not use stroke versions of the dot. It is always a solid fill.
+- Do not crop the dot so it becomes abstract. If one runs off the edge, keep enough of it, and the dots beside it, to read as a circle.
+- No shadows or gradients on it.
+
+That page also shows objects built from the dot: a person waving (circles for head and hand, pieces of a circle for shoulders and hair), suitcases (rounded rectangles, circle wheels and tags, handles as pieces of a circle), a round padlock, a round piggy bank, and a speech bubble, notification bell, map pin and toggle switch.
+
 ## Workflow
 
 ### 1. Decide whether the page needs one
@@ -44,6 +53,7 @@ If the designer explicitly asked for one, make it, and give it a real job.
 View images, not just text. This matters more than any written rule.
 
 - If `references/official/` exists, open `sheet-overview.png` (the dot plus a GOV.UK button, and how they combine), `sheet-characters.png`, `sheet-incorrect-approaches.png`, and the sheet closest to what you are making.
+- Open `sheet-dot-use-examples.png` too when the dot plays a big part.
 - If it does not, offer to run `node scripts/fetch-references.mjs` once. It downloads the official examples. Carry on without it if it fails.
 - Read `assets/parts.svg` and the closest file in `assets/examples/`. These were made for this skill. They are not GDS artwork.
 
@@ -58,7 +68,7 @@ Then read what you need:
 
 First settle the channel, because GDS has a different palette for each: web, app, social or print. Assume **web** for Work hub and any browser prototype, and say so. Ask only if the request mentions an app, social post or printed item without making the channel clear.
 
-Write: the message, the key action, and the 4 to 6 colours from that channel's palette with what each is for. For a large hero or a set, show this to the designer first.
+Write: the message, the key action, where it sits on GDS's scale from inform (the steps of a task) to inspire (telling a story), and the 4 to 6 colours from that channel's palette with what each is for. Pair warm colours with cool ones: a warm subject against the blues. For a large hero or a set, show this to the designer first.
 
 ### 4. Draw the SVG
 
@@ -67,6 +77,9 @@ Write: the message, the key action, and the 4 to 6 colours from that channel's p
 - Use solid palette hex values. No opacity, CSS filters or `currentColor`.
 - Keep people in one group each, so they can be moved and tilted.
 - Save it as its own `.svg` file, not buried in a template, so the team can reuse it.
+- Use smooth curves, not organic or wobbly shapes.
+
+GDS asks for research from real photographs of the place, object or activity, not AI images (https://brand.design-system.service.gov.uk/illustration/creating-illustrations/). Work from what you know of the real thing, and say so if you could not look at real references.
 
 ### 5. Check, look, fix
 
@@ -94,10 +107,16 @@ Expect two or three rounds. The first draft is rarely right. If no browser is av
 - If nearby text already says it: `alt=""`, or `aria-hidden="true"` on inline SVG.
 - Never rely on colour alone to carry meaning.
 - If the page has a Welsh version, the alt text needs one too.
+- When handing a file to designers, put the alt text in a text box beside the illustration in Figma or Illustrator, as GDS suggests, so it travels with the artwork. In an SVG, the `<title>` does this job.
 
 ### 7. Hand over
 
 Show the preview. Say what it communicates, the alt text you used, and anything you are unsure of. Call it a draft in the GOV.UK style, not an official or approved GDS illustration.
+
+File formats, from https://brand.design-system.service.gov.uk/illustration/formats/:
+- Keep the source as vector, in its own native or open format. The SVG files this skill makes are the source.
+- Deliverables can be .EPS, .SVG, .AI or .PNG, depending on use. Separate files for internal teams and contractors from files for users: users should never be given an .EPS or .AI file.
+- GDS is building an archive of illustrations to adapt and reuse. For access, and for questions about the guidelines from services in the GOV.UK Proposition, the page gives the brand team's contact: govuk-brand-team@dsit.gov.uk.
 
 ## Never
 
@@ -112,6 +131,8 @@ Show the preview. Say what it communicates, the alt text you used, and anything 
 | Off-palette colours | The nearest value in `references/palette.md` |
 | Floating blobs, decorative dots or sparkles that do nothing | Empty space. The dot as a building block (a sun, a leaf, a bubble, a button) is the signature: use it |
 | Jokes, satire, distressing imagery, stereotypes | An ordinary, respectful moment |
+| Assumptions about gender, age, disability, ethnicity, family structure or job | Vary who does what, and do not tie roles to looks |
+| A distorted, outlined or abstractly cropped dot | A true, solid circle |
 
 ## Reviewing an existing illustration
 

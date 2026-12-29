@@ -9,13 +9,15 @@ import { screenshot } from './chrome.mjs';
 
 const BASE = process.env.GDS_BASE || 'https://brand.design-system.service.gov.uk';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'references', 'official');
-const PAGES = ['overview', 'illustration-principles', 'creating-illustrations', 'layout-of-a-scene', 'characters', 'hands-and-gestures',
-  'objects-and-props', 'incorrect-approaches', 'illustration-examples', 'accessibility'];
+// Each entry is [name, path under the brand site]. The Graphic device page covers the dot itself.
+const PAGES = [['overview', 'illustration/'], ...['illustration-principles', 'creating-illustrations', 'layout-of-a-scene', 'characters',
+  'hands-and-gestures', 'objects-and-props', 'incorrect-approaches', 'illustration-examples', 'accessibility', 'formats']
+  .map((p) => [p, `illustration/${p}/`]), ['dot-use-examples', 'graphic-device/dot-use-examples/']];
 const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${r.status} for ${u}`); return r; };
 
 const found = [];
-for (const page of PAGES) {
-  const url = page === 'overview' ? `${BASE}/illustration/` : `${BASE}/illustration/${page}/`;
+for (const [page, path] of PAGES) {
+  const url = `${BASE}/${path}`;
   const html = await (await get(url)).text();
   const main = html.match(/<main[\s\S]*<\/main>/i)?.[0] ?? html;
   let n = 0;
@@ -37,7 +39,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const f of found) writeFileSync(join(OUT, f.name), f.data);
 const sheets = [];
-for (const page of PAGES) {
+for (const [page] of PAGES) {
   const items = found.filter((f) => f.page === page);
   if (!items.length) continue;
   const cols = items.length < 3 ? items.length : 3;
@@ -45,5 +47,5 @@ for (const page of PAGES) {
   try { screenshot(html, join(OUT, `sheet-${page}.png`), 1240, 24 + Math.ceil(items.length / cols) * 330); sheets.push(`sheet-${page}.png`); }
   catch (e) { console.warn(`No contact sheet for ${page}: ${e.message}`); }
 }
-writeFileSync(join(OUT, 'index.md'), `# Official GOV.UK illustration references\n\nDownloaded ${new Date().toISOString().slice(0, 10)} from ${BASE}/illustration/\n\nContains public sector information licensed under the Open Government Licence v3.0.\n\nSheets to look at: ${sheets.join(', ')}\n\n${found.map((f) => `- ${f.name}: ${f.alt}`).join('\n')}\n`);
+writeFileSync(join(OUT, 'index.md'), `# Official GOV.UK illustration references\n\nDownloaded ${new Date().toISOString().slice(0, 10)} from ${BASE}/illustration/ and ${BASE}/graphic-device/dot-use-examples/\n\nContains public sector information licensed under the Open Government Licence v3.0.\n\nSheets to look at: ${sheets.join(', ')}\n\n${found.map((f) => `- ${f.name}: ${f.alt}`).join('\n')}\n`);
 console.log(`Saved ${found.length} images and ${sheets.length} contact sheets to ${OUT}`);

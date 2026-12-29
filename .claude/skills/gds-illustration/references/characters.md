@@ -2,6 +2,8 @@
 
 Copy shapes from `assets/parts.svg` rather than starting from nothing. It has six heads, an arm, a pointing hand, and standing, seated and wheelchair-using figures, each in a labelled group.
 
+GDS calls its character style "abstract realism": simplified forms with realistic proportions, grounded in real-world situations, with anatomy that respects natural human and animal structure (https://brand.design-system.service.gov.uk/illustration/characters/).
+
 GDS: "Our geometric character system is built from three core shapes: circles for heads and hands, rounded rectangles for bodies, and curved paths for limbs." (https://brand.design-system.service.gov.uk/illustration/characters/)
 
 GDS publishes no measurements. The ratios below were measured from its published SVGs. Treat them as starting points.
@@ -34,18 +36,21 @@ Make an arm that crosses the body a tint lighter or darker than the torso, so it
 ## Bodies and posture
 
 - Lean people into what they are doing. Upright and square-on looks lifeless.
+- GDS's "line of gravity" (https://brand.design-system.service.gov.uk/illustration/layout-of-a-scene/): the main line through a figure should show their emotion. Leaning forward reads as eager or engaged, upright as calm. Match the amount of movement to the message: a calm topic needs a calm pose.
 - People do things together: pass a document, shake hands, carry something.
 - Vary age, body size, hair, dress and visible disability. Show disability as an ordinary part of the scene, not the subject.
 - Do not guess someone's job, gender or family from their looks. Mix who is helping and who is being helped.
 
 ## Hands
 
+GDS says hands do two jobs (https://brand.design-system.service.gov.uk/illustration/hands-and-gestures/): gestural (shaking hands, holding or presenting something) and directional (using a touchscreen or keyboard, or pointing at something). Decide which one each hand is doing.
+
 - Default: a plain circle.
-- Add fingers only when the gesture needs them, such as pointing, tapping, or signing in British Sign Language. For BSL, work from a real reference and have a signer check it.
+- Add fingers only when the gesture needs them, such as pointing, tapping, or signing in British Sign Language. For BSL, work from a real reference and have a signer check it. GDS allows simplified fingers, a thumb and a subtle palm line, only when they are essential to recognise the gesture.
 - Pointing hand: palm circle, plus an index finger and thumb as rounded bars about 0.6 of the palm radius wide.
 - In a close-up of a device or form, include a hand using it.
 - Run the sleeve off the edge of the canvas, or end it on a solid block. Never leave a floating cut arm.
 
 ## Animals
 
-Basic geometry, flat fills. Larger animals get simple round eyes. Small ones such as bees and butterflies do not.
+Basic geometry, flat fills. Larger animals get simple round eyes, so they feel alive. Small ones such as bees and butterflies do not. Avoid strokes unless one is essential to read the shape, like the line of an elephant's ear in the GDS examples.

@@ -8,6 +8,9 @@
 | Show support or a relationship | Character-led: two people and one shared action | `assets/examples/work-coach-meeting.svg` |
 | Motivate, on a landing page or hero | Inspiring: movement along a diagonal | `assets/examples/next-step-hero.svg` |
 | Explain a sequence | A set of panels with the same viewBox, palette and scale | |
+| Show one thing simply | A standalone object, or one object in a simple context, such as a calendar page being turned | |
+
+GDS places each illustration on a scale from inform to inspire (https://brand.design-system.service.gov.uk/illustration/illustration-principles/). Inform shows the process of completing a task. Inspire tells a story. Decide where yours sits before you start: it sets how much movement and emotion it needs.
 
 ## Compose
 
@@ -32,13 +35,15 @@ GDS names these as places the dot and sections of a circle appear (https://brand
 | Tree | A cluster of overlapping circles on a trunk, or one large circle |
 | Sun | One solid circle. Rays, if any, as small circles or short rounded bars |
 | Clouds, wheels, clocks, coins, buttons on screens, ticks in circles | Circles and half circles |
+| Padlock, piggy bank, bell, map pin, toggle switch | A circle as the main body (shown in the GDS dot use examples) |
+| Suitcase, bag | A rounded rectangle, circle wheels and tags, a handle as a piece of a circle |
 | Arches, doorways, windows, frames | Half circles on rectangles: the round meets the square |
 
 Balance: let one large round shape (a sun, an arch, a bubble, a circle behind the subject) sit against the square blocks of the setting. That contrast is the GOV.UK look.
 
 ## Objects
 
-- Think of the real object, then reduce it to rectangles, circles and triangles. Keep only what makes it recognisable. Where possible, include the dot.
+- Start from real photographs of the object where you can, then reduce it to rectangles, circles and triangles. Keep only what makes it recognisable. Where possible, include the dot.
 - Mix square and rounded corners across the image. All-rounded looks like generic app art.
 - Flat view first. Use a simple angled side only if the object is unclear without it, with a darker blue for the side.
 - Combine two symbols to tell a story, such as a toolbox with an upward arrow.
