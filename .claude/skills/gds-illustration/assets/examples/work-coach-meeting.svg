@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 428" role="img" aria-labelledby="t">
+<title id="t">A work coach and a jobseeker going through a document together at a desk.</title>
+<rect width="640" height="428" fill="#F4F8FB"/>
+<!-- background: large framing shape, blue tints only -->
+<path d="M96 374V110A64 64 0 0 1 160 46H480A64 64 0 0 1 544 110V374Z" fill="#D2E2F1"/>
+<path d="M200 76H314V176H200ZM326 76H440V176H326ZM200 188H314V288H200ZM326 188H440V288H326Z" fill="#8EB8DC"/>
+<!-- left figure leans in -->
+<g transform="rotate(5 200 320)">
+  <path d="M156 330L160 204A39 39 0 0 1 238 204L244 330Z" fill="#FFDD00"/>
+  <circle cx="202" cy="124" r="36" fill="#99704A"/>
+  <g fill="#0F385C"><circle cx="168" cy="140" r="13"/><circle cx="162" cy="121" r="15"/><circle cx="168" cy="101" r="15"/><circle cx="184" cy="87" r="15"/><circle cx="205" cy="82" r="15"/><circle cx="224" cy="91" r="13"/><path d="M163 133L172 94L220 88L227 98C220 115 205 125 188 125L181 142Z"/></g>
+  <circle cx="189" cy="133" r="7" fill="#99704A"/>
+</g>
+<!-- right figure -->
+<g transform="rotate(-4 440 320)">
+  <path d="M396 330L400 204A39 39 0 0 1 478 204L484 330Z" fill="#0F7A52"/>
+  <path d="M424 85C454 74 484 96 482 130C481 148 478 154 478 168C475 192 421 192 415 166C414 156 418 154 415 144Z" fill="#16548A"/>
+  <path d="M424 88A37 37 0 0 0 422 158C440 145 448 124 441 103Z" fill="#B39477"/>
+  <path d="M424 85C432 82 440 82 446 85C449 97 447 109 446 118C441 106 429 98 414 97Z" fill="#5694CA"/>
+</g>
+<!-- key action: document shared between two hands -->
+<g transform="rotate(-7 322 236)"><rect x="284" y="180" width="80" height="108" rx="6" fill="#FFFFFF"/><rect x="296" y="196" width="34" height="9" fill="#1D70B8"/><rect x="296" y="214" width="56" height="8" fill="#8EB8DC"/><rect x="296" y="230" width="48" height="8" fill="#8EB8DC"/><circle cx="340" cy="260" r="11" fill="#00FFE0"/></g>
+<path d="M206 218C202 282 246 292 287 259" fill="none" stroke="#FFE640" stroke-width="34" stroke-linecap="round"/><circle cx="287" cy="259" r="17" fill="#99704A"/>
+<path d="M434 218C438 280 400 288 361 251" fill="none" stroke="#4B9B7D" stroke-width="34" stroke-linecap="round"/><circle cx="361" cy="251" r="17" fill="#B39477"/>
+<!-- foreground -->
+<path d="M120 322H520V346H120Z" fill="#0F385C"/><path d="M146 346H170V374H146ZM470 346H494V374H470Z" fill="#0F385C"/>
+<circle cx="509" cy="303" r="9" fill="none" stroke="#1D70B8" stroke-width="6"/><path d="M472 286H508V312A10 10 0 0 1 498 322H482A10 10 0 0 1 472 312Z" fill="#1D70B8"/>
+</svg>

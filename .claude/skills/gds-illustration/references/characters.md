@@ -1,0 +1,49 @@
+# Characters, hands and animals
+
+Copy shapes from `assets/parts.svg` rather than starting from nothing. It has six heads, an arm, a pointing hand, and standing, seated and wheelchair-using figures, each in a labelled group.
+
+GDS publishes no measurements. The ratios below were measured from its published SVGs. Treat them as starting points.
+
+## Build order (r = head radius)
+
+| Part | Shape | Size |
+|---|---|---|
+| Head | Circle | r |
+| Gap | Empty space between head and torso, no neck. Hair, beards and scarves may cross it | 0.1r to 0.2r |
+| Torso | Rounded dome at the shoulders, slightly wider at the hem | shoulders about 2.1r to 2.3r wide |
+| Arm | One curved path with a thick stroke and no elbow corner | stroke 0.9r to 1.15r |
+| Hand | Circle centred on the end of the arm | diameter = arm width exactly |
+| Ear | Small circle in the skin colour | 0.12r to 0.2r |
+| Legs | Tapered blocks or thick strokes | |
+| Shoes | Flat sole, rounded toe | |
+| Whole standing adult | | 5 to 6 head heights |
+
+A stroke is fine as a limb or a handle, because it reads as a solid shape. It is never an outline round a filled shape.
+
+Make an arm that crosses the body a tint lighter or darker than the torso, so it shows without an outline.
+
+## Heads
+
+- No eyes, nose, mouth, eyebrows or blush. Glasses are the only exception. Show mood through posture.
+- Show which way someone faces with the hairline, ear and hair mass. Leave the face side of the circle clear.
+- Hair is one or two flat shapes: a crescent, a bun circle, or a cluster of circles for curls. No strands or highlights.
+- Headwear is the same: two or three flat panels.
+
+## Bodies and posture
+
+- Lean people into what they are doing. Upright and square-on looks lifeless.
+- People do things together: pass a document, shake hands, carry something.
+- Vary age, body size, hair, dress and visible disability. Show disability as an ordinary part of the scene, not the subject.
+- Do not guess someone's job, gender or family from their looks. Mix who is helping and who is being helped.
+
+## Hands
+
+- Default: a plain circle.
+- Add fingers only when the gesture needs them, such as pointing, tapping, or signing in British Sign Language. For BSL, work from a real reference and have a signer check it.
+- Pointing hand: palm circle, plus an index finger and thumb as rounded bars about 0.6 of the palm radius wide.
+- In a close-up of a device or form, include a hand using it.
+- Run the sleeve off the edge of the canvas, or end it on a solid block. Never leave a floating cut arm.
+
+## Animals
+
+Basic geometry, flat fills. Larger animals get simple round eyes. Small ones such as bees and butterflies do not.

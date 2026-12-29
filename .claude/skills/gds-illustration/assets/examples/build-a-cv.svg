@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 428" role="img" aria-labelledby="t">
+<title id="t">A hand adding a section to a CV.</title>
+<rect width="640" height="428" fill="#8EB8DC"/>
+<!-- midground: second sheet gives depth through overlap, not shadow -->
+<rect x="196" y="58" width="236" height="316" rx="10" transform="rotate(-9 314 216)" fill="#1D70B8"/>
+<!-- focal object -->
+<g transform="rotate(3 330 216)">
+  <rect x="212" y="50" width="236" height="322" rx="10" fill="#FFFFFF"/>
+  <path d="M222 50H438A10 10 0 0 1 448 60V144H212V60A10 10 0 0 1 222 50Z" fill="#0F385C"/>
+  <circle cx="262" cy="84" r="18" fill="#B39477"/>
+  <path d="M244 82A18 18 0 0 1 280 82C268 84 258 80 253 73C251 77 248 80 244 82Z" fill="#CECECE"/>
+  <path d="M236 144V132A26 27 0 0 1 288 132V144Z" fill="#FFDD00"/>
+  <rect x="312" y="80" width="104" height="14" fill="#FFFFFF"/><rect x="312" y="106" width="68" height="14" fill="#8EB8DC"/>
+  <rect x="236" y="168" width="96" height="14" fill="#1D70B8"/><rect x="236" y="194" width="184" height="12" fill="#8EB8DC"/><rect x="236" y="216" width="150" height="12" fill="#8EB8DC"/>
+</g>
+<!-- key action: the block being placed is the only accent -->
+<rect x="222" y="262" width="216" height="76" rx="8" transform="rotate(-4 330 300)" fill="#00FFE0"/>
+<g transform="rotate(-4 330 300)"><rect x="242" y="280" width="84" height="14" fill="#0F385C"/><rect x="242" y="306" width="130" height="12" fill="#0F385C"/></g>
+<!-- hand and sleeve, cropped by the canvas edge -->
+<path d="M452 366L492 296L660 372V460H640Z" fill="#0F7A52"/>
+<circle cx="470" cy="332" r="40" fill="#99704A"/>
+<path d="M458 316L404 292M478 312L464 262" stroke="#99704A" stroke-width="25" stroke-linecap="round"/>
+</svg>
