@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 343 201" role="img" aria-labelledby="t">
+<title id="t">Two young people talking about a first job, by a bookshelf and a notice board.</title>
+<!-- No background: the hero band behind is #1D70B8, so the setting uses lighter and darker blues and the subject avoids #1D70B8 -->
+
+<!-- SETTING: arched bookshelf, a half circle on a rectangle -->
+<path d="M14 201V66A54 54 0 0 1 122 66V201Z" fill="#8EB8DC"/>
+<path d="M28 201V70A40 40 0 0 1 108 70V201Z" fill="#16548A"/>
+<rect x="28" y="88" width="80" height="5" fill="#5694CA"/>
+<rect x="28" y="140" width="80" height="5" fill="#5694CA"/>
+<g id="books">
+  <rect x="38" y="62" width="8" height="26" fill="#D2E2F1"/>
+  <rect x="48" y="56" width="9" height="32" fill="#FFDD00"/>
+  <rect x="59" y="66" width="7" height="22" fill="#F7996A"/>
+  <rect x="86" y="64" width="8" height="24" fill="#D2E2F1"/>
+  <rect x="42" y="114" width="9" height="26" fill="#87BCA8"/>
+  <rect x="53" y="120" width="8" height="20" fill="#D2E2F1"/>
+  <circle cx="88" cy="128" r="12" fill="#5694CA"/>
+</g>
+
+<!-- SETTING: notice board, the square against the round -->
+<rect x="246" y="14" width="86" height="64" rx="3" fill="#5694CA"/>
+<rect x="254" y="22" width="26" height="24" fill="#D2E2F1"/>
+<rect x="286" y="24" width="20" height="20" transform="rotate(6 296 34)" fill="#FFDD00"/>
+<rect x="312" y="22" width="14" height="44" fill="#D2E2F1"/>
+<rect x="258" y="52" width="40" height="18" fill="#D2E2F1"/>
+<circle cx="267" cy="22" r="3" fill="#0F385C"/>
+<circle cx="319" cy="22" r="3" fill="#0F385C"/>
+
+<!-- KEY MESSAGE: speech bubble built from the dot, with a briefcase for a first job -->
+<path d="M190 60L180 82L206 68Z" fill="#00FFE0"/>
+<circle cx="204" cy="44" r="28" fill="#00FFE0"/>
+<path d="M197 36A7 7 0 0 1 211 36" fill="none" stroke="#0F385C" stroke-width="3.5"/>
+<rect x="189" y="36" width="30" height="20" rx="3" fill="#0F385C"/>
+<rect x="189" y="44" width="30" height="3" fill="#16548A"/>
+
+<!-- PERSON 1: backpack and a phone, faces right. Head r=17, legs run off the bottom edge -->
+<g id="person-backpack" transform="translate(170 100) scale(.708)">
+  <path d="M-22 114H26V160H-22Z" fill="#0F385C"/>
+  <rect x="-46" y="36" width="26" height="70" rx="10" fill="#0F385C"/>
+  <path d="M-26 120L-24 52A25 25 0 0 1 26 52L30 120Z" fill="#0F7A52"/>
+  <path d="M-12 30L-16 118" stroke="#0F385C" stroke-width="7"/>
+  <circle r="24" fill="#99704A"/>
+  <path d="M20 -15A25 25 0 1 0 -21 13C-8 11 -3 3 -2 -7C6 -5 14 -8 20 -15Z" fill="#0F385C"/>
+  <circle cx="-7" cy="4" r="5" fill="#99704A"/>
+  <path d="M10 58C4 84 18 92 34 86" fill="none" stroke="#4B9B7D" stroke-width="22" stroke-linecap="round"/>
+  <rect x="30" y="62" width="16" height="28" rx="3" transform="rotate(10 38 76)" fill="#0F385C"/>
+  <circle cx="36" cy="86" r="11" fill="#99704A"/>
+</g>
+
+<!-- PERSON 2: bun, holding out a folder, faces left -->
+<g id="person-folder" transform="translate(280 102) scale(.708)">
+  <path d="M-24 114H24V160H-24Z" fill="#0F385C"/>
+  <path d="M-30 120L-26 52A25 25 0 0 1 24 52L26 120Z" fill="#FFDD00"/>
+  <circle cx="19" cy="-21" r="10" fill="#0F385C"/>
+  <circle r="24" fill="#FABB9C"/>
+  <path d="M-23 -9A25 25 0 0 1 25 3C8 7 -6 0 -13 -13C-16 -11 -19 -10 -23 -9Z" fill="#0F385C"/>
+  <circle cx="10" cy="7" r="5" fill="#FABB9C"/>
+  <path d="M-6 58C-14 88 -34 92 -54 80" fill="none" stroke="#FFE640" stroke-width="22" stroke-linecap="round"/>
+  <rect x="-84" y="58" width="36" height="28" rx="2" transform="rotate(-8 -66 72)" fill="#F47738"/>
+  <circle cx="-54" cy="80" r="11" fill="#FABB9C"/>
+</g>
+</svg>

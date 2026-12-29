@@ -1,22 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="160" height="120" role="img" aria-labelledby="t">
-<title id="t">A young person reaching for one arrow on a signpost that points three ways.</title>
-<!-- No background rectangle: this sits on the #D2E2F1 card panel -->
-<!-- Ground -->
-<rect x="40" y="228" width="260" height="12" fill="#8EB8DC"/>
-<!-- Signpost: three ways to go -->
-<rect x="196" y="36" width="10" height="196" fill="#0F385C"/>
-<path d="M206 46H278L294 62L278 78H206Z" fill="#1D70B8"/><rect x="220" y="58" width="44" height="8" fill="#8EB8DC"/>
-<path d="M196 92H134L118 108L134 124H196Z" fill="#0F7A52"/><rect x="138" y="104" width="44" height="8" fill="#87BCA8"/>
-<!-- Key action: the chosen way -->
-<path d="M206 138H264L280 154L264 170H206Z" fill="#FFDD00"/><rect x="218" y="150" width="34" height="8" fill="#BFA600"/>
-<!-- Young person: faces right, reaches for the yellow arrow -->
-<g id="young-person" transform="translate(84 106) scale(0.9)">
-  <path d="M-23 114H25V250H3L1 150L-3 250H-23Z" fill="#0F385C"/>
-  <path d="M-27 120L-25 52A26 26 0 0 1 27 52L31 120Z" fill="#F47738"/>
-  <circle r="24" fill="#99704A"/>
-  <path d="M21 -14A25 25 0 1 0 -21 13C-9 11 -3 2 -1 -9C6 -6 14 -8 21 -14Z" fill="#0F385C"/>
-  <circle cx="-7" cy="4" r="5" fill="#99704A"/>
-  <path d="M12 58C16 96 74 84 118 56" fill="none" stroke="#F7996A" stroke-width="22" stroke-linecap="round"/>
-  <circle cx="118" cy="56" r="11" fill="#99704A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A young person pointing to one arrow on a signpost that points three ways.</title>
+<!-- frame: the large pale dot from the original card -->
+<circle cx="160" cy="124" r="104" fill="#F4F8FB"/>
+<!-- ground: a half-circle mound the post stands in -->
+<path d="M104 228A52 52 0 0 1 208 228Z" fill="#8EB8DC"/>
+<!-- post -->
+<rect x="150" y="34" width="12" height="190" fill="#0F385C"/>
+<!-- arrows: square signs with pointed ends, text as bars -->
+<path d="M162 50H226L244 66L226 82H162Z" fill="#1D70B8"/>
+<rect x="176" y="62" width="40" height="8" fill="#FFFFFF"/>
+<path d="M150 94H86L68 110L86 126H150Z" fill="#0F7A52"/>
+<rect x="90" y="106" width="44" height="8" fill="#FFFFFF"/>
+<!-- the arrow being chosen: the accent -->
+<path d="M162 138H216L234 154L216 170H162Z" fill="#00FFE0"/>
+<rect x="176" y="150" width="30" height="8" fill="#0F385C"/>
+<!-- young person, faces left, pointing at the chosen arrow -->
+<g id="person">
+  <path d="M256 222H280V244H256Z" fill="#0F385C"/>
+  <path d="M248 224L249 174A19 19 0 0 1 287 174L290 224Z" fill="#F47738"/>
+  <path d="M258 182C252 166 244 160 236 158" fill="none" stroke="#F7996A" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="236" cy="158" r="8" fill="#99704A"/>
+  <!-- head from the skill's parts, short hair, faces left -->
+  <g transform="translate(268 134) scale(-.75 .75)">
+    <circle r="24" fill="#99704A"/>
+    <path d="M20 -15A25 25 0 1 0 -21 13C-8 11 -3 3 -2 -7C6 -5 14 -8 20 -15Z" fill="#0F385C"/>
+    <circle cx="-7" cy="4" r="5" fill="#99704A"/>
+  </g>
 </g>
 </svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+<title id="t">An open hand offering a heart.</title>
+<!-- frame: one pale dot behind the gesture -->
+<circle cx="62" cy="56" r="50" fill="#F4F8FB"/>
+<!-- open hand, palm up, seen from the side: flat fingers with a rounded tip, the heel of the palm an arc of a circle -->
+<path d="M26 74H98A8 8 0 0 1 98 90L68 93A30 30 0 0 1 26 102Z" fill="#99704A"/>
+<!-- cuff of the sleeve, runs off the left edge -->
+<path d="M-4 68H32V108H-4Z" fill="#7F65B7"/>
+<!-- heart: two dots and a turned square, held just above the palm -->
+<g fill="#F47738">
+  <circle cx="58.8" cy="40.8" r="13"/>
+  <circle cx="77.2" cy="40.8" r="13"/>
+  <path d="M68 31.6L86.4 50L68 68.4L49.6 50Z"/>
+</g>
+</svg>
