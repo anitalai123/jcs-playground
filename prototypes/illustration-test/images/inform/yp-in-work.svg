@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A video call on a laptop with a mentor, with chat messages beside it.</title>
+<!-- frame: the large pale dot -->
+<circle cx="160" cy="124" r="104" fill="#F4F8FB"/>
+<!-- laptop screen -->
+<rect x="56" y="40" width="208" height="136" rx="8" fill="#0F385C"/>
+<rect x="66" y="50" width="188" height="116" fill="#FFFFFF"/>
+<!-- video: the mentor, cropped at the chest by the frame -->
+<rect x="66" y="50" width="122" height="116" fill="#8EB8DC"/>
+<g id="mentor" transform="translate(126 98) scale(.75)">
+  <path d="M-34 90V52A34 30 0 0 1 34 52V90Z" fill="#0F7A52"/>
+  <circle r="24" fill="#F4D7D7"/>
+  <path d="M20 -15A25 25 0 1 0 -21 13C-8 11 -3 3 -2 -7C6 -5 14 -8 20 -15Z" fill="#CECECE"/>
+  <circle cx="-7" cy="4" r="5" fill="#F4D7D7"/>
+  <g fill="#0F385C"><circle cx="8" cy="2" r="6"/><circle cx="21" cy="2" r="5"/><rect x="-6" y="0" width="27" height="3"/></g>
+</g>
+<rect x="66" y="152" width="122" height="14" fill="#16548A"/>
+<!-- call controls: dots -->
+<circle cx="112" cy="159" r="5" fill="#FFFFFF"/><circle cx="127" cy="159" r="5" fill="#FFFFFF"/><circle cx="142" cy="159" r="5" fill="#CA3535"/>
+<!-- chat: speech bubbles, the reply is the accent -->
+<path d="M198 60H244A4 4 0 0 1 248 64V82A4 4 0 0 1 244 86H206L198 92Z" fill="#D2E2F1"/>
+<rect x="204" y="66" width="36" height="5" fill="#5694CA"/><rect x="204" y="75" width="24" height="5" fill="#5694CA"/>
+<path d="M198 100H244L252 106V126A4 4 0 0 1 248 130H202A4 4 0 0 1 198 126Z" fill="#00FFE0"/>
+<rect x="204" y="108" width="36" height="5" fill="#0F385C"/><rect x="204" y="117" width="30" height="5" fill="#0F385C"/>
+<rect x="198" y="146" width="50" height="12" rx="6" fill="#F4F8FB"/>
+<!-- keyboard deck -->
+<path d="M40 176H280L270 190H50Z" fill="#16548A"/>
+<rect x="140" y="176" width="40" height="4" rx="2" fill="#0F385C"/>
+</svg>

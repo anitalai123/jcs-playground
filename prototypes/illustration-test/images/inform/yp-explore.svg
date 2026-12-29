@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A hand choosing an answer in a skills quiz on a tablet.</title>
+<!-- frame: the large pale dot -->
+<circle cx="160" cy="124" r="104" fill="#F4F8FB"/>
+<!-- tablet -->
+<rect x="78" y="30" width="164" height="186" rx="12" fill="#0F385C"/>
+<rect x="88" y="40" width="144" height="166" fill="#FFFFFF"/>
+<!-- progress through the quiz -->
+<rect x="100" y="52" width="120" height="6" fill="#D2E2F1"/><rect x="100" y="52" width="48" height="6" fill="#1D70B8"/>
+<!-- question -->
+<rect x="100" y="70" width="104" height="10" fill="#0F385C"/><rect x="100" y="86" width="70" height="10" fill="#0F385C"/>
+<!-- answers: GOV.UK-style radios, built from the dot -->
+<circle cx="110" cy="116" r="8" fill="#8EB8DC"/><rect x="124" y="112" width="72" height="8" fill="#5694CA"/>
+<circle cx="110" cy="140" r="8" fill="#8EB8DC"/><rect x="124" y="136" width="58" height="8" fill="#5694CA"/>
+<!-- the chosen answer: the accent -->
+<rect x="98" y="152" width="124" height="24" rx="3" fill="#00FFE0"/>
+<circle cx="110" cy="164" r="8" fill="#0F385C"/><rect x="124" y="160" width="66" height="8" fill="#0F385C"/>
+<!-- continue button: the square against the dot -->
+<rect x="100" y="186" width="56" height="12" fill="#0F7A52"/><rect x="100" y="198" width="56" height="2" fill="#0B5C3E"/>
+<!-- tapping hand: palm dot, index finger and thumb; sleeve runs off the bottom edge -->
+<path d="M200 206C214 224 226 236 236 256" fill="none" stroke="#F47738" stroke-width="36" stroke-linecap="round"/>
+<circle cx="196" cy="200" r="18" fill="#99704A"/>
+<path d="M186 190L168 168M182 206L172 206" stroke="#99704A" stroke-width="11" stroke-linecap="round"/>
+</svg>

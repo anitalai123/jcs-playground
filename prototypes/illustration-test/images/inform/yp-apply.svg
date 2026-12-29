@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A CV with its sections laid out, and a finger pointing to the experience section.</title>
+<!-- frame: the large pale dot -->
+<circle cx="160" cy="124" r="104" fill="#F4F8FB"/>
+<!-- CV page -->
+<rect x="90" y="24" width="140" height="198" rx="4" fill="#FFFFFF"/>
+<!-- header: photo dot, name -->
+<circle cx="116" cy="52" r="15" fill="#8EB8DC"/>
+<circle cx="116" cy="47" r="6" fill="#16548A"/>
+<path d="M106 62A10 9 0 0 1 126 62A15 15 0 0 1 106 62Z" fill="#16548A"/>
+<rect x="140" y="42" width="66" height="9" fill="#0F385C"/><rect x="140" y="56" width="44" height="6" fill="#8EB8DC"/>
+<!-- section: about me -->
+<rect x="104" y="82" width="46" height="7" fill="#1D70B8"/>
+<rect x="104" y="95" width="110" height="5" fill="#8EB8DC"/><rect x="104" y="105" width="90" height="5" fill="#8EB8DC"/>
+<!-- section: experience, the one in focus: the accent -->
+<rect x="98" y="120" width="124" height="44" rx="3" fill="#00FFE0"/>
+<rect x="104" y="127" width="56" height="7" fill="#0F385C"/>
+<rect x="104" y="140" width="104" height="5" fill="#0F385C"/><rect x="104" y="150" width="82" height="5" fill="#0F385C"/>
+<!-- section: skills, as pills -->
+<rect x="104" y="176" width="40" height="7" fill="#0F7A52"/>
+<rect x="104" y="190" width="34" height="12" rx="6" fill="#CFE4DC"/><rect x="142" y="190" width="28" height="12" rx="6" fill="#CFE4DC"/><rect x="174" y="190" width="38" height="12" rx="6" fill="#CFE4DC"/>
+<!-- pointing hand: palm dot, index finger and thumb; sleeve runs off the right edge -->
+<path d="M256 150C284 158 306 164 340 166" fill="none" stroke="#0F7A52" stroke-width="36" stroke-linecap="round"/>
+<circle cx="252" cy="148" r="18" fill="#CCB8A5"/>
+<path d="M240 142L220 140M246 136L248 130" stroke="#CCB8A5" stroke-width="11" stroke-linecap="round"/>
+</svg>
