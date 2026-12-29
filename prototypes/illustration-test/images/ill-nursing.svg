@@ -29,7 +29,8 @@
 </g>
 <!-- Nurse: faces left, leans in, holds the patient's wrist (key action) -->
 <g id="nurse" transform="translate(500 120) scale(1.25)">
-  <path d="M-31 240L-27 52A26 26 0 0 1 25 52L27 240Z" fill="#0F7A52"/>
+  <path d="M-23 114H25V250H3L1 150L-3 250H-23Z" fill="#0B5C3E"/>
+    <path d="M-31 120L-27 52A26 26 0 0 1 25 52L27 120Z" fill="#0F7A52"/>
   <circle r="24" fill="#CCB8A5"/>
   <path d="M-21 -14A25 25 0 1 1 21 13C9 11 3 2 1 -9C-6 -6 -14 -8 -21 -14Z" fill="#484949"/>
   <circle cx="7" cy="4" r="5" fill="#CCB8A5"/>

@@ -21,7 +21,8 @@
 <!-- Worker: faces right, hard hat, hi-vis vest -->
 <g id="worker">
   <g transform="translate(296 150) scale(1.3)">
-    <path d="M-27 200L-25 52A26 26 0 0 1 27 52L31 200Z" fill="#F47738"/>
+    <path d="M-23 114H25V250H3L1 150L-3 250H-23Z" fill="#0F385C"/>
+    <path d="M-27 120L-25 52A26 26 0 0 1 27 52L31 120Z" fill="#F47738"/>
     <rect x="-27" y="96" width="56" height="8" fill="#F4F8FB"/>
     <circle cx="-25" cy="14" r="9" fill="#0F385C"/>
     <circle r="24" fill="#B39477"/>

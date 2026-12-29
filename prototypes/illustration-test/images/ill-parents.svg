@@ -11,7 +11,7 @@
 <!-- Parent: faces right, leans in, points at the screen -->
 <g id="parent">
   <g transform="translate(222 160) rotate(6) scale(1.35)">
-    <path d="M-27 190L-25 52A26 26 0 0 1 27 52L31 190Z" fill="#FFDD00"/>
+    <path d="M-27 124L-25 52A26 26 0 0 1 27 52L31 124Z" fill="#FFDD00"/>
     <circle cx="-19" cy="-21" r="10" fill="#0F385C"/>
     <circle r="24" fill="#B39477"/>
     <path d="M23 -9A25 25 0 0 0 -25 3C-8 7 6 0 13 -13C16 -11 19 -10 23 -9Z" fill="#0F385C"/>
@@ -23,12 +23,14 @@
 <!-- Young person: faces left, holds the laptop -->
 <g id="young-person">
   <g transform="translate(476 196) rotate(-5) scale(1.15)">
-    <path d="M-31 190L-27 52A26 26 0 0 1 25 52L27 190Z" fill="#0F7A52"/>
+    <path d="M-31 124L-27 52A26 26 0 0 1 25 52L27 124Z" fill="#0F7A52"/>
     <circle r="24" fill="#F4D7D7"/>
     <g fill="#7A3C1C"><circle cx="23" cy="11" r="9"/><circle cx="27" cy="-2" r="10"/><circle cx="23" cy="-15" r="10"/><circle cx="12" cy="-25" r="10"/><circle cx="-2" cy="-28" r="10"/><circle cx="-15" cy="-22" r="9"/><path d="M26 6L20 -20L-12 -24L-17 -17C-12 -6 -2 1 9 1L14 12Z"/></g>
     <circle cx="9" cy="6" r="5" fill="#F4D7D7"/>
   </g>
 </g>
+<!-- Front: sofa seat, in front of them from the hip down -->
+<rect x="70" y="318" width="520" height="84" rx="20" fill="#0F385C"/>
 <!-- Key action: the laptop they share -->
 <rect x="300" y="196" width="128" height="88" rx="6" fill="#0F385C"/>
 <rect x="308" y="204" width="112" height="72" fill="#F4F8FB"/>
