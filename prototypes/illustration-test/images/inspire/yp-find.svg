@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A young person reaching up to take a job advert off a notice board.</title>
+<!-- floor -->
+<rect x="0" y="212" width="320" height="28" fill="#8EB8DC"/>
+<!-- notice board -->
+<rect x="164" y="22" width="140" height="132" rx="4" fill="#1D70B8"/>
+<g>
+  <rect x="226" y="34" width="34" height="42" fill="#FFFFFF"/><rect x="232" y="44" width="22" height="5" fill="#0F385C"/><rect x="232" y="54" width="16" height="4" fill="#8EB8DC"/>
+  <rect x="268" y="40" width="26" height="30" fill="#FFDD00"/><rect x="273" y="48" width="16" height="4" fill="#0F385C"/>
+  <rect x="200" y="90" width="36" height="46" fill="#FFFFFF"/><rect x="206" y="100" width="22" height="5" fill="#0F385C"/><rect x="206" y="110" width="18" height="4" fill="#8EB8DC"/>
+  <rect x="246" y="86" width="44" height="34" fill="#D2E2F1"/><rect x="252" y="94" width="28" height="5" fill="#0F385C"/>
+  <circle cx="243" cy="34" r="3" fill="#0F385C"/><circle cx="218" cy="90" r="3" fill="#0F385C"/><circle cx="281" cy="40" r="3" fill="#0F385C"/>
+</g>
+<!-- the advert being taken: the accent, tilted as it comes off the board -->
+<g transform="rotate(-14 182 64)">
+  <rect x="166" y="40" width="34" height="44" fill="#00FFE0"/>
+  <rect x="172" y="50" width="22" height="5" fill="#0F385C"/><rect x="172" y="60" width="16" height="4" fill="#0F385C"/>
+</g>
+<g id="young-person">
+<path d="M139.2 104.3C140 122 138 132 136 138" fill="none" stroke="#F47738" stroke-width="13.2" stroke-linecap="round"/><circle cx="136" cy="138" r="6.6" fill="#99704A"/>
+<path d="M135.7 137.8L132 174L120 204" fill="none" stroke="#0F385C" stroke-width="14.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M115.2 204H133.2A3.6 3.6 0 0 1 133.2 211.2H115.2Z" fill="#0F385C"/>
+<path d="M145.3 139.1L150 174L154 202" fill="none" stroke="#0F385C" stroke-width="14.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M149.2 202H167.2A3.6 3.6 0 0 1 167.2 209.2H149.2Z" fill="#0F385C"/>
+<g transform="translate(140 142) rotate(8) scale(0.6 0.6)"><path d="M-26 0L-24 -68A25 25 0 0 1 26 -68L30 0Z" fill="#F47738"/><g transform="translate(0 -122)"><g transform="scale(-1 1)"><path d="M-10 -26C10 -34 30 -18 29 4C28 16 26 20 26 30C24 46 -12 46 -16 28C-17 22 -14 20 -16 14Z" fill="#CA357C"/><path d="M-10 -24A25 25 0 0 0 -11 23C0 14 5 0 1 -14Z" fill="#99704A"/></g></g></g>
+<path d="M151.1 106C156 92 164 82 172 72" fill="none" stroke="#F7996A" stroke-width="13.2" stroke-linecap="round"/><circle cx="172" cy="72" r="6.6" fill="#99704A"/>
+</g>
+</svg>

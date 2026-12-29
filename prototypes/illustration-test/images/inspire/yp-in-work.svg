@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A new starter who uses a wheelchair shaking hands with a colleague at work.</title>
+<!-- window: an arch, the round meeting the square -->
+<path d="M206 152V70A50 50 0 0 1 306 70V152Z" fill="#8EB8DC"/>
+<path d="M218 152V74A38 38 0 0 1 294 74V152Z" fill="#F4F8FB"/>
+<!-- desk with a laptop: their new workplace -->
+<rect x="216" y="152" width="96" height="8" fill="#0F385C"/>
+<rect x="224" y="160" width="8" height="58" fill="#0F385C"/><rect x="296" y="160" width="8" height="58" fill="#0F385C"/>
+<rect x="246" y="122" width="44" height="30" rx="3" fill="#0F385C"/><rect x="250" y="126" width="36" height="22" fill="#D2E2F1"/>
+<!-- floor -->
+<rect x="0" y="216" width="320" height="24" fill="#8EB8DC"/>
+<!-- new starter in a wheelchair, faces right (from the skill's parts, head r=24 scaled .6) -->
+<g id="new-starter" transform="translate(84 110) scale(.6)">
+  <path d="M-10 104H50L68 160" fill="none" stroke="#0F385C" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M54 164H78C87 164 92 169 92 178H58Z" fill="#7A3C1C"/>
+  <path d="M-26 116L-24 52A25 25 0 0 1 26 52L22 116Z" fill="#FFDD00"/>
+  <!-- staff badge: the accent -->
+  <rect x="4" y="66" width="14" height="18" rx="2" fill="#00FFE0"/>
+  <circle cx="-4" cy="138" r="48" fill="#16548A"/><circle cx="-4" cy="138" r="8" fill="#5694CA"/>
+  <circle cx="54" cy="175" r="13" fill="#16548A"/>
+  <circle r="24" fill="#99704A"/>
+  <path d="M21 -14A25 25 0 1 0 -21 13C-9 11 -3 2 -1 -9C6 -6 14 -8 21 -14Z" fill="#0F385C"/>
+  <circle cx="-7" cy="4" r="5" fill="#99704A"/>
+  <path d="M6 58C14 86 40 92 90 66" fill="none" stroke="#FFE640" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="90" cy="66" r="11" fill="#99704A"/>
+</g>
+<g id="colleague">
+<path d="M184.1 110.4C190 128 192 138 194 142" fill="none" stroke="#1D70B8" stroke-width="13.2" stroke-linecap="round"/><circle cx="194" cy="142" r="6.6" fill="#F4D7D7"/>
+<path d="M186.4 143.9L186 182L190 210" fill="none" stroke="#0F385C" stroke-width="14.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194.8 210H176.8A3.6 3.6 0 0 0 176.8 217.2H194.8Z" fill="#0F385C"/>
+<path d="M176.8 144.9L174 182L168 210" fill="none" stroke="#0F385C" stroke-width="14.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172.8 210H154.8A3.6 3.6 0 0 0 154.8 217.2H172.8Z" fill="#0F385C"/>
+<g transform="translate(182 148) rotate(-6) scale(-0.6 0.6)"><path d="M-26 0L-24 -68A25 25 0 0 1 26 -68L30 0Z" fill="#1D70B8"/><g transform="translate(0 -122)"><circle r="24" fill="#F4D7D7"/><path d="M-22 -4C-20 2 -16 6 -8 8C2 10 12 8 23 6C24 22 14 32 1 32C-14 32 -24 18 -22 -4Z" fill="#F47738"/><circle cx="-9" cy="1" r="5" fill="#F4D7D7"/><g fill="#0F385C"><circle cx="8" cy="-3" r="6"/><circle cx="22" cy="-3" r="5"/><rect x="-8" y="-5" width="28" height="3"/></g></g></g>
+<path d="M172.1 111.6C160 130 148 142 140 150" fill="none" stroke="#5694CA" stroke-width="13.2" stroke-linecap="round"/><circle cx="140" cy="150" r="6.6" fill="#F4D7D7"/>
+</g>
+</svg>
