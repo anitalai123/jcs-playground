@@ -1,14 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 402" width="343" height="201" role="img" aria-labelledby="t">
 <title id="t">A construction worker in a hard hat laying a brick on a wall, with a crane and scaffolding behind.</title>
 <!-- No background rectangle: this sits on the #1D70B8 hero band -->
+<!-- Back: the dot as a large framing circle behind the worker -->
+<circle cx="330" cy="200" r="170" fill="#5694CA"/>
 <!-- Back: crane -->
-<rect x="540" y="40" width="22" height="362" fill="#5694CA"/>
-<rect x="300" y="40" width="370" height="18" fill="#5694CA"/>
-<rect x="398" y="58" width="5" height="96" fill="#16548A"/>
-<rect x="372" y="152" width="58" height="22" fill="#8EB8DC"/>
+<rect x="540" y="40" width="22" height="362" fill="#8EB8DC"/>
+<rect x="300" y="40" width="370" height="18" fill="#8EB8DC"/>
+<rect x="398" y="58" width="5" height="80" fill="#0F385C"/>
+<circle cx="400.5" cy="142" r="9" fill="#0F385C"/>
+<rect x="370" y="150" width="62" height="24" rx="4" fill="#D2E2F1"/>
 <!-- Middle: building under scaffolding -->
-<rect x="40" y="120" width="250" height="282" fill="#8EB8DC"/>
-<path d="M70 150H120V200H70ZM150 150H200V200H150ZM70 236H120V286H70ZM150 236H200V286H150Z" fill="#D2E2F1"/>
+<rect x="40" y="120" width="250" height="282" fill="#D2E2F1"/>
+<path d="M70 200V170A25 25 0 0 1 120 170V200ZM150 200V170A25 25 0 0 1 200 170V200ZM70 286V256A25 25 0 0 1 120 256V286ZM150 286V256A25 25 0 0 1 200 256V286Z" fill="#8EB8DC"/>
 <path d="M36 110H46V402H36ZM160 110H170V402H160ZM284 110H294V402H284ZM36 212H294V222H36ZM36 300H294V310H36Z" fill="#16548A"/>
 <!-- Middle: brick wall, top row nearly done, on mortar -->
 <path d="M508 266H650V402H380V298H508Z" fill="#CECECE"/>

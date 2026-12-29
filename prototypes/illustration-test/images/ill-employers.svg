@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 402" width="343" height="201" role="img" aria-labelledby="t">
 <title id="t">An employer outside a small shop handing a staff pass to a new member of staff.</title>
 <!-- No background rectangle: this sits on the #1D70B8 hero band -->
-<!-- Back: shop front with awning, window and door -->
+<!-- Back: shop front -->
 <rect x="30" y="60" width="626" height="342" fill="#5694CA"/>
+<!-- Back: awning with a scalloped edge, built from dots -->
 <rect x="20" y="52" width="646" height="44" fill="#0F385C"/>
-<path d="M70 130H300V402H70Z" fill="#8EB8DC"/>
-<path d="M180 130H190V402H180ZM70 260H300V270H70Z" fill="#5694CA"/>
-<rect x="420" y="130" width="140" height="272" fill="#16548A"/>
-<circle cx="440" cy="270" r="8" fill="#D2E2F1"/>
+<g fill="#0F385C"><circle cx="36" cy="96" r="16"/><circle cx="68" cy="96" r="16"/><circle cx="100" cy="96" r="16"/><circle cx="132" cy="96" r="16"/><circle cx="164" cy="96" r="16"/><circle cx="196" cy="96" r="16"/><circle cx="228" cy="96" r="16"/><circle cx="260" cy="96" r="16"/><circle cx="292" cy="96" r="16"/><circle cx="324" cy="96" r="16"/><circle cx="356" cy="96" r="16"/><circle cx="388" cy="96" r="16"/><circle cx="420" cy="96" r="16"/><circle cx="452" cy="96" r="16"/><circle cx="484" cy="96" r="16"/><circle cx="516" cy="96" r="16"/><circle cx="548" cy="96" r="16"/><circle cx="580" cy="96" r="16"/><circle cx="612" cy="96" r="16"/><circle cx="644" cy="96" r="16"/></g>
+<!-- Back: arched shop window and a square door, the round against the square -->
+<path d="M80 402V230A105 105 0 0 1 290 230V402Z" fill="#8EB8DC"/>
+<path d="M180 128H190V402H180Z" fill="#5694CA"/>
+<rect x="420" y="140" width="140" height="262" fill="#16548A"/>
+<circle cx="440" cy="276" r="8" fill="#D2E2F1"/>
 <!-- Employer: faces right, glasses and beard -->
 <g id="employer">
   <g transform="translate(222 150) scale(1.3)">
@@ -29,12 +32,12 @@
   </g>
   <path d="M475 234C470 290 420 300 384 282" fill="none" stroke="#F7996A" stroke-width="28" stroke-linecap="round"/>
 </g>
-<!-- Key action: the staff pass on its lanyard -->
+<!-- Key action: the staff pass on its lanyard, round photo -->
 <path d="M332 232L346 254M332 232L374 254" fill="none" stroke="#0F385C" stroke-width="5"/>
 <rect x="336" y="250" width="48" height="62" rx="5" fill="#FFFFFF"/>
 <rect x="336" y="250" width="48" height="14" rx="5" fill="#00FFE0"/>
-<rect x="346" y="272" width="16" height="18" fill="#8EB8DC"/>
-<path d="M346 296H374V302H346Z" fill="#8EB8DC"/>
+<circle cx="360" cy="281" r="10" fill="#8EB8DC"/>
+<path d="M346 298H374V304H346Z" fill="#8EB8DC"/>
 <!-- Hands over the pass and lanyard -->
 <circle cx="330" cy="232" r="14.5" fill="#F4D7D7"/>
 <circle cx="384" cy="282" r="14" fill="#99704A"/>

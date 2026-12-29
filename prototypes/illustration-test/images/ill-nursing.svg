@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 402" width="343" height="201" role="img" aria-labelledby="t">
 <title id="t">A nurse checking the pulse of a patient sitting up in a hospital bed.</title>
 <!-- No background rectangle: this sits on the #1D70B8 hero band -->
-<!-- Back: ward window -->
-<path d="M330 402V80A40 40 0 0 1 370 40H620A40 40 0 0 1 660 80V402Z" fill="#5694CA"/>
-<path d="M352 62H486V200H352ZM504 62H638V200H504ZM352 218H486V402H352ZM504 218H638V402H504Z" fill="#8EB8DC"/>
+<!-- Back: the dot as a large framing circle behind the action -->
+<circle cx="440" cy="196" r="180" fill="#5694CA"/>
+<!-- Back: round ward clock -->
+<circle cx="560" cy="100" r="34" fill="#F4F8FB"/>
+<rect x="558" y="78" width="5" height="24" fill="#0F385C"/><rect x="558" y="98" width="20" height="5" fill="#0F385C"/>
 <!-- Middle: heart monitor on a stand, the one accent -->
 <rect x="96" y="150" width="10" height="252" fill="#16548A"/>
 <rect x="40" y="70" width="122" height="88" rx="8" fill="#0F385C"/>
@@ -33,6 +35,7 @@
   <circle cx="7" cy="4" r="5" fill="#CCB8A5"/>
   <path d="M-14 44C-16 70 -6 84 0 84C6 84 16 70 14 44" fill="none" stroke="#0F385C" stroke-width="4"/>
   <circle cy="88" r="5" fill="#F4F8FB"/>
+  <circle cx="13" cy="72" r="6" fill="#F4F8FB"/>
   <path d="M-12 58C-24 120 -70 140 -118 136" fill="none" stroke="#4B9B7D" stroke-width="22" stroke-linecap="round"/>
   <circle cx="-118" cy="136" r="11" fill="#CCB8A5"/>
 </g>
