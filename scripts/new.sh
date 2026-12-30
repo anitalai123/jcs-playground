@@ -26,7 +26,7 @@ marker = f"<!-- category:{cat}:end -->"
 def entry(href, title, pad):
     t = html.escape(title)
     return (f'{pad}<h3 class="govuk-heading-m">{t}</h3>\n'
-            f'{pad}<a href="{href}" role="button" draggable="false" class="govuk-button" data-module="govuk-button">\n'
+            f'{pad}<a href="{href}" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">\n'
             f'{pad}  Go<span class="govuk-visually-hidden"> to {t}</span>\n'
             f'{pad}</a>\n')
 
@@ -42,7 +42,7 @@ else:
     if not button:
         # Empty row: give it its button
         new = re.sub(r' *<p class="govuk-body jcs-row__empty">.*?</p>\n',
-            f'{pad}  <a href="{name}/" role="button" draggable="false" class="govuk-button jcs-row__button" data-module="govuk-button" data-title="{html.escape(title)}">\n'
+            f'{pad}  <a href="{name}/" role="button" draggable="false" class="govuk-button govuk-button--secondary jcs-row__button" data-module="govuk-button" data-title="{html.escape(title)}">\n'
             f'{pad}    Go<span class="govuk-visually-hidden"> to {html.escape(title)}</span>\n'
             f'{pad}  </a>\n', row.group(0), count=1)
     else:
