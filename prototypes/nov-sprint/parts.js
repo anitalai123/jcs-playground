@@ -68,8 +68,7 @@ const parts = {
                 <li class="jcs-mega-menu__item--with-icon"><img src="/menu-shared/images/chat-icon.svg" width="49" height="40" alt="" aria-hidden="true"><a class="govuk-link jcs-mega-menu__link" href="#">Chat with AI work assistant</a></li>
               </ul>
             </div>
-            <!-- Employer links, version 2: their own group, in line with Not sure where to start, under Get support -->
-            <div class="govuk-grid-column-one-third jcs-mega-menu__spacer" data-menu-version="2" aria-hidden="true"></div>
+            <!-- Employer links, version 2: their own group, next to Not sure where to start -->
             <div class="govuk-grid-column-one-third jcs-mega-menu__employers-group" data-menu-version="2">
               <h2 class="govuk-heading-s govuk-!-margin-bottom-4">For employers</h2>
               <ul class="govuk-list">

@@ -95,8 +95,6 @@
 }
 /* Employer link, version 2: a group under Get support. The list above already leaves the 30px row gap. */
 .jcs-mega-menu__employers-group { margin-top: 0; }
-.jcs-mega-menu__spacer { min-height: 1px; }
-@media (max-width: 40.0525em) { .jcs-mega-menu__spacer { display: none; } }
 /* Keep "Chat with AI work assistant" on one line beside its icon. On narrow desktops it runs into the
    empty middle column rather than wrapping. */
 .jcs-mega-menu__item--with-icon .jcs-mega-menu__link { white-space: nowrap; }
