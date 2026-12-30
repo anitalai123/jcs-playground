@@ -2,13 +2,13 @@
 
 ## Choose the type
 
-| Need | Type | Example file |
+| Need | Type | Official sheet to look at |
 |---|---|---|
-| Help someone do a task | Information-led: object, screen or hand. The process is the star | `assets/examples/build-a-cv.svg` |
-| Show support or a relationship | Character-led: two people and one shared action | `assets/examples/work-coach-meeting.svg` |
-| Motivate, on a landing page or hero | Inspiring: movement along a diagonal | `assets/examples/next-step-hero.svg` |
-| Explain a sequence | A set of panels with the same viewBox, palette and scale | |
-| Show one thing simply | A standalone object, or one object in a simple context, such as a calendar page being turned | |
+| Help someone do a task | Information-led: object, screen or hand. The process is the star | `sheet-objects-and-props.png`, `sheet-hands-and-gestures.png` |
+| Show support or a relationship | Character-led: two people and one shared action | `sheet-characters.png` |
+| Motivate, on a landing page or hero | Inspiring: movement along a diagonal | `sheet-illustration-examples.png`, `sheet-layout-of-a-scene.png` |
+| Explain a sequence | A set of panels with the same viewBox, palette and scale | `sheet-illustration-examples.png` |
+| Show one thing simply | A standalone object, or one object in a simple context, such as a calendar page being turned | `sheet-objects-and-props.png`, `sheet-dot-use-examples.png` |
 
 GDS places each illustration on a scale from inform to inspire (https://brand.design-system.service.gov.uk/illustration/illustration-principles/). Inform shows the process of completing a task. Inspire tells a story. Decide where yours sits before you start: it sets how much movement and emotion it needs.
 

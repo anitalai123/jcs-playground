@@ -52,12 +52,12 @@ If the designer explicitly asked for one, make it, and give it a real job.
 
 View images, not just text. This matters more than any written rule.
 
-- If `references/official/` exists, open `sheet-overview.png` (the dot plus a GOV.UK button, and how they combine), `sheet-characters.png`, `sheet-incorrect-approaches.png`, and the sheet closest to what you are making.
+- If `references/official/` is missing or empty, run `node scripts/fetch-references.mjs` before drawing. Do not ask first: it only downloads the official examples from the GDS brand site. If it fails, stop and tell the designer, with the error. Do not draw without the official examples.
+- Open `sheet-overview.png` (the dot plus a GOV.UK button, and how they combine), `sheet-characters.png`, `sheet-incorrect-approaches.png`, and the sheet closest to what you are making.
 - Open `sheet-dot-use-examples.png` too when the dot plays a big part.
-- If it does not, offer to run `node scripts/fetch-references.mjs` once. It downloads the official examples. Carry on without it if it fails.
-- Read `assets/parts.svg` and the closest file in `assets/examples/`. These were made for this skill. They are not GDS artwork.
+- Read `assets/parts.svg`, a kit of heads, arms and figures made for this skill. It is not GDS artwork.
 
-Learn the construction from the examples. Do not reuse the same scene.
+Learn the construction from the official examples, including the SVGs in `references/official/`. Do not reuse the same scene.
 
 Then read what you need:
 - `references/palette.md`: always
