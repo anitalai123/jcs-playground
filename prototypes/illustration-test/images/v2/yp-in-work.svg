@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A wheelchair user working at a desk while a colleague helps them.</title>
+<rect width="320" height="240" fill="#D2E2F1"/>
+<!-- COLLEAGUE, standing behind the desk, faces left, pointing at the screen -->
+<g transform="translate(280 86) scale(0.6)">
+  <path d="M-22 114H26V250H4L2 150L-2 250H-24Z" fill="#0F385C"/>
+  <path d="M-26 120L-24 52A25 25 0 0 1 26 52L30 120Z" fill="#0F7A52"/>
+  <circle r="24" fill="#F4D7D7"/>
+  <path d="M-22 -4C-20 2 -16 6 -8 8C2 10 12 8 23 6C24 22 14 32 1 32C-14 32 -24 18 -22 -4Z" fill="#7A3C1C" transform="scale(-1 1)"/>
+  <circle cx="9" cy="1" r="5" fill="#F4D7D7"/>
+  <g fill="#0F385C"><circle cx="-8" cy="-3" r="6"/><circle cx="-22" cy="-3" r="5"/><rect x="-20" y="-5" width="28" height="3"/></g>
+  <path d="M-6 60C-24 76 -44 80 -72 74" fill="none" stroke="#4B9B7D" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="-72" cy="74" r="11" fill="#F4D7D7"/>
+</g>
+<!-- screen on the desk -->
+<path d="M196 182H208V194H196Z" fill="#0F385C"/>
+<rect x="160" y="120" width="84" height="62" rx="6" fill="#0F385C"/>
+<rect x="166" y="126" width="72" height="50" rx="3" fill="#1D70B8"/>
+<path d="M174 136H214V142H174ZM174 150H226V155H174Z" fill="#F4F8FB"/>
+<!-- WHEELCHAIR USER, faces right, hands on the keyboard -->
+<g transform="translate(96 116) scale(0.66)">
+  <path d="M-10 104H50L68 160" fill="none" stroke="#16548A" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M54 164H78C87 164 92 169 92 178H58Z" fill="#0F385C"/>
+  <path d="M-26 116L-24 52A25 25 0 0 1 26 52L22 116Z" fill="#FFDD00"/>
+  <circle cx="-4" cy="138" r="48" fill="#0F385C"/><circle cx="-4" cy="138" r="8" fill="#8EB8DC"/>
+  <circle cx="54" cy="175" r="13" fill="#0F385C"/>
+  <circle r="24" fill="#99704A"/>
+  <g fill="#0F385C"><circle cx="-23" cy="11" r="9"/><circle cx="-27" cy="-2" r="10"/><circle cx="-23" cy="-15" r="10"/><circle cx="-12" cy="-25" r="10"/><circle cx="2" cy="-28" r="10"/><circle cx="15" cy="-22" r="9"/><path d="M-26 6L-20 -20L12 -24L17 -17C12 -6 2 1 -9 1L-14 12Z"/></g>
+  <circle cx="-9" cy="6" r="5" fill="#99704A"/>
+  <path d="M4 60C10 86 30 100 76 104" fill="none" stroke="#FFE640" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="76" cy="104" r="11" fill="#99704A"/>
+</g>
+<!-- desk, at the wheelchair user's elbow height -->
+<path d="M140 190H320V200H140Z" fill="#0F385C"/>
+<path d="M150 200H160V240H150ZM296 200H306V240H296Z" fill="#16548A"/>
+<!-- keyboard -->
+<path d="M140 184H186V190H140Z" fill="#5694CA"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A hand writing on a CV with a pencil.</title>
+<rect width="320" height="240" fill="#D2E2F1"/>
+<!-- CV page, runs off the bottom -->
+<g transform="rotate(-4 150 140)">
+  <path d="M66 26H226V250H66Z" fill="#FFFFFF"/>
+  <path d="M66 26H226V82H66Z" fill="#0F385C"/>
+  <!-- photo: a dot with a head and shoulders -->
+  <circle cx="98" cy="54" r="20" fill="#8EB8DC"/>
+  <circle cx="98" cy="49" r="8" fill="#99704A"/>
+  <path d="M84 68A14 12 0 0 1 112 68Z" fill="#FFDD00"/>
+  <path d="M128 44H204V52H128ZM128 60H180V66H128Z" fill="#FFFFFF"/>
+  <!-- lines of the CV -->
+  <path d="M86 102H170V110H86Z" fill="#1D70B8"/>
+  <path d="M86 122H206V128H86ZM86 138H196V144H86Z" fill="#8EB8DC"/>
+  <path d="M86 162H150V170H86Z" fill="#1D70B8"/>
+  <!-- the line being written: the accent -->
+  <path d="M86 182H180V190H86Z" fill="#00FFE0"/>
+</g>
+<!-- sleeve from the bottom right -->
+<path d="M206 186L250 160L330 220V250H260Z" fill="#F47738"/>
+<!-- pencil -->
+<path d="M246 120L182 180" stroke="#FFDD00" stroke-width="12" stroke-linecap="butt"/>
+<path d="M186 176L176 188L190 184Z" fill="#0F385C"/>
+<path d="M246 120L254 112" stroke="#F47738" stroke-width="12"/>
+<!-- hand -->
+<circle cx="218" cy="166" r="20" fill="#99704A"/>
+</svg>

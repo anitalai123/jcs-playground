@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A young person reading a signpost with arms pointing in different directions.</title>
+<rect width="320" height="240" fill="#D2E2F1"/>
+<!-- ground -->
+<path d="M0 226H320V240H0Z" fill="#8EB8DC"/>
+<!-- signpost: post topped with a dot -->
+<path d="M141 40H155V226H141Z" fill="#0F385C"/>
+<circle cx="148" cy="38" r="12" fill="#0F385C"/>
+<!-- arms: square at the post, round at the end they point to -->
+<path d="M155 58H232A16 16 0 0 1 232 90H155Z" fill="#1D70B8"/>
+<path d="M141 102H68A16 16 0 0 0 68 134H141Z" fill="#0F7A52"/>
+<path d="M155 146H214A16 16 0 0 1 214 178H155Z" fill="#00FFE0"/>
+<!-- YOUNG PERSON, faces left, pointing at the teal arm -->
+<g transform="translate(268 75) scale(0.62)">
+  <path d="M-22 114H26V244H4L2 150L-2 244H-24Z" fill="#0F385C"/>
+  <path d="M-34 244H-2V236H-24C-30 236 -34 239 -34 244ZM6 236H24V244H-6Z" fill="#484949"/>
+  <path d="M-26 120L-24 52A25 25 0 0 1 26 52L30 120Z" fill="#F47738"/>
+  <path d="M-10 -26C10 -34 30 -18 29 4C28 16 26 20 26 30C24 46 -12 46 -16 28C-17 22 -14 20 -16 14Z" fill="#54319F"/>
+  <path d="M-10 -24A25 25 0 0 0 -11 23C0 14 5 0 1 -14Z" fill="#99704A"/>
+  <path d="M-10 -26C-5 -28 0 -28 4 -26C6 -18 5 -10 4 -4C1 -12 -7 -17 -17 -18Z" fill="#7F65B7"/>
+  <path d="M-6 60C-20 84 -40 110 -62 128" fill="none" stroke="#F7996A" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="-62" cy="128" r="11" fill="#99704A"/>
+</g>
+</svg>

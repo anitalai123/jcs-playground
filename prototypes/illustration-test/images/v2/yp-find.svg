@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A hand holding a magnifying glass over a work briefcase.</title>
+<rect width="320" height="240" fill="#D2E2F1"/>
+<!-- briefcase: handle is a circle section -->
+<path d="M100 96V84A16 16 0 0 1 116 68H144A16 16 0 0 1 160 84V96" fill="none" stroke="#0F385C" stroke-width="12"/>
+<rect x="50" y="94" width="160" height="112" rx="12" fill="#1D70B8"/>
+<path d="M50 134H210V142H50Z" fill="#16548A"/>
+<rect x="120" y="126" width="20" height="24" rx="4" fill="#FFDD00"/>
+<!-- sleeve from the bottom right -->
+<path d="M236 194L262 170L330 230V250H280Z" fill="#7F65B7"/>
+<!-- magnifying glass: a dot -->
+<path d="M226 150L256 182" stroke="#0F385C" stroke-width="14" stroke-linecap="round"/>
+<circle cx="200" cy="120" r="44" fill="#0F385C"/>
+<circle cx="200" cy="120" r="32" fill="#00FFE0"/>
+<!-- hand on the handle -->
+<circle cx="248" cy="174" r="20" fill="#CCB8A5"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+<title id="t">A hand holding up a heart.</title>
+<!-- No background: sits on the green card -->
+<!-- sleeve from the bottom right, runs off the edge -->
+<path d="M66 82L122 138" stroke="#1D70B8" stroke-width="36"/>
+<!-- heart: two dots and a turned square -->
+<g fill="#F47738">
+  <circle cx="46" cy="36" r="17"/>
+  <circle cx="70" cy="36" r="17"/>
+  <rect x="-17" y="-17" width="34" height="34" transform="translate(58 48) rotate(45)"/>
+</g>
+<!-- hand holding the heart from below -->
+<circle cx="66" cy="82" r="18" fill="#99704A"/>
+</svg>

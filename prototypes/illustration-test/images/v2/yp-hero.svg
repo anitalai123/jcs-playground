@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 402" role="img" aria-labelledby="t">
+<title id="t">A young person climbing steps towards an open, lit doorway, helped up by someone at the top.</title>
+<!-- No background: sits on the primary blue hero band -->
+<!-- steps: getting lighter towards the door -->
+<path d="M140 368H686V402H140Z" fill="#16548A"/>
+<path d="M240 334H686V368H240Z" fill="#5694CA"/>
+<path d="M340 300H686V334H340Z" fill="#8EB8DC"/>
+<path d="M450 266H686V300H450Z" fill="#D2E2F1"/>
+<!-- doorway: arch is a circle section -->
+<path d="M550 266V96A60 60 0 0 1 670 96V266Z" fill="#0F385C"/>
+<path d="M566 266V96A44 44 0 0 1 654 96V266Z" fill="#FFDD00"/>
+
+<!-- HELPER on the top step, faces left, reaches down to help -->
+<g transform="translate(480 77) scale(0.8)">
+  <!-- legs -->
+  <path d="M-22 114H26V236H4L2 150L-2 236H-24Z" fill="#0F385C"/>
+  <path d="M-34 236H-2V228H-24C-30 228 -34 231 -34 236ZM6 228H24V236H-6Z" fill="#484949"/>
+  <!-- torso -->
+  <path d="M-26 120L-24 52A25 25 0 0 1 26 52L30 120Z" fill="#0F7A52"/>
+  <!-- head: bun, faces left -->
+  <circle cx="19" cy="-21" r="10" fill="#484949"/>
+  <circle r="24" fill="#CCB8A5"/>
+  <path d="M-23 -9A25 25 0 0 1 25 3C8 7 -6 0 -13 -13C-16 -11 -19 -10 -23 -9Z" fill="#484949"/>
+  <circle cx="10" cy="7" r="5" fill="#CCB8A5"/>
+  <!-- arm reaching down to the young person -->
+  <path d="M-8 60C-30 80 -50 110 -88 152" fill="none" stroke="#4B9B7D" stroke-width="22" stroke-linecap="round"/>
+</g>
+
+<!-- YOUNG PERSON mid-step, faces right -->
+<g transform="translate(320 145) scale(0.8)">
+  <!-- rucksack behind the back -->
+  <rect x="-48" y="44" width="34" height="62" rx="12" fill="#0F385C"/>
+  <!-- back leg, straight down to the lower step -->
+  <path d="M-10 112L-36 236" fill="none" stroke="#0F385C" stroke-width="26" stroke-linecap="round"/>
+  <path d="M-52 230H-26V237H-46C-50 237 -52 234 -52 230Z" fill="#F3F3F3"/>
+  <!-- front leg, bent, foot up on the next step -->
+  <path d="M10 112L50 150V194" fill="none" stroke="#16548A" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 188H62C70 188 74 191 74 194H40Z" fill="#F3F3F3"/>
+  <!-- back arm swinging -->
+  <path d="M-12 60C-24 80 -30 96 -34 116" fill="none" stroke="#B7592A" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="-34" cy="116" r="11" fill="#99704A"/>
+  <!-- torso -->
+  <path d="M-26 120L-24 52A25 25 0 0 1 26 52L30 120Z" fill="#F47738"/>
+  <!-- rucksack strap: the one accent -->
+  <path d="M-6 30L-14 110" stroke="#00FFE0" stroke-width="7" stroke-linecap="round"/>
+  <!-- head: short hair, faces right -->
+  <circle r="24" fill="#99704A"/>
+  <path d="M20 -15A25 25 0 1 0 -21 13C-8 11 -3 3 -2 -7C6 -5 14 -8 20 -15Z" fill="#0F385C"/>
+  <circle cx="-7" cy="4" r="5" fill="#99704A"/>
+  <!-- front arm reaching up to the helper -->
+  <path d="M10 60C40 76 70 74 112 66" fill="none" stroke="#F7996A" stroke-width="22" stroke-linecap="round"/>
+</g>
+<!-- the two hands meet -->
+<circle cx="416" cy="198" r="9" fill="#CCB8A5"/>
+<circle cx="404" cy="198" r="9" fill="#99704A"/>
+</svg>

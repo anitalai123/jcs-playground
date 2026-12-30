@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t">
+<title id="t">A hand lowering a block onto a stack of building blocks.</title>
+<rect width="320" height="240" fill="#D2E2F1"/>
+<!-- ground -->
+<path d="M0 226H320V240H0Z" fill="#8EB8DC"/>
+<!-- bottom: an arch block, the arch a half dot -->
+<path d="M70 166H220V226H175A30 30 0 0 0 115 226H70Z" fill="#0F385C"/>
+<!-- middle block -->
+<path d="M92 118H190V166H92Z" fill="#1D70B8"/>
+<!-- the new block, being lowered into place -->
+<g transform="rotate(-6 150 82)">
+  <path d="M112 62H180V106H112Z" fill="#FFDD00"/>
+</g>
+<!-- sleeve from the top right, runs off the edge -->
+<path d="M176 52L232 -10H300L210 84Z" fill="#0F7A52"/>
+<!-- hand gripping the block -->
+<circle cx="190" cy="68" r="18" fill="#B39477"/>
+</svg>

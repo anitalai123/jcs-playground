@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+<title id="t">A hand holding up a megaphone.</title>
+<!-- No background: sits on the blue card -->
+<!-- sleeve from the bottom, runs off the edge -->
+<path d="M46 86L38 124" stroke="#F47738" stroke-width="22"/>
+<!-- handle -->
+<path d="M48 64L46 84" stroke="#0F385C" stroke-width="9" stroke-linecap="round"/>
+<!-- megaphone: mouthpiece, cone and rim -->
+<rect x="14" y="48" width="16" height="22" rx="6" fill="#0F385C"/>
+<path d="M28 50L78 26V92L28 68Z" fill="#FFFFFF"/>
+<rect x="74" y="22" width="11" height="74" rx="5.5" fill="#FFDD00"/>
+<!-- hand on the handle -->
+<circle cx="46" cy="86" r="11" fill="#B39477"/>
+<!-- sound: sections of circles -->
+<path d="M94 46A18 18 0 0 1 94 72" fill="none" stroke="#00FFE0" stroke-width="6" stroke-linecap="round"/>
+<path d="M104 36A32 32 0 0 1 104 82" fill="none" stroke="#00FFE0" stroke-width="6" stroke-linecap="round"/>
+</svg>
