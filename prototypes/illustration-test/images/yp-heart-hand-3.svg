@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+<title id="t">An open hand, palm up, offering a heart.</title>
+<!-- sleeve, runs off the left edge -->
+<path d="M-12 72L6 66L16 98L-6 106Z" fill="#16548A"/>
+<!-- cuff: a tilted block that ends the sleeve -->
+<path d="M3 66L19.5 61L28.75 93.75L13.75 98.75Z" fill="#0F385C"/>
+<!-- hand, palm up, tilted: knuckles by the cuff, long fingers reaching up and right, rounded tip -->
+<path d="M21 66C28 62 34 58 40 58C47 58 60 63 74 70L104 59A4.5 4.5 0 0 1 108.5 67L86 85C82 88 78 89 74 89L52 88C44 87 36 89 27 91Z" fill="#B39477"/>
+<!-- crease where the thumb lies across the palm -->
+<path d="M50 73L80 75C83 75.2 84.5 76.5 84 79" stroke="#99704A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<!-- heart: two dots and a turned square, held above the palm -->
+<g fill="#F47738">
+  <circle cx="64.1" cy="22.1" r="14"/>
+  <circle cx="83.9" cy="22.1" r="14"/>
+  <rect x="-14" y="-14" width="28" height="28" transform="translate(74 32) rotate(45)"/>
+</g>
+</svg>
