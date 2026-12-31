@@ -592,4 +592,12 @@ html { scroll-behavior: smooth; }
   .govuk-service-navigation__inlining-container > .govuk-service-navigation__container { flex: 1; }
   .govuk-service-navigation__container > .govuk-language-navigation { order: 3; margin: 0 0 0 auto; padding-left: 30px; }
 }
+
+/* Employer link option 5: Sign in (plain label), then Jobseekers and Employers links, in the header */
+.jcs-header__sign-in-group { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 15px; color: #fff; }
+.jcs-header__sign-in-label { font-family: "GDS Transport", arial, sans-serif; font-size: 1.1875rem; font-weight: 400; }
+@media (max-width: 40.0525em) {
+  .jcs-header__sign-in-group { justify-content: flex-end; gap: 0 10px; }
+  .jcs-header__sign-in-label { flex-basis: 100%; text-align: right; font-size: 1rem; }
+  .jcs-header__sign-in-group .jcs-header__sign-in { font-size: 1rem; }
 }
