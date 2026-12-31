@@ -82,6 +82,14 @@ const parts = {
     <!-- Other UK career services: a thin strip along the bottom of the menu, hairline above (content width).
          Title and links on one line. -->
     <div class="jcs-mega-menu__strip">
+      <!-- Employer links, version 4: a strip of their own above Other UK career services, same structure, own hairline -->
+      <div class="govuk-width-container jcs-mega-menu__strap" data-menu-version="4">
+        <h2 class="jcs-mega-menu__strap-title">For employers</h2>
+        <ul class="jcs-mega-menu__strap-list">
+          <li><a class="govuk-link jcs-mega-menu__link" href="#">Advertise a job</a></li>
+          <li><a class="govuk-link jcs-mega-menu__link" href="#">Employer portal</a></li>
+        </ul>
+      </div>
       <div class="govuk-width-container jcs-mega-menu__strap">
         <h2 class="jcs-mega-menu__strap-title">Other UK career services</h2>
         <ul class="jcs-mega-menu__strap-list">
@@ -104,14 +112,6 @@ const parts = {
             <li><a class="govuk-link jcs-mega-menu__link" href="#">Employer portal</a></li>
           </ul>
         </div>
-      </div>
-      <!-- Employer links, version 4: a strip of their own under Other UK career services, same structure, own hairline -->
-      <div class="govuk-width-container jcs-mega-menu__strap" data-menu-version="4">
-        <h2 class="jcs-mega-menu__strap-title">For employers</h2>
-        <ul class="jcs-mega-menu__strap-list">
-          <li><a class="govuk-link jcs-mega-menu__link" href="#">Advertise a job</a></li>
-          <li><a class="govuk-link jcs-mega-menu__link" href="#">Employer portal</a></li>
-        </ul>
       </div>
     </div>
     </div>

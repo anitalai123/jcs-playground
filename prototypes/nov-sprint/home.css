@@ -96,7 +96,8 @@
 /* Employer link, version 2: a group under Get support. The list above already leaves the 30px row gap. */
 .jcs-mega-menu__employers-group { margin-top: 0; }
 /* Version 4: Not sure where to start and its chat link on one line; For employers gets a strip of its own */
-html[data-jcs-menu="4"] .jcs-mega-menu__start { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 20px; margin-bottom: 20px; }
+/* ...in a light grey box with rounded corners, its left edge in line with the menu content */
+html[data-jcs-menu="4"] .jcs-mega-menu__start { box-sizing: border-box; width: auto; max-width: calc(100% - 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 5px 20px; margin: 0 15px 20px 25px; padding: 15px 20px; border-radius: 8px; background: #e8eaeb; }
 html[data-jcs-menu="4"] .jcs-mega-menu__start > h2 { margin-bottom: 0 !important; }
 html[data-jcs-menu="4"] .jcs-mega-menu__start > ul { margin-bottom: 0; }
 html[data-jcs-menu="4"] .jcs-mega-menu__start li { margin-bottom: 0; }
