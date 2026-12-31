@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 402" role="img" aria-labelledby="t">
+<title id="t">An employer outside their workplace hands a staff pass to a new member of staff.</title>
+<!-- No background: sits on the primary blue hero band -->
+<!-- Back: workplace front, an arched doorway against a square window -->
+<rect x="40" y="60" width="606" height="342" fill="#5694CA"/>
+<path d="M76 402V190A84 84 0 0 1 244 190V402Z" fill="#16548A"/>
+<path d="M96 402V190A64 64 0 0 1 224 190V402Z" fill="#0F385C"/>
+<rect x="400" y="100" width="210" height="150" fill="#D2E2F1"/>
+<rect x="501" y="100" width="8" height="150" fill="#8EB8DC"/>
+<rect x="400" y="171" width="210" height="8" fill="#8EB8DC"/>
+
+<!-- EMPLOYER, a wheelchair user, faces right -->
+<g id="employer" transform="translate(200 150) scale(1.35)">
+  <path d="M-10 104H50L68 160" fill="none" stroke="#0F385C" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M54 164H78C87 164 92 169 92 178H58Z" fill="#484949"/>
+  <path d="M-26 116L-24 52A25 25 0 0 1 26 52L22 116Z" fill="#FFDD00"/>
+  <circle cx="-4" cy="138" r="48" fill="#D2E2F1"/><circle cx="-4" cy="138" r="8" fill="#8EB8DC"/>
+  <circle cx="54" cy="175" r="13" fill="#D2E2F1"/>
+  <!-- head: longer hair, faces right -->
+  <circle r="24" fill="#B39477"/>
+  <path d="M-23 -9A25 25 0 0 1 21 -14C12 -4 2 0 -4 2L-6 26H-24C-30 18 -26 2 -23 -9Z" fill="#484949"/>
+  <circle cx="-5" cy="5" r="5" fill="#B39477"/>
+</g>
+
+<!-- NEW MEMBER OF STAFF, standing, faces left -->
+<g id="new-starter" transform="translate(500 108) scale(1.35)">
+  <path d="M-24 114H24V236H2L0 150L-4 236H-26Z" fill="#0F385C"/>
+  <path d="M-30 120L-26 52A25 25 0 0 1 24 52L26 120Z" fill="#0F7A52"/>
+  <!-- head: short hair, faces left -->
+  <circle r="24" fill="#F4D7D7"/>
+  <path d="M-20 -15A25 25 0 1 1 21 13C8 11 3 3 2 -7C-6 -5 -14 -8 -20 -15Z" fill="#F47738"/>
+  <circle cx="7" cy="4" r="5" fill="#F4D7D7"/>
+</g>
+
+<!-- Employer's arm holding out the pass -->
+<path d="M196 230C206 284 288 290 346 250" fill="none" stroke="#FFE640" stroke-width="30" stroke-linecap="round"/>
+<!-- Key action: the staff pass on its lanyard, round photo, accent band -->
+<path d="M346 250L362 272M346 250L394 272" fill="none" stroke="#0F385C" stroke-width="5" stroke-linecap="round"/>
+<rect x="352" y="268" width="50" height="64" rx="5" fill="#FFFFFF"/>
+<path d="M352 273A5 5 0 0 1 357 268H397A5 5 0 0 1 402 273V282H352Z" fill="#00FFE0"/>
+<circle cx="377" cy="302" r="11" fill="#8EB8DC"/>
+<rect x="364" y="318" width="26" height="6" fill="#8EB8DC"/>
+<!-- New starter's arm reaching for the pass -->
+<path d="M489 192C484 252 452 302 404 300" fill="none" stroke="#4B9B7D" stroke-width="30" stroke-linecap="round"/>
+<!-- Hands -->
+<circle cx="346" cy="250" r="15" fill="#B39477"/>
+<circle cx="404" cy="300" r="15" fill="#F4D7D7"/>
+</svg>
