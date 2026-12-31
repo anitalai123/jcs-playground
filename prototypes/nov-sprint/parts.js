@@ -121,6 +121,7 @@ const parts = {
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-one-third">
             <ul class="govuk-list">
+              <li><a class="govuk-link jcs-mega-menu__link" href="#">Sign in</a></li>
               <li><a class="govuk-link jcs-mega-menu__link" href="#">Advertise a job</a></li>
               <li><a class="govuk-link jcs-mega-menu__link" href="#">Manage jobs</a></li>
               <li><a class="govuk-link jcs-mega-menu__link" href="#">Labour market insights</a></li>
@@ -222,6 +223,9 @@ if (moreToggle && employersMenu) {
   employersToggle.setAttribute('aria-expanded', 'false')
   ;[...employersToggle.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()).textContent = ' For employers '
   item.after(employersItem)
+  // The header Sign in is the jobseekers' one: employers sign in from their own dropdown
+  const headerSignIn = document.querySelector('.jcs-header__sign-in')
+  if (headerSignIn && headerSignIn.textContent.trim() === 'Sign in') headerSignIn.textContent = 'Jobseekers: Sign in'
   // The two dropdowns replace the hero tool links (AI work assistant, Find a job, Build a CV, Action plan)
   for (const link of item.parentElement.querySelectorAll(':scope > li > .govuk-service-navigation__link')) link.closest('li').remove()
   const setEmployers = (open) => { employersToggle.setAttribute('aria-expanded', String(open)); employersMenu.hidden = !open }
