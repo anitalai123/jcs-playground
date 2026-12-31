@@ -115,6 +115,21 @@ const parts = {
       </div>
     </div>
     </div>
+    <!-- Employer links, version 5: a second dropdown, For employers, next to For jobseekers (which replaces More) -->
+    <div class="jcs-mega-menu jcs-mega-menu--employers" id="employers-menu" data-menu-version="5" hidden>
+      <div class="govuk-width-container">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-one-third">
+            <ul class="govuk-list">
+              <li><a class="govuk-link jcs-mega-menu__link" href="#">Advertise a job</a></li>
+              <li><a class="govuk-link jcs-mega-menu__link" href="#">Manage jobs</a></li>
+              <li><a class="govuk-link jcs-mega-menu__link" href="#">Labour market insights</a></li>
+              <li><a class="govuk-link jcs-mega-menu__link" href="#">Disability Confident scheme</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
 `,
 
   footer: `
@@ -153,13 +168,13 @@ for (const el of document.querySelectorAll('[data-nov-sprint]')) {
   el.outerHTML = parts[el.dataset.novSprint]
 }
 
-// Four versions of the employer link in the mega menu, picked with ?menu=1, 2, 3 or 4 (remembered for the visit).
+// Five versions of the employer link in the mega menu, picked with ?menu=1 to 5 (remembered for the visit).
 // Version 1 puts it in the Other UK career services strip; version 2 makes it a group under Get support.
 // A switcher in the phase banner flips between them.
 // The November sprint pages themselves are Mega menu v1, with no employer link (?menu=0, the default there).
 // The "Employer link" entry point on the prototypes home page opens them with ?menu=1: that is Mega menu v2,
 // and only then does the switcher appear. Pages outside /nov-sprint/ ignore 0 and keep version 1 as before.
-const menuVersions = { 1: 'At corner', 2: 'As a group', 3: 'At corner, 2 links', 4: 'Own line' }
+const menuVersions = { 1: 'At corner', 2: 'As a group', 3: 'At corner, 2 links', 4: 'Own line', 5: 'Two dropdowns' }
 const inNovSprint = location.pathname.startsWith('/nov-sprint/')
 const allowed = v => menuVersions[v] || (inNovSprint && v === '0')
 let menuVersion = new URLSearchParams(location.search).get('menu')
@@ -190,16 +205,45 @@ if (bannerText && menuVersion !== '0' && !document.body.hasAttribute('data-no-me
 const signIn = document.querySelector('.jcs-header__sign-in')
 if (signIn) signIn.href = document.body.hasAttribute('data-signed-in') ? '/nov-sprint/' : '/nov-sprint/account/'
 
-// Phones: the mega menu opens in place under More, like the sections of the GOV.UK Design System website's
-// mobile menu, so it moves inside the More item. On wider screens it goes back under the service navigation.
-const megaMenu = document.getElementById('mega-menu')
-const moreItem = document.getElementById('mega-menu-toggle')?.closest('li')
-if (megaMenu && moreItem) {
-  moreItem.classList.add('jcs-menu-item--more')
-  const home = document.createComment('mega menu sits here on wider screens')
-  megaMenu.before(home)
+// Version 5: More becomes For jobseekers, and a second dropdown, For employers, opens the employer links.
+// menu.js has already wired up the More button, so the new button gets its own open and close here,
+// and each closes the other.
+const moreToggle = document.getElementById('mega-menu-toggle')
+const employersMenu = document.getElementById('employers-menu')
+if (moreToggle && employersMenu) {
+  const label = [...moreToggle.childNodes].find(n => n.nodeType === 3 && n.textContent.trim())
+  if (label) label.textContent = ' For jobseekers '
+  const item = moreToggle.closest('li')
+  const employersItem = item.cloneNode(true)
+  const employersToggle = employersItem.querySelector('button')
+  employersToggle.id = 'employers-menu-toggle'
+  employersToggle.setAttribute('aria-controls', 'employers-menu')
+  employersToggle.setAttribute('aria-expanded', 'false')
+  ;[...employersToggle.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()).textContent = ' For employers '
+  item.after(employersItem)
+  const setEmployers = (open) => { employersToggle.setAttribute('aria-expanded', String(open)); employersMenu.hidden = !open }
+  employersToggle.addEventListener('click', () => {
+    const open = employersMenu.hidden
+    if (open && moreToggle.getAttribute('aria-expanded') === 'true') moreToggle.click()
+    setEmployers(open)
+  })
+  moreToggle.addEventListener('click', () => setEmployers(false))
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !employersMenu.hidden) { setEmployers(false); employersToggle.focus() }
+  })
+}
+
+// Phones: each dropdown opens in place under its button, like the sections of the GOV.UK Design System
+// website's mobile menu, so it moves inside that item. On wider screens it goes back under the service navigation.
+for (const [menuId, toggleId] of [['mega-menu', 'mega-menu-toggle'], ['employers-menu', 'employers-menu-toggle']]) {
+  const menu = document.getElementById(menuId)
+  const menuItem = document.getElementById(toggleId)?.closest('li')
+  if (!menu || !menuItem) continue
+  menuItem.classList.add('jcs-menu-item--more')
+  const home = document.createComment(`${menuId} sits here on wider screens`)
+  menu.before(home)
   const phone = window.matchMedia('(max-width: 40.0525em)')
-  const place = () => (phone.matches ? moreItem.append(megaMenu) : home.after(megaMenu))
+  const place = () => (phone.matches ? menuItem.append(menu) : home.after(menu))
   phone.addEventListener('change', place)
   place()
 }
