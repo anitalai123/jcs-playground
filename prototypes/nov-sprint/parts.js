@@ -62,7 +62,8 @@ const parts = {
             </div>
           </div>
           <div class="govuk-grid-row">
-            <div class="govuk-grid-column-one-third">
+            <!-- Version 4: heading and chat link on one line (see home.css, html[data-jcs-menu="4"]) -->
+            <div class="govuk-grid-column-one-third jcs-mega-menu__start">
               <h2 class="govuk-heading-s govuk-!-margin-bottom-4">Not sure where to start?</h2>
               <ul class="govuk-list">
                 <li class="jcs-mega-menu__item--with-icon"><img src="/menu-shared/images/chat-icon.svg" width="49" height="40" alt="" aria-hidden="true"><a class="govuk-link jcs-mega-menu__link" href="#">Chat with AI work assistant</a></li>
@@ -104,6 +105,14 @@ const parts = {
           </ul>
         </div>
       </div>
+      <!-- Employer links, version 4: a strip of their own under Other UK career services, same structure, own hairline -->
+      <div class="govuk-width-container jcs-mega-menu__strap" data-menu-version="4">
+        <h2 class="jcs-mega-menu__strap-title">For employers</h2>
+        <ul class="jcs-mega-menu__strap-list">
+          <li><a class="govuk-link jcs-mega-menu__link" href="#">Advertise a job</a></li>
+          <li><a class="govuk-link jcs-mega-menu__link" href="#">Employer portal</a></li>
+        </ul>
+      </div>
     </div>
     </div>
 `,
@@ -144,13 +153,13 @@ for (const el of document.querySelectorAll('[data-nov-sprint]')) {
   el.outerHTML = parts[el.dataset.novSprint]
 }
 
-// Three versions of the employer link in the mega menu, picked with ?menu=1, 2 or 3 (remembered for the visit).
+// Four versions of the employer link in the mega menu, picked with ?menu=1, 2, 3 or 4 (remembered for the visit).
 // Version 1 puts it in the Other UK career services strip; version 2 makes it a group under Get support.
 // A switcher in the phase banner flips between them.
 // The November sprint pages themselves are Mega menu v1, with no employer link (?menu=0, the default there).
 // The "Employer link" entry point on the prototypes home page opens them with ?menu=1: that is Mega menu v2,
 // and only then does the switcher appear. Pages outside /nov-sprint/ ignore 0 and keep version 1 as before.
-const menuVersions = { 1: 'At corner', 2: 'As a group', 3: 'At corner, 2 links' }
+const menuVersions = { 1: 'At corner', 2: 'As a group', 3: 'At corner, 2 links', 4: 'Own line' }
 const inNovSprint = location.pathname.startsWith('/nov-sprint/')
 const allowed = v => menuVersions[v] || (inNovSprint && v === '0')
 let menuVersion = new URLSearchParams(location.search).get('menu')
@@ -159,6 +168,7 @@ try {
   else menuVersion = sessionStorage.getItem('jcs-nov-menu')
 } catch (e) {}
 if (!allowed(menuVersion)) menuVersion = inNovSprint ? '0' : '1'
+document.documentElement.dataset.jcsMenu = menuVersion
 for (const el of document.querySelectorAll('[data-menu-version]')) {
   if (el.dataset.menuVersion !== menuVersion) el.remove()
 }
