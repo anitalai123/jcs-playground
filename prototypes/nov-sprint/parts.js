@@ -205,7 +205,8 @@ if (bannerText && menuVersion !== '0' && !document.body.hasAttribute('data-no-me
 const signIn = document.querySelector('.jcs-header__sign-in')
 if (signIn) signIn.href = document.body.hasAttribute('data-signed-in') ? '/nov-sprint/' : '/nov-sprint/account/'
 
-// Version 5: More becomes For jobseekers, and a second dropdown, For employers, opens the employer links.
+// Version 5: More becomes For jobseekers, a second dropdown, For employers, opens the employer links,
+// and the hero tool links come out of the nav.
 // menu.js has already wired up the More button, so the new button gets its own open and close here,
 // and each closes the other.
 const moreToggle = document.getElementById('mega-menu-toggle')
@@ -221,6 +222,8 @@ if (moreToggle && employersMenu) {
   employersToggle.setAttribute('aria-expanded', 'false')
   ;[...employersToggle.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()).textContent = ' For employers '
   item.after(employersItem)
+  // The two dropdowns replace the hero tool links (AI work assistant, Find a job, Build a CV, Action plan)
+  for (const link of item.parentElement.querySelectorAll(':scope > li > .govuk-service-navigation__link')) link.closest('li').remove()
   const setEmployers = (open) => { employersToggle.setAttribute('aria-expanded', String(open)); employersMenu.hidden = !open }
   employersToggle.addEventListener('click', () => {
     const open = employersMenu.hidden
