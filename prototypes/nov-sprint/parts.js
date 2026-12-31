@@ -118,13 +118,11 @@ const parts = {
     <!-- Employer links, version 5: a second dropdown, For employers, next to For jobseekers (which replaces More) -->
     <div class="jcs-mega-menu jcs-mega-menu--employers" id="employers-menu" data-menu-version="5" hidden>
       <div class="govuk-width-container">
-        <ul class="govuk-list">
-          <li><a class="govuk-link jcs-mega-menu__link" href="#">Sign in</a></li>
-        </ul>
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-one-third">
             <h2 class="govuk-heading-s govuk-!-margin-bottom-4">Add and manage jobs</h2>
             <ul class="govuk-list">
+              <li><a class="govuk-link jcs-mega-menu__link" href="#">Sign in</a></li>
               <li><a class="govuk-link jcs-mega-menu__link" href="#">Advertise a job</a></li>
               <li><a class="govuk-link jcs-mega-menu__link" href="#">Manage jobs</a></li>
             </ul>
